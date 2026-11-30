@@ -38,12 +38,18 @@ final class AnatomyModel {
         }
         self.catalog = catalog
 
-        for muscle in catalog.muscles(inRegion: region) {
+        for (index, muscle) in catalog.muscles(inRegion: region).enumerated() {
             let nodes = muscle.meshNodes.compactMap { root.childNode(withName: $0, recursively: true) }
-            // Eigene Materialkopien, damit sich einzelne Muskeln hervorheben lassen.
+            // Eigene Materialkopien je Muskel: eigene Farbe (Grenzen zu Nachbarn
+            // sichtbar) und einzeln hervorhebbar.
+            let rgb = MusclePalette.rgb(at: index)
+            let color = UIColor(red: rgb.red, green: rgb.green, blue: rgb.blue, alpha: 1)
             for meshNode in nodes {
                 guard let geometry = meshNode.geometry?.copy() as? SCNGeometry else { continue }
                 geometry.materials = geometry.materials.compactMap { $0.copy() as? SCNMaterial }
+                for material in geometry.materials {
+                    material.diffuse.contents = color
+                }
                 meshNode.geometry = geometry
             }
             muscleNodes[muscle.id] = nodes

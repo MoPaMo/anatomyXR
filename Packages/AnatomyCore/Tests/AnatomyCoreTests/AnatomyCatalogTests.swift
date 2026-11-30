@@ -47,3 +47,24 @@ struct AnatomyCatalogTests {
         #expect(catalog.muscles(inRegion: "r").map(\.id) == ["oben", "tief"])
     }
 }
+
+@Suite("Muskelfarben")
+struct MusclePaletteTests {
+    @Test func paletteWrapsAndConvertsToUnitRange() {
+        let first = MusclePalette.rgb(at: 0)
+        #expect(abs(first.red - 0xB3 / 255.0) < 1e-9)
+        #expect(abs(first.green - 0x26 / 255.0) < 1e-9)
+        #expect(MusclePalette.rgb(at: MusclePalette.colors.count) == first)
+        #expect(MusclePalette.rgb(at: -1) == MusclePalette.rgb(at: MusclePalette.colors.count - 1))
+    }
+
+    @Test func neighboursInShoulderOrderDiffer() throws {
+        let catalog = AnatomyCatalog(muscles: (0..<15).map {
+            Muscle(id: "m\($0)", latin: "", german: "", region: "r", layer: 1, meshNodes: ["FMA\($0)"])
+        })
+        let colors = catalog.muscles(inRegion: "r").indices.map { MusclePalette.colors[$0 % MusclePalette.colors.count] }
+        for index in colors.indices.dropFirst() {
+            #expect(colors[index] != colors[index - 1])
+        }
+    }
+}
