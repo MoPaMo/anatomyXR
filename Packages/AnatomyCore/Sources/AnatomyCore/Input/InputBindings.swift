@@ -76,6 +76,9 @@ public enum InputAction: Hashable, Sendable {
     case selectNext
     case modeMenu
     case replaceModel
+    /// Einzelschritt in einer Liste (Einstellungen): hoch/runter wählen, links/rechts ändern.
+    case navigate(Direction)
+    case resetToDefaults
     // Fortlaufend, solange gehalten:
     case rotate(Direction)
     case zoomIn
@@ -121,6 +124,18 @@ public struct InputBinding: Hashable, Sendable {
 }
 
 public enum DefaultBindings {
+    /// Belegung im Einstellungs-Modus der Brille: Steuerkreuz in Einzelschritten.
+    public static let settings: [InputBinding] = [
+        InputBinding(.dpadUp, .navigate(.up)),
+        InputBinding(.dpadDown, .navigate(.down)),
+        InputBinding(.dpadLeft, .navigate(.left)),
+        InputBinding(.dpadRight, .navigate(.right)),
+        InputBinding(.a, .confirm),
+        InputBinding(.b, .back),
+        InputBinding(.y, .longPress, .resetToDefaults),
+        InputBinding(.menu, .modeMenu),
+    ]
+
     /// Standardbelegung für den Inspizieren-Modus. Der Controller hat keine
     /// Sticks; „Ansicht“ löst einen iOS-Screenshot aus und bleibt frei.
     public static let inspect: [InputBinding] = [
