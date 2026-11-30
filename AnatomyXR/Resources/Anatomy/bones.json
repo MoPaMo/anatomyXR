@@ -3,6 +3,540 @@
   "source": "Erzeugt von tools/import_bp3d.py aus tools/regions/*.json. 3D-Daten: BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0.",
   "bones": [
     {
+      "id": "FMA16586",
+      "latin": "Os coxae",
+      "german": "Hüftbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24474",
+      "latin": "Femur",
+      "german": "Oberschenkelknochen",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24486",
+      "latin": "Patella",
+      "german": "Kniescheibe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24477",
+      "latin": "Tibia",
+      "german": "Schienbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24480",
+      "latin": "Fibula",
+      "german": "Wadenbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24482",
+      "latin": "Talus",
+      "german": "Sprungbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24497",
+      "latin": "Calcaneus",
+      "german": "Fersenbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24500",
+      "latin": "Os naviculare",
+      "german": "Kahnbein (Fuß)",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24528",
+      "latin": "Os cuboideum",
+      "german": "Würfelbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24521",
+      "latin": "Os cuneiforme mediale",
+      "german": "Inneres Keilbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24523",
+      "latin": "Os cuneiforme intermedium",
+      "german": "Mittleres Keilbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24525",
+      "latin": "Os cuneiforme laterale",
+      "german": "Äußeres Keilbein",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24507",
+      "latin": "Os metatarsi I",
+      "german": "1. Mittelfußknochen",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24509",
+      "latin": "Os metatarsi II",
+      "german": "2. Mittelfußknochen",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24511",
+      "latin": "Os metatarsi III",
+      "german": "3. Mittelfußknochen",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24513",
+      "latin": "Os metatarsi IV",
+      "german": "4. Mittelfußknochen",
+      "region": "bein"
+    },
+    {
+      "id": "FMA24515",
+      "latin": "Os metatarsi V",
+      "german": "5. Mittelfußknochen",
+      "region": "bein"
+    },
+    {
+      "id": "FMA43253",
+      "latin": "Phalanx proximalis hallucis",
+      "german": "Grundglied der Großzehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32650",
+      "latin": "Phalanx distalis hallucis",
+      "german": "Endglied der Großzehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32634",
+      "latin": "Phalanx proximalis digiti II pedis",
+      "german": "Grundglied der 2. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32642",
+      "latin": "Phalanx media digiti II pedis",
+      "german": "Mittelglied der 2. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32652",
+      "latin": "Phalanx distalis digiti II pedis",
+      "german": "Endglied der 2. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32636",
+      "latin": "Phalanx proximalis digiti III pedis",
+      "german": "Grundglied der 3. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32644",
+      "latin": "Phalanx media digiti III pedis",
+      "german": "Mittelglied der 3. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32654",
+      "latin": "Phalanx distalis digiti III pedis",
+      "german": "Endglied der 3. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32638",
+      "latin": "Phalanx proximalis digiti IV pedis",
+      "german": "Grundglied der 4. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32646",
+      "latin": "Phalanx media digiti IV pedis",
+      "german": "Mittelglied der 4. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32656",
+      "latin": "Phalanx distalis digiti IV pedis",
+      "german": "Endglied der 4. Zehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32640",
+      "latin": "Phalanx proximalis digiti V pedis",
+      "german": "Grundglied der Kleinzehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA230986",
+      "latin": "Phalanx media digiti V pedis",
+      "german": "Mittelglied der Kleinzehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA32658",
+      "latin": "Phalanx distalis digiti V pedis",
+      "german": "Endglied der Kleinzehe",
+      "region": "bein"
+    },
+    {
+      "id": "FMA16586",
+      "latin": "Os coxae",
+      "german": "Hüftbein",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA16202",
+      "latin": "Os sacrum",
+      "german": "Kreuzbein",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA24474",
+      "latin": "Femur",
+      "german": "Oberschenkelknochen",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA10081",
+      "latin": "Vertebra thoracica XII",
+      "german": "12. Brustwirbel",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA13072",
+      "latin": "Vertebra lumbalis I",
+      "german": "1. Lendenwirbel",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA13073",
+      "latin": "Vertebra lumbalis II",
+      "german": "2. Lendenwirbel",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA13074",
+      "latin": "Vertebra lumbalis III",
+      "german": "3. Lendenwirbel",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA13075",
+      "latin": "Vertebra lumbalis IV",
+      "german": "4. Lendenwirbel",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA13076",
+      "latin": "Vertebra lumbalis V",
+      "german": "5. Lendenwirbel",
+      "region": "huefte"
+    },
+    {
+      "id": "FMA52735",
+      "latin": "Os occipitale",
+      "german": "Hinterhauptsbein",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12519",
+      "latin": "Atlas (Vertebra cervicalis I)",
+      "german": "1. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12520",
+      "latin": "Axis (Vertebra cervicalis II)",
+      "german": "2. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12521",
+      "latin": "Vertebra cervicalis III",
+      "german": "3. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12522",
+      "latin": "Vertebra cervicalis IV",
+      "german": "4. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12523",
+      "latin": "Vertebra cervicalis V",
+      "german": "5. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12524",
+      "latin": "Vertebra cervicalis VI",
+      "german": "6. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA12525",
+      "latin": "Vertebra prominens (Vertebra cervicalis VII)",
+      "german": "7. Halswirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9165",
+      "latin": "Vertebra thoracica I",
+      "german": "1. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9187",
+      "latin": "Vertebra thoracica II",
+      "german": "2. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9209",
+      "latin": "Vertebra thoracica III",
+      "german": "3. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9248",
+      "latin": "Vertebra thoracica IV",
+      "german": "4. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9922",
+      "latin": "Vertebra thoracica V",
+      "german": "5. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9945",
+      "latin": "Vertebra thoracica VI",
+      "german": "6. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9968",
+      "latin": "Vertebra thoracica VII",
+      "german": "7. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA9991",
+      "latin": "Vertebra thoracica VIII",
+      "german": "8. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA10014",
+      "latin": "Vertebra thoracica IX",
+      "german": "9. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA10037",
+      "latin": "Vertebra thoracica X",
+      "german": "10. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA10059",
+      "latin": "Vertebra thoracica XI",
+      "german": "11. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA10081",
+      "latin": "Vertebra thoracica XII",
+      "german": "12. Brustwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA13072",
+      "latin": "Vertebra lumbalis I",
+      "german": "1. Lendenwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA13073",
+      "latin": "Vertebra lumbalis II",
+      "german": "2. Lendenwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA13074",
+      "latin": "Vertebra lumbalis III",
+      "german": "3. Lendenwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA13075",
+      "latin": "Vertebra lumbalis IV",
+      "german": "4. Lendenwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA13076",
+      "latin": "Vertebra lumbalis V",
+      "german": "5. Lendenwirbel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA16202",
+      "latin": "Os sacrum",
+      "german": "Kreuzbein",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA16586",
+      "latin": "Os coxae",
+      "german": "Hüftbein",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7857",
+      "latin": "Costa I",
+      "german": "1. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7882",
+      "latin": "Costa II",
+      "german": "2. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7909",
+      "latin": "Costa III",
+      "german": "3. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7957",
+      "latin": "Costa IV",
+      "german": "4. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8066",
+      "latin": "Costa V",
+      "german": "5. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8175",
+      "latin": "Costa VI",
+      "german": "6. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8229",
+      "latin": "Costa VII",
+      "german": "7. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8283",
+      "latin": "Costa VIII",
+      "german": "8. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8364",
+      "latin": "Costa IX",
+      "german": "9. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8445",
+      "latin": "Costa X",
+      "german": "10. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8531",
+      "latin": "Costa XI",
+      "german": "11. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8533",
+      "latin": "Costa XII",
+      "german": "12. Rippe",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7875",
+      "latin": "Cartilago costalis I",
+      "german": "1. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7886",
+      "latin": "Cartilago costalis II",
+      "german": "2. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7913",
+      "latin": "Cartilago costalis III",
+      "german": "3. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7976",
+      "latin": "Cartilago costalis IV",
+      "german": "4. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8070",
+      "latin": "Cartilago costalis V",
+      "german": "5. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8194",
+      "latin": "Cartilago costalis VI",
+      "german": "6. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA8248",
+      "latin": "Cartilago costalis VII",
+      "german": "7. Rippenknorpel",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7486",
+      "latin": "Manubrium sterni",
+      "german": "Handgriff des Brustbeins",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7487",
+      "latin": "Corpus sterni",
+      "german": "Brustbeinkörper",
+      "region": "rumpf"
+    },
+    {
+      "id": "FMA7488",
+      "latin": "Processus xiphoideus",
+      "german": "Schwertfortsatz",
+      "region": "rumpf"
+    },
+    {
       "id": "FMA13395",
       "latin": "Scapula",
       "german": "Schulterblatt",
@@ -247,6 +781,192 @@
       "latin": "Vertebra thoracica XII",
       "german": "12. Brustwirbel",
       "region": "schulter"
+    },
+    {
+      "id": "FMA13395",
+      "latin": "Scapula",
+      "german": "Schulterblatt",
+      "region": "arm"
+    },
+    {
+      "id": "FMA23130",
+      "latin": "Humerus",
+      "german": "Oberarmknochen",
+      "region": "arm"
+    },
+    {
+      "id": "FMA23464",
+      "latin": "Radius",
+      "german": "Speiche",
+      "region": "arm"
+    },
+    {
+      "id": "FMA23467",
+      "latin": "Ulna",
+      "german": "Elle",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24435",
+      "latin": "Os scaphoideum",
+      "german": "Kahnbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24437",
+      "latin": "Os lunatum",
+      "german": "Mondbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24439",
+      "latin": "Os triquetrum",
+      "german": "Dreiecksbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24441",
+      "latin": "Os pisiforme",
+      "german": "Erbsenbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24443",
+      "latin": "Os trapezium",
+      "german": "Großes Vieleckbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA23725",
+      "latin": "Os trapezoideum",
+      "german": "Kleines Vieleckbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24446",
+      "latin": "Os capitatum",
+      "german": "Kopfbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24448",
+      "latin": "Os hamatum",
+      "german": "Hakenbein",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24464",
+      "latin": "Os metacarpi I",
+      "german": "1. Mittelhandknochen",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24466",
+      "latin": "Os metacarpi II",
+      "german": "2. Mittelhandknochen",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24468",
+      "latin": "Os metacarpi III",
+      "german": "3. Mittelhandknochen",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24470",
+      "latin": "Os metacarpi IV",
+      "german": "4. Mittelhandknochen",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24472",
+      "latin": "Os metacarpi V",
+      "german": "5. Mittelhandknochen",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24450",
+      "latin": "Phalanx proximalis pollicis",
+      "german": "Grundglied des Daumens",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24459",
+      "latin": "Phalanx distalis pollicis",
+      "german": "Endglied des Daumens",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24451",
+      "latin": "Phalanx proximalis digiti II manus",
+      "german": "Grundglied des Zeigefingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24455",
+      "latin": "Phalanx media digiti II manus",
+      "german": "Mittelglied des Zeigefingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24460",
+      "latin": "Phalanx distalis digiti II manus",
+      "german": "Endglied des Zeigefingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24452",
+      "latin": "Phalanx proximalis digiti III manus",
+      "german": "Grundglied des Mittelfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24456",
+      "latin": "Phalanx media digiti III manus",
+      "german": "Mittelglied des Mittelfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24461",
+      "latin": "Phalanx distalis digiti III manus",
+      "german": "Endglied des Mittelfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24453",
+      "latin": "Phalanx proximalis digiti IV manus",
+      "german": "Grundglied des Ringfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24457",
+      "latin": "Phalanx media digiti IV manus",
+      "german": "Mittelglied des Ringfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24462",
+      "latin": "Phalanx distalis digiti IV manus",
+      "german": "Endglied des Ringfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24454",
+      "latin": "Phalanx proximalis digiti V manus",
+      "german": "Grundglied des Kleinfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24458",
+      "latin": "Phalanx media digiti V manus",
+      "german": "Mittelglied des Kleinfingers",
+      "region": "arm"
+    },
+    {
+      "id": "FMA24463",
+      "latin": "Phalanx distalis digiti V manus",
+      "german": "Endglied des Kleinfingers",
+      "region": "arm"
     }
   ]
 }

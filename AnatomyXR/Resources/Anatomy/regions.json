@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "regions": [
+    {
+      "id": "schulter",
+      "title": "Schulter",
+      "asset": "schulter",
+      "order": 1,
+      "heightMeters": 0.477
+    },
+    {
+      "id": "arm",
+      "title": "Arm",
+      "asset": "arm",
+      "order": 2,
+      "heightMeters": 0.697
+    },
+    {
+      "id": "huefte",
+      "title": "Hüfte",
+      "asset": "huefte",
+      "order": 3,
+      "heightMeters": 0.733
+    },
+    {
+      "id": "bein",
+      "title": "Bein",
+      "asset": "bein",
+      "order": 4,
+      "heightMeters": 1.03
+    },
+    {
+      "id": "rumpf",
+      "title": "Rumpf",
+      "asset": "rumpf",
+      "order": 5,
+      "heightMeters": 0.832
+    }
+  ]
+}

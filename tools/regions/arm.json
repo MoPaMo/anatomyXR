@@ -1,0 +1,176 @@
+{
+  "region": "arm",
+  "title": "Arm",
+  "primName": "Arm",
+  "order": 2,
+  "output": "AnatomyXR/Resources/Anatomy/arm.usdz",
+  "maxTrianglesPerMesh": {
+    "Muskeln": 6000,
+    "Knochen": 2000
+  },
+  "maxTriangles": 200000,
+  "separationGap_mm": 0.3,
+  "separationMaxShift_mm": 1.0,
+  "side": "rechts",
+  "bones": [
+    {
+      "bp3d": "right scapula",
+      "latin": "Scapula",
+      "german": "Schulterblatt",
+      "maxTriangles": 6000
+    },
+    {
+      "bp3d": "right humerus",
+      "latin": "Humerus",
+      "german": "Oberarmknochen",
+      "maxTriangles": 6000
+    },
+    {
+      "bp3d": "right radius",
+      "latin": "Radius",
+      "german": "Speiche",
+      "maxTriangles": 5000
+    },
+    {
+      "bp3d": "right ulna",
+      "latin": "Ulna",
+      "german": "Elle",
+      "maxTriangles": 5000
+    },
+    {
+      "bp3d": "right scaphoid",
+      "latin": "Os scaphoideum",
+      "german": "Kahnbein"
+    },
+    {
+      "bp3d": "right lunate",
+      "latin": "Os lunatum",
+      "german": "Mondbein"
+    },
+    {
+      "bp3d": "right triquetral",
+      "latin": "Os triquetrum",
+      "german": "Dreiecksbein"
+    },
+    {
+      "bp3d": "right pisiform",
+      "latin": "Os pisiforme",
+      "german": "Erbsenbein"
+    },
+    {
+      "bp3d": "right trapezium",
+      "latin": "Os trapezium",
+      "german": "Großes Vieleckbein"
+    },
+    {
+      "bp3d": "right trapezoid",
+      "latin": "Os trapezoideum",
+      "german": "Kleines Vieleckbein"
+    },
+    {
+      "bp3d": "right capitate",
+      "latin": "Os capitatum",
+      "german": "Kopfbein"
+    },
+    {
+      "bp3d": "right hamate",
+      "latin": "Os hamatum",
+      "german": "Hakenbein"
+    },
+    {
+      "bp3d": "right first metacarpal bone",
+      "latin": "Os metacarpi I",
+      "german": "1. Mittelhandknochen"
+    },
+    {
+      "bp3d": "right second metacarpal bone",
+      "latin": "Os metacarpi II",
+      "german": "2. Mittelhandknochen"
+    },
+    {
+      "bp3d": "right third metacarpal bone",
+      "latin": "Os metacarpi III",
+      "german": "3. Mittelhandknochen"
+    },
+    {
+      "bp3d": "right fourth metacarpal bone",
+      "latin": "Os metacarpi IV",
+      "german": "4. Mittelhandknochen"
+    },
+    {
+      "bp3d": "right fifth metacarpal bone",
+      "latin": "Os metacarpi V",
+      "german": "5. Mittelhandknochen"
+    },
+    {
+      "bp3d": "proximal phalanx of right thumb",
+      "latin": "Phalanx proximalis pollicis",
+      "german": "Grundglied des Daumens"
+    },
+    {
+      "bp3d": "distal phalanx of right thumb",
+      "latin": "Phalanx distalis pollicis",
+      "german": "Endglied des Daumens"
+    },
+    {
+      "bp3d": "proximal phalanx of right index finger",
+      "latin": "Phalanx proximalis digiti II manus",
+      "german": "Grundglied des Zeigefingers"
+    },
+    {
+      "bp3d": "middle phalanx of right index finger",
+      "latin": "Phalanx media digiti II manus",
+      "german": "Mittelglied des Zeigefingers"
+    },
+    {
+      "bp3d": "distal phalanx of right index finger",
+      "latin": "Phalanx distalis digiti II manus",
+      "german": "Endglied des Zeigefingers"
+    },
+    {
+      "bp3d": "proximal phalanx of right middle finger",
+      "latin": "Phalanx proximalis digiti III manus",
+      "german": "Grundglied des Mittelfingers"
+    },
+    {
+      "bp3d": "middle phalanx of right middle finger",
+      "latin": "Phalanx media digiti III manus",
+      "german": "Mittelglied des Mittelfingers"
+    },
+    {
+      "bp3d": "distal phalanx of right middle finger",
+      "latin": "Phalanx distalis digiti III manus",
+      "german": "Endglied des Mittelfingers"
+    },
+    {
+      "bp3d": "proximal phalanx of right ring finger",
+      "latin": "Phalanx proximalis digiti IV manus",
+      "german": "Grundglied des Ringfingers"
+    },
+    {
+      "bp3d": "middle phalanx of right ring finger",
+      "latin": "Phalanx media digiti IV manus",
+      "german": "Mittelglied des Ringfingers"
+    },
+    {
+      "bp3d": "distal phalanx of right ring finger",
+      "latin": "Phalanx distalis digiti IV manus",
+      "german": "Endglied des Ringfingers"
+    },
+    {
+      "bp3d": "proximal phalanx of right little finger",
+      "latin": "Phalanx proximalis digiti V manus",
+      "german": "Grundglied des Kleinfingers"
+    },
+    {
+      "bp3d": "middle phalanx of right little finger",
+      "latin": "Phalanx media digiti V manus",
+      "german": "Mittelglied des Kleinfingers"
+    },
+    {
+      "bp3d": "distal phalanx of right little finger",
+      "latin": "Phalanx distalis digiti V manus",
+      "german": "Endglied des Kleinfingers"
+    }
+  ]
+}

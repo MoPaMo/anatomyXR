@@ -1,0 +1,176 @@
+{
+  "region": "bein",
+  "title": "Bein",
+  "primName": "Bein",
+  "order": 4,
+  "output": "AnatomyXR/Resources/Anatomy/bein.usdz",
+  "maxTrianglesPerMesh": {
+    "Muskeln": 6000,
+    "Knochen": 2000
+  },
+  "maxTriangles": 200000,
+  "separationGap_mm": 0.3,
+  "separationMaxShift_mm": 1.0,
+  "side": "rechts",
+  "bones": [
+    {
+      "bp3d": "right hip bone",
+      "latin": "Os coxae",
+      "german": "Hüftbein",
+      "maxTriangles": 8000
+    },
+    {
+      "bp3d": "right femur",
+      "latin": "Femur",
+      "german": "Oberschenkelknochen",
+      "maxTriangles": 8000
+    },
+    {
+      "bp3d": "right patella",
+      "latin": "Patella",
+      "german": "Kniescheibe"
+    },
+    {
+      "bp3d": "right tibia",
+      "latin": "Tibia",
+      "german": "Schienbein",
+      "maxTriangles": 6000
+    },
+    {
+      "bp3d": "right fibula",
+      "latin": "Fibula",
+      "german": "Wadenbein",
+      "maxTriangles": 4000
+    },
+    {
+      "bp3d": "right talus",
+      "latin": "Talus",
+      "german": "Sprungbein"
+    },
+    {
+      "bp3d": "right calcaneus",
+      "latin": "Calcaneus",
+      "german": "Fersenbein"
+    },
+    {
+      "bp3d": "navicular bone of right foot",
+      "latin": "Os naviculare",
+      "german": "Kahnbein (Fuß)"
+    },
+    {
+      "bp3d": "right cuboid bone",
+      "latin": "Os cuboideum",
+      "german": "Würfelbein"
+    },
+    {
+      "bp3d": "right medial cuneiform bone",
+      "latin": "Os cuneiforme mediale",
+      "german": "Inneres Keilbein"
+    },
+    {
+      "bp3d": "right intermediate cuneiform bone",
+      "latin": "Os cuneiforme intermedium",
+      "german": "Mittleres Keilbein"
+    },
+    {
+      "bp3d": "right lateral cuneiform bone",
+      "latin": "Os cuneiforme laterale",
+      "german": "Äußeres Keilbein"
+    },
+    {
+      "bp3d": "right first metatarsal bone",
+      "latin": "Os metatarsi I",
+      "german": "1. Mittelfußknochen"
+    },
+    {
+      "bp3d": "right second metatarsal bone",
+      "latin": "Os metatarsi II",
+      "german": "2. Mittelfußknochen"
+    },
+    {
+      "bp3d": "right third metatarsal bone",
+      "latin": "Os metatarsi III",
+      "german": "3. Mittelfußknochen"
+    },
+    {
+      "bp3d": "right fourth metatarsal bone",
+      "latin": "Os metatarsi IV",
+      "german": "4. Mittelfußknochen"
+    },
+    {
+      "bp3d": "right fifth metatarsal bone",
+      "latin": "Os metatarsi V",
+      "german": "5. Mittelfußknochen"
+    },
+    {
+      "bp3d": "proximal phalanx of right big toe",
+      "latin": "Phalanx proximalis hallucis",
+      "german": "Grundglied der Großzehe"
+    },
+    {
+      "bp3d": "distal phalanx of right big toe",
+      "latin": "Phalanx distalis hallucis",
+      "german": "Endglied der Großzehe"
+    },
+    {
+      "bp3d": "proximal phalanx of right second toe",
+      "latin": "Phalanx proximalis digiti II pedis",
+      "german": "Grundglied der 2. Zehe"
+    },
+    {
+      "bp3d": "middle phalanx of right second toe",
+      "latin": "Phalanx media digiti II pedis",
+      "german": "Mittelglied der 2. Zehe"
+    },
+    {
+      "bp3d": "distal phalanx of right second toe",
+      "latin": "Phalanx distalis digiti II pedis",
+      "german": "Endglied der 2. Zehe"
+    },
+    {
+      "bp3d": "proximal phalanx of right third toe",
+      "latin": "Phalanx proximalis digiti III pedis",
+      "german": "Grundglied der 3. Zehe"
+    },
+    {
+      "bp3d": "middle phalanx of right third toe",
+      "latin": "Phalanx media digiti III pedis",
+      "german": "Mittelglied der 3. Zehe"
+    },
+    {
+      "bp3d": "distal phalanx of right third toe",
+      "latin": "Phalanx distalis digiti III pedis",
+      "german": "Endglied der 3. Zehe"
+    },
+    {
+      "bp3d": "proximal phalanx of right fourth toe",
+      "latin": "Phalanx proximalis digiti IV pedis",
+      "german": "Grundglied der 4. Zehe"
+    },
+    {
+      "bp3d": "middle phalanx of right fourth toe",
+      "latin": "Phalanx media digiti IV pedis",
+      "german": "Mittelglied der 4. Zehe"
+    },
+    {
+      "bp3d": "distal phalanx of right fourth toe",
+      "latin": "Phalanx distalis digiti IV pedis",
+      "german": "Endglied der 4. Zehe"
+    },
+    {
+      "bp3d": "proximal phalanx of right little toe",
+      "latin": "Phalanx proximalis digiti V pedis",
+      "german": "Grundglied der Kleinzehe"
+    },
+    {
+      "bp3d": "middle phalanx of right little toe",
+      "latin": "Phalanx media digiti V pedis",
+      "german": "Mittelglied der Kleinzehe"
+    },
+    {
+      "bp3d": "distal phalanx of right little toe",
+      "latin": "Phalanx distalis digiti V pedis",
+      "german": "Endglied der Kleinzehe"
+    }
+  ]
+}

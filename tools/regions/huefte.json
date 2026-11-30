@@ -1,0 +1,65 @@
+{
+  "region": "huefte",
+  "title": "Hüfte",
+  "primName": "Huefte",
+  "order": 3,
+  "output": "AnatomyXR/Resources/Anatomy/huefte.usdz",
+  "maxTrianglesPerMesh": {
+    "Muskeln": 8000,
+    "Knochen": 3000
+  },
+  "maxTriangles": 200000,
+  "separationGap_mm": 0.3,
+  "separationMaxShift_mm": 1.0,
+  "side": "rechts",
+  "bones": [
+    {
+      "bp3d": "right hip bone",
+      "latin": "Os coxae",
+      "german": "Hüftbein",
+      "maxTriangles": 10000
+    },
+    {
+      "bp3d": "sacrum",
+      "latin": "Os sacrum",
+      "german": "Kreuzbein",
+      "maxTriangles": 6000
+    },
+    {
+      "bp3d": "right femur",
+      "latin": "Femur",
+      "german": "Oberschenkelknochen",
+      "maxTriangles": 8000
+    },
+    {
+      "bp3d": "twelfth thoracic vertebra",
+      "latin": "Vertebra thoracica XII",
+      "german": "12. Brustwirbel"
+    },
+    {
+      "bp3d": "first lumbar vertebra",
+      "latin": "Vertebra lumbalis I",
+      "german": "1. Lendenwirbel"
+    },
+    {
+      "bp3d": "second lumbar vertebra",
+      "latin": "Vertebra lumbalis II",
+      "german": "2. Lendenwirbel"
+    },
+    {
+      "bp3d": "third lumbar vertebra",
+      "latin": "Vertebra lumbalis III",
+      "german": "3. Lendenwirbel"
+    },
+    {
+      "bp3d": "fourth lumbar vertebra",
+      "latin": "Vertebra lumbalis IV",
+      "german": "4. Lendenwirbel"
+    },
+    {
+      "bp3d": "fifth lumbar vertebra",
+      "latin": "Vertebra lumbalis V",
+      "german": "5. Lendenwirbel"
+    }
+  ]
+}
