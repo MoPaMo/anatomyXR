@@ -17,10 +17,12 @@ Der vollständige Plan steht in [`docs/Projektplan.md`](docs/Projektplan.md).
 | --- | --- | --- |
 | 1 | Controller-Diagnose | abgenommen am 30.11.2026, Ergebnis: [Controller-Befund](docs/Controller-Befund.md) |
 | 2 | Daten-Pipeline | abgenommen am 30.11.2026 (Schulter, ohne M. latissimus dorsi – fehlt in BodyParts3D) |
-| 3 | Inspizieren (mono) | offen |
-| 4 | Abfragen + Lernen (mono) | offen |
-| 5 | Stereo-Modus | offen |
+| 3 | Inspizieren (mono) | in Arbeit |
+| 5 | Stereo-Modus | offen – **vorgezogen**, kommt direkt nach 3 |
+| 4 | Abfragen + Lernen | offen – nach 5, dann gleich für die Brille |
 | 6 | Ausbau | offen |
+
+Reihenfolge geändert am 30.11.2026 auf Wunsch des Nutzers: 3 → 5 → 4 → 6. Deshalb schon in Meilenstein 3 alles Sichtbare (Fadenkreuz, Label, Detailkarte, Status) als 3D-Panel in der Szene bauen, nicht als 2D-Overlay.
 
 Diese Tabelle nach jeder Abnahme aktualisieren.
 
