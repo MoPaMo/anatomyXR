@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "source": "Erzeugt von tools/import_bp3d.py aus tools/regions/*.json. 3D-Daten: BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0.",
+  "bones": [
+    {
+      "id": "FMA13395",
+      "latin": "Scapula",
+      "german": "Schulterblatt",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA13322",
+      "latin": "Clavicula",
+      "german": "Schlüsselbein",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA23130",
+      "latin": "Humerus",
+      "german": "Oberarmknochen",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7486",
+      "latin": "Manubrium sterni",
+      "german": "Handgriff des Brustbeins",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7487",
+      "latin": "Corpus sterni",
+      "german": "Brustbeinkörper",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7488",
+      "latin": "Processus xiphoideus",
+      "german": "Schwertfortsatz",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7857",
+      "latin": "Costa I",
+      "german": "1. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7882",
+      "latin": "Costa II",
+      "german": "2. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7909",
+      "latin": "Costa III",
+      "german": "3. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7957",
+      "latin": "Costa IV",
+      "german": "4. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8066",
+      "latin": "Costa V",
+      "german": "5. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8175",
+      "latin": "Costa VI",
+      "german": "6. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8229",
+      "latin": "Costa VII",
+      "german": "7. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8283",
+      "latin": "Costa VIII",
+      "german": "8. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8364",
+      "latin": "Costa IX",
+      "german": "9. Rippe",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7875",
+      "latin": "Cartilago costalis I",
+      "german": "1. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7886",
+      "latin": "Cartilago costalis II",
+      "german": "2. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7913",
+      "latin": "Cartilago costalis III",
+      "german": "3. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA7976",
+      "latin": "Cartilago costalis IV",
+      "german": "4. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8070",
+      "latin": "Cartilago costalis V",
+      "german": "5. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8194",
+      "latin": "Cartilago costalis VI",
+      "german": "6. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA8248",
+      "latin": "Cartilago costalis VII",
+      "german": "7. Rippenknorpel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12519",
+      "latin": "Atlas (Vertebra cervicalis I)",
+      "german": "1. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12520",
+      "latin": "Axis (Vertebra cervicalis II)",
+      "german": "2. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12521",
+      "latin": "Vertebra cervicalis III",
+      "german": "3. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12522",
+      "latin": "Vertebra cervicalis IV",
+      "german": "4. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12523",
+      "latin": "Vertebra cervicalis V",
+      "german": "5. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12524",
+      "latin": "Vertebra cervicalis VI",
+      "german": "6. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA12525",
+      "latin": "Vertebra prominens (Vertebra cervicalis VII)",
+      "german": "7. Halswirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9165",
+      "latin": "Vertebra thoracica I",
+      "german": "1. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9187",
+      "latin": "Vertebra thoracica II",
+      "german": "2. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9209",
+      "latin": "Vertebra thoracica III",
+      "german": "3. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9248",
+      "latin": "Vertebra thoracica IV",
+      "german": "4. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9922",
+      "latin": "Vertebra thoracica V",
+      "german": "5. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9945",
+      "latin": "Vertebra thoracica VI",
+      "german": "6. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9968",
+      "latin": "Vertebra thoracica VII",
+      "german": "7. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA9991",
+      "latin": "Vertebra thoracica VIII",
+      "german": "8. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA10014",
+      "latin": "Vertebra thoracica IX",
+      "german": "9. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA10037",
+      "latin": "Vertebra thoracica X",
+      "german": "10. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA10059",
+      "latin": "Vertebra thoracica XI",
+      "german": "11. Brustwirbel",
+      "region": "schulter"
+    },
+    {
+      "id": "FMA10081",
+      "latin": "Vertebra thoracica XII",
+      "german": "12. Brustwirbel",
+      "region": "schulter"
+    }
+  ]
+}

@@ -36,6 +36,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE = REPO / "tools" / ".cache" / "bp3d"
 MUSCLES_JSON = REPO / "AnatomyXR" / "Resources" / "Anatomy" / "muscles.json"
+BONES_JSON = REPO / "AnatomyXR" / "Resources" / "Anatomy" / "bones.json"
 REGIONS_DIR = REPO / "tools" / "regions"
 INVENTORY = REPO / "tools" / "bp3d_inventory.tsv"
 
@@ -337,6 +338,7 @@ def cmd_build(args) -> None:
 
     output = REPO / config["output"]
     write_usdz(output, config, parts, offset)
+    write_bones(config, bp)
 
     print(f"\n{'Gruppe':8} {'Knoten':9} {'Dreiecke':>15}  BodyParts3D-Name")
     open_edges = 0
@@ -444,6 +446,23 @@ def normalize_zip_timestamps(path: Path) -> None:
         name_len, extra_len, comment_len = struct.unpack_from("<HHH", data, offset + 28)
         offset += 46 + name_len + extra_len + comment_len
     path.write_bytes(bytes(data))
+
+
+def write_bones(config: dict, bp: BP3D) -> None:
+    """Knochen der Region in bones.json eintragen (andere Regionen bleiben erhalten),
+    damit die App auch Knochen beschriften kann."""
+    existing = []
+    if BONES_JSON.exists():
+        existing = [b for b in json.loads(BONES_JSON.read_text(encoding="utf-8"))["bones"]
+                    if b["region"] != config["region"]]
+    entries = [{"id": bp.resolve(b["bp3d"]), "latin": b["latin"], "german": b["german"], "region": config["region"]}
+               for b in config["bones"]]
+    data = {
+        "schemaVersion": 1,
+        "source": f"Erzeugt von tools/import_bp3d.py aus tools/regions/*.json. 3D-Daten: {ATTRIBUTION}.",
+        "bones": sorted(existing, key=lambda b: b["region"]) + entries,
+    }
+    BONES_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def check_usdz(path: Path) -> list[str]:
