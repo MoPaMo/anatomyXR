@@ -1,0 +1,100 @@
+import AnatomyCore
+import SceneKit
+import UIKit
+
+enum AnatomyModelError: LocalizedError {
+    case missingAsset(String)
+
+    var errorDescription: String? {
+        switch self {
+        case let .missingAsset(name): "Asset \(name).usdz fehlt im App-Bundle."
+        }
+    }
+}
+
+/// Eine geladene Region (z. B. Schulter) mit Zugriff auf die Knoten je Muskel.
+@MainActor
+final class AnatomyModel {
+    /// Wurzel des Assets; die Region steht auf y = 0 und ist horizontal zentriert.
+    let node = SCNNode()
+    /// Höhe der Region in Metern (unskaliert).
+    let height: Float
+
+    private let catalog: AnatomyCatalog
+    private var muscleNodes: [String: [SCNNode]] = [:]
+    private var boneNodes: [SCNNode] = []
+
+    static let highlightColor = UIColor(red: 1.0, green: 0.76, blue: 0.1, alpha: 1)
+
+    init(region: String, catalog: AnatomyCatalog, bundle: Bundle = .main) throws {
+        guard let url = bundle.url(forResource: region, withExtension: "usdz") else {
+            throw AnatomyModelError.missingAsset(region)
+        }
+        let scene = try SCNScene(url: url, options: nil)
+        for child in scene.rootNode.childNodes {
+            node.addChildNode(child)
+        }
+        self.catalog = catalog
+
+        for muscle in catalog.muscles(inRegion: region) {
+            let nodes = muscle.meshNodes.compactMap { node.childNode(withName: $0, recursively: true) }
+            // Eigene Materialkopien, damit sich einzelne Muskeln hervorheben lassen.
+            for meshNode in nodes {
+                guard let geometry = meshNode.geometry?.copy() as? SCNGeometry else { continue }
+                geometry.materials = geometry.materials.compactMap { $0.copy() as? SCNMaterial }
+                meshNode.geometry = geometry
+            }
+            muscleNodes[muscle.id] = nodes
+        }
+        boneNodes = catalog.bones(inRegion: region).compactMap { node.childNode(withName: $0.id, recursively: true) }
+        height = Self.verticalExtent(of: node)
+    }
+
+    /// Muskel oder Knochen zu einem getroffenen Knoten (sucht auch in Elternknoten).
+    func entry(for hitNode: SCNNode) -> AnatomyEntry? {
+        var current: SCNNode? = hitNode
+        while let candidate = current, candidate !== node {
+            if let name = candidate.name, let entry = catalog.entry(forNode: name) {
+                return entry
+            }
+            current = candidate.parent
+        }
+        return nil
+    }
+
+    /// Sichtbarkeit und Hervorhebung aus dem Zustand übernehmen.
+    func apply(_ state: InspectState) {
+        for (id, nodes) in muscleNodes {
+            let visible = state.isVisible(id)
+            let highlighted = state.selected == id
+            for meshNode in nodes {
+                meshNode.isHidden = !visible
+                for material in meshNode.geometry?.materials ?? [] {
+                    material.emission.contents = highlighted ? Self.highlightColor : UIColor.black
+                    material.emission.intensity = highlighted ? 0.55 : 0
+                }
+            }
+        }
+        for boneNode in boneNodes {
+            boneNode.isHidden = !state.showBones
+        }
+    }
+
+    /// Senkrechte Ausdehnung aller Geometrien relativ zu `root`.
+    private static func verticalExtent(of root: SCNNode) -> Float {
+        var low = Float.greatestFiniteMagnitude
+        var high = -Float.greatestFiniteMagnitude
+        root.enumerateHierarchy { child, _ in
+            guard child.geometry != nil else { return }
+            let (a, b) = child.boundingBox
+            for y in [a.y, b.y] {
+                for (x, z) in [(a.x, a.z), (b.x, b.z), (a.x, b.z), (b.x, a.z)] {
+                    let p = child.convertPosition(SCNVector3(x, y, z), to: root)
+                    low = min(low, Float(p.y))
+                    high = max(high, Float(p.y))
+                }
+            }
+        }
+        return high > low ? high - low : 0.5
+    }
+}

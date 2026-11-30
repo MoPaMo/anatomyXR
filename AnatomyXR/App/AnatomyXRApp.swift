@@ -2,12 +2,13 @@ import SwiftUI
 
 @main
 struct AnatomyXRApp: App {
-    @State private var controllerMonitor = ControllerMonitor()
+    @State private var app = AppModel()
 
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environment(controllerMonitor)
+                .environment(app)
+                .environment(app.monitor)
         }
     }
 }
