@@ -15,8 +15,8 @@ Der vollständige Plan steht in [`docs/Projektplan.md`](docs/Projektplan.md).
 
 | # | Meilenstein | Stand |
 | --- | --- | --- |
-| 1 | Controller-Diagnose | umgesetzt, wartet auf Abnahme ([Testanleitung](docs/Testanleitung-M1.md)) |
-| 2 | Daten-Pipeline | offen |
+| 1 | Controller-Diagnose | abgenommen am 30.11.2026, Ergebnis: [Controller-Befund](docs/Controller-Befund.md) |
+| 2 | Daten-Pipeline | in Arbeit |
 | 3 | Inspizieren (mono) | offen |
 | 4 | Abfragen + Lernen (mono) | offen |
 | 5 | Stereo-Modus | offen |
