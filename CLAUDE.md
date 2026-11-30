@@ -16,7 +16,7 @@ Der vollständige Plan steht in [`docs/Projektplan.md`](docs/Projektplan.md).
 | # | Meilenstein | Stand |
 | --- | --- | --- |
 | 1 | Controller-Diagnose | abgenommen am 30.11.2026, Ergebnis: [Controller-Befund](docs/Controller-Befund.md) |
-| 2 | Daten-Pipeline | in Arbeit |
+| 2 | Daten-Pipeline | umgesetzt, wartet auf Abnahme ([Testanleitung](docs/Testanleitung-M2.md)) |
 | 3 | Inspizieren (mono) | offen |
 | 4 | Abfragen + Lernen (mono) | offen |
 | 5 | Stereo-Modus | offen |
@@ -31,9 +31,10 @@ Diese Tabelle nach jeder Abnahme aktualisieren.
 - `AnatomyXR/` – App-Quellen (SwiftUI, iOS 18+, nur iPhone).
   - `App/` – Einstieg und Wurzel-View.
   - `Input/Diagnostics/` – Diagnose-Screen aus Meilenstein 1; `ControllerMonitor` übersetzt GameController-Ereignisse in AnatomyCore-Typen.
+  - `Resources/Anatomy/` – `muscles.json` (Inhalte, von Hand gepflegt) und je Region ein `.usdz` (von `tools/import_bp3d.py` erzeugt, eingecheckt). Knoten heißen nach FMA-ID, z. B. `/Schulter/Muskeln/FMA34680`.
 - `Packages/AnatomyCore/` – lokales Swift-Package mit der plattformunabhängigen Logik (nur `Foundation`, Swift 6) und deren Tests.
 - `docs/` – Plan und Testanleitungen.
-- `tools/` – Python-Werkzeuge (ab Meilenstein 2).
+- `tools/` – Daten-Pipeline (Python, eigene `requirements.txt`), Regionsdefinitionen, Inventar aller BodyParts3D-Muskeln/-Knochen, Browser-Vorschau, `check_assets.swift`. Details in `tools/README.md`.
 
 ## Bauen
 
@@ -53,7 +54,7 @@ Die App läuft im Swift-5-Modus mit `SWIFT_STRICT_CONCURRENCY=complete`, damit C
 `.github/workflows/build.yml` läuft bei Änderungen an Code, Package, `Config/` oder `project.yml`:
 
 1. `core-tests` – `swift test` im Container `swift:6.2-noble`.
-2. `ios-build` – `macos-latest`: xcodegen, `xcodebuild` Release für `generic/platform=iOS` ohne Signierung, Artefakt `AnatomyXR-<run>` mit `AnatomyXR.ipa` (14 Tage). Compiler-Warnungen stehen in der Zusammenfassung des Laufs, bei Fehlschlag zusätzlich das Build-Log als Artefakt.
+2. `ios-build` – `macos-latest`: zuerst `swift tools/check_assets.swift` (lädt jede Region mit SceneKit, gleicht `meshNodes` mit den Knoten ab, prüft Y oben), dann xcodegen, `xcodebuild` Release für `generic/platform=iOS` ohne Signierung, Artefakt `AnatomyXR-<run>` mit `AnatomyXR.ipa` (14 Tage). Compiler-Warnungen stehen in der Zusammenfassung des Laufs, bei Fehlschlag zusätzlich das Build-Log als Artefakt.
 
 Der Nutzer installiert die IPA mit Sideloadly/AltStore (sein Mac ist zu alt für aktuelles Xcode), siehe Testanleitung.
 
@@ -70,3 +71,5 @@ Xcode, iOS-SDK und Simulator fehlen dort. Vorgehen:
 - UI-Texte auf Deutsch, Code und Bezeichner auf Englisch.
 - Logik ohne UIKit/GameController-Abhängigkeit gehört nach `Packages/AnatomyCore` (nur `Foundation`), damit sie überall testbar bleibt. Die App-Schicht übersetzt nur zwischen Apple-Frameworks und diesen Typen.
 - Die Home-/Xbox-Taste nicht belegen (iOS-Systemgesten).
+- Anatomie-Inhalte nur in `muscles.json` pflegen; das Import-Skript liest sie, schreibt sie aber nie. Assets nach jeder Änderung an Regionen oder `meshNodes` neu bauen (`build` ist reproduzierbar, unveränderte Inhalte ergeben byte-gleiche Dateien).
+- Koordinaten: Meter, Y oben, Vorderseite +Z, rechte Körperseite −X; alle Regionen teilen ein Körper-Koordinatensystem, nur die Wurzel jeder Region ist in den Ursprung verschoben.
