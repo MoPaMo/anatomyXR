@@ -11,6 +11,7 @@ on:
       - "Config/**"
       - "project.yml"
       - "tools/check_assets.swift"
+      - "tools/check_shaders.swift"
       - ".github/workflows/build.yml"
   pull_request:
     paths:
@@ -19,6 +20,7 @@ on:
       - "Config/**"
       - "project.yml"
       - "tools/check_assets.swift"
+      - "tools/check_shaders.swift"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -56,6 +58,9 @@ jobs:
 
       - name: Anatomie-Assets mit SceneKit prüfen
         run: swift tools/check_assets.swift AnatomyXR/Resources/Anatomy
+
+      - name: Metal-Shader übersetzen
+        run: swift tools/check_shaders.swift AnatomyXR/Stereo/StereoShaders.metal.txt
 
       - name: xcodegen installieren
         run: brew install xcodegen
