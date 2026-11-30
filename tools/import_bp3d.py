@@ -419,6 +419,31 @@ def write_usdz(output: Path, config: dict, parts: list[Part], offset: np.ndarray
     if not UsdUtils.CreateNewARKitUsdzPackage(Sdf.AssetPath(str(usdc)), str(output)):
         sys.exit("USDZ-Paket konnte nicht erstellt werden")
     usdc.unlink()
+    normalize_zip_timestamps(output)
+
+
+def normalize_zip_timestamps(path: Path) -> None:
+    """Zeitstempel im ZIP auf 1980-01-01 setzen, damit gleiche Inhalte gleiche
+    Dateien ergeben. Ändert nur Header-Felder, Offsets und Ausrichtung bleiben."""
+    import struct
+
+    data = bytearray(path.read_bytes())
+    fixed = struct.pack("<HH", 0, (0 << 9) | (1 << 5) | 1)  # Zeit 00:00, Datum 1980-01-01
+    with zipfile.ZipFile(path) as archive:
+        infos = archive.infolist()
+    for info in infos:
+        local = info.header_offset
+        assert data[local:local + 4] == b"PK\x03\x04"
+        data[local + 10:local + 14] = fixed
+    central = data.rfind(b"PK\x05\x06")
+    count, _, start = struct.unpack_from("<HII", data, central + 10)
+    offset = start
+    for _ in range(count):
+        assert data[offset:offset + 4] == b"PK\x01\x02"
+        data[offset + 12:offset + 16] = fixed
+        name_len, extra_len, comment_len = struct.unpack_from("<HHH", data, offset + 28)
+        offset += 46 + name_len + extra_len + comment_len
+    path.write_bytes(bytes(data))
 
 
 def check_usdz(path: Path) -> list[str]:
@@ -449,9 +474,29 @@ def check_usdz(path: Path) -> list[str]:
     return problems
 
 
+def glb_to_embedded_gltf(glb: bytes) -> str:
+    """GLB (JSON- + BIN-Chunk) in ein einzelnes glTF-JSON mit data:-URI umwandeln."""
+    import base64
+    import struct
+
+    magic, _, _ = struct.unpack_from("<4sII", glb, 0)
+    if magic != b"glTF":
+        raise ValueError("keine GLB-Datei")
+    offset, chunks = 12, {}
+    while offset < len(glb):
+        length, kind = struct.unpack_from("<I4s", glb, offset)
+        chunks[kind] = glb[offset + 8:offset + 8 + length]
+        offset += 8 + length
+    gltf = json.loads(chunks[b"JSON"])
+    binary = chunks.get(b"BIN\x00", b"")
+    gltf["buffers"] = [{"byteLength": len(binary),
+                        "uri": "data:application/octet-stream;base64," + base64.b64encode(binary).decode("ascii")}]
+    return json.dumps(gltf, separators=(",", ":"))
+
+
 def write_preview(directory: Path, config: dict, muscles: list[dict], parts: list[Part], offset: np.ndarray,
                   total: int, bp: BP3D) -> None:
-    """Browser-Vorschau: GLB mit denselben Knotennamen plus index.html (three.js).
+    """Browser-Vorschau: glTF mit denselben Knotennamen plus index.html (three.js).
 
     index.html ist ein Seitenfragment ohne <!doctype>, passend zum Artifact-Format;
     lokal z. B. mit `python -m http.server` im Verzeichnis öffnen."""
@@ -469,13 +514,15 @@ def write_preview(directory: Path, config: dict, muscles: list[dict], parts: lis
         mesh.apply_translation(offset)
         mesh.visual = trimesh.visual.TextureVisuals(material=materials[part.group])
         scene.add_geometry(mesh, node_name=part.fma, geom_name=part.fma)
-    glb = f"{config['region']}.glb"
-    (directory / glb).write_bytes(scene.export(file_type="glb", include_normals=True))
+    # glTF als JSON mit eingebettetem Puffer: Artifact-Seiten liefern nur Web-Typen
+    # wie .json aus; three.js erkennt das Format am Inhalt.
+    model = f"{config['region']}.gltf.json"
+    (directory / model).write_text(glb_to_embedded_gltf(scene.export(file_type="glb", include_normals=True)))
 
     data = {
         "title": config["title"],
         "asset": Path(config["output"]).name,
-        "glb": glb,
+        "model": model,
         "triangles": total,
         "muscles": [{
             "id": m["id"], "latin": m["latin"], "german": m["german"], "layer": m["layer"],

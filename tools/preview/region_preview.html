@@ -197,7 +197,7 @@ function select(target) {
   paint();
 }
 
-new THREE.GLTFLoader().load(D.glb, gltf => {
+new THREE.GLTFLoader().load(D.model, gltf => {
   gltf.scene.traverse(o => {
     if (!o.isMesh) return;
     const info = infoOf(o);

@@ -9,7 +9,7 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 .venv/bin/python tools/import_bp3d.py download          # ~150 MB nach tools/.cache/bp3d
 .venv/bin/python tools/import_bp3d.py check             # muscles.json gegen BodyParts3D prüfen
 .venv/bin/python tools/import_bp3d.py build schulter    # → AnatomyXR/Resources/Anatomy/schulter.usdz
-.venv/bin/python tools/import_bp3d.py build schulter --preview /tmp/vorschau   # + Browser-Vorschau
+.venv/bin/python tools/import_bp3d.py build schulter --preview /tmp/vorschau   # + Browser-Vorschau (index.html + glTF)
 .venv/bin/python tools/import_bp3d.py inventory         # → tools/bp3d_inventory.tsv
 ```
 
