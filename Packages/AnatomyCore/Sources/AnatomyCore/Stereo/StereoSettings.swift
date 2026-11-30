@@ -103,9 +103,10 @@ public enum StereoLayout {
     }
 
     /// Gegenverzerrung: Für den Bildpunkt (u, v) im Augenbild liefert die
-    /// Funktion den Punkt der unverzerrten Szene, der dort angezeigt wird, oder
-    /// `nil`, wenn er außerhalb liegt (schwarz). Der Radius ist auf die halbe
-    /// Viewport-Höhe normiert; die Skalierung hält den oberen Rand in der Mitte fest.
+    /// Funktion den Punkt des gerenderten Augenbilds, der dort angezeigt wird,
+    /// oder `nil`, wenn er außerhalb liegt (schwarz). Die Mitte des gerenderten
+    /// Bilds landet unter der Linsenmitte. Der Radius ist auf die halbe
+    /// Viewport-Höhe normiert; die Skalierung hält den Rand auf Linsenhöhe fest.
     public static func distortedSource(u: Double, v: Double, viewport: EyeViewport,
                                        k1: Double, k2: Double) -> (u: Double, v: Double)? {
         let aspect = viewport.aspect
@@ -113,8 +114,8 @@ public enum StereoLayout {
         let py = (v - viewport.lensCenterV) * 2
         let r2 = px * px + py * py
         let factor = (1 + k1 * r2 + k2 * r2 * r2) / (1 + k1 + k2)
-        let su = viewport.lensCenterU + px * factor / (2 * aspect)
-        let sv = viewport.lensCenterV + py * factor / 2
+        let su = 0.5 + px * factor / (2 * aspect)
+        let sv = 0.5 + py * factor / 2
         guard (0...1).contains(su), (0...1).contains(sv) else { return nil }
         return (su, sv)
     }

@@ -31,11 +31,13 @@ struct StereoLayoutTests {
         #expect(views[1].x + views[1].width <= width + 0.001)
     }
 
-    @Test func verticalOffsetMovesLensCenterUp() {
+    @Test func verticalOffsetMovesLensCenterUpAndImageCenterFollows() throws {
         var settings = StereoSettings.gearVR
         settings.verticalOffsetMM = 5
         let view = StereoLayout.viewports(drawableWidth: width, drawableHeight: height, settings: settings)[0]
         #expect(view.lensCenterV < 0.5)
+        let source = try #require(StereoLayout.distortedSource(u: 0.5, v: view.lensCenterV, viewport: view, k1: 0.2, k2: 0.2))
+        #expect(abs(source.u - 0.5) < 1e-9 && abs(source.v - 0.5) < 1e-9)
     }
 
     @Test func distortionKeepsCenterAndTopEdgeAndCutsCorners() throws {
