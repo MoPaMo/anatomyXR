@@ -1,0 +1,8 @@
+// Gemeinsame Build-Einstellungen der App.
+// Persönliche Werte (Team-ID, eigenes Bundle-ID-Präfix) gehören in
+// Config/Local.xcconfig – Vorlage: Config/Local.xcconfig.example.
+
+BUNDLE_ID_PREFIX = io.github.mopamo
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

@@ -1,0 +1,8 @@
+// Kopieren nach Config/Local.xcconfig (wird nicht eingecheckt).
+
+// Team-ID aus Xcode › Settings › Accounts (bei kostenloser Apple-ID
+// das „Personal Team“). Zehnstellig, z. B. AB12CD34EF.
+DEVELOPMENT_TEAM =
+
+// Nur ändern, falls die Bundle-ID schon vergeben ist.
+// BUNDLE_ID_PREFIX = io.github.mopamo

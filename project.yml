@@ -1,0 +1,66 @@
+# xcodegen-Spezifikation. Daraus entsteht AnatomyXR.xcodeproj (nicht im Git):
+#   xcodegen generate
+name: AnatomyXR
+
+options:
+  bundleIdPrefix: io.github.mopamo
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: de
+  createIntermediateGroups: true
+
+packages:
+  AnatomyCore:
+    path: Packages/AnatomyCore
+
+targets:
+  AnatomyXR:
+    type: application
+    platform: iOS
+    sources:
+      - path: AnatomyXR
+    dependencies:
+      - package: AnatomyCore
+    configFiles:
+      Debug: Config/AnatomyXR.xcconfig
+      Release: Config/AnatomyXR.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).anatomyxr
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        # Swift 5-Modus mit vollständiger Concurrency-Prüfung: Verstöße
+        # erscheinen als Warnungen statt als Fehler. Auf "6.0" umstellen,
+        # sobald der App-Code auf dem Mac warnungsfrei baut.
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+    info:
+      path: AnatomyXR/Info.plist
+      properties:
+        CFBundleDisplayName: AnatomyXR
+        CFBundleDevelopmentRegion: de
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Game-Controller-Unterstützung
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers:
+          - ProfileName: ExtendedGamepad
+          - ProfileName: MicroGamepad
+
+schemes:
+  AnatomyXR:
+    build:
+      targets:
+        AnatomyXR: all
+    run:
+      config: Debug
+    archive:
+      config: Release
