@@ -1,5 +1,5 @@
 // Shader des Stereo-Modus. Wird zur Laufzeit mit makeLibrary(source:)
-// kompiliert (siehe StereoRenderer.swift); CI prüft die Übersetzung mit
+// kompiliert (siehe StereoController.swift); CI prüft die Übersetzung mit
 // tools/check_shaders.swift.
 #include <metal_stdlib>
 using namespace metal;

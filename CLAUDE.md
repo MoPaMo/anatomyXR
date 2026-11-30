@@ -18,7 +18,7 @@ Der vollständige Plan steht in [`docs/Projektplan.md`](docs/Projektplan.md).
 | 1 | Controller-Diagnose | abgenommen am 30.11.2026, Ergebnis: [Controller-Befund](docs/Controller-Befund.md) |
 | 2 | Daten-Pipeline | abgenommen am 30.11.2026 (Schulter, ohne M. latissimus dorsi – fehlt in BodyParts3D) |
 | 3 | Inspizieren (mono) | freigegeben am 30.11.2026 („weiter mit VR“); Rückmeldung: Muskeln flackern an Kontaktstellen und sind alle gleich rot |
-| 5 | Stereo-Modus | in Arbeit (Headset: Gear VR, siehe [docs/Headset.md](docs/Headset.md)) |
+| 5 | Stereo-Modus | umgesetzt, wartet auf Abnahme ([Testanleitung](docs/Testanleitung-M5.md); Headset: Gear VR, siehe [docs/Headset.md](docs/Headset.md)) |
 | 4 | Abfragen + Lernen | offen – nach 5, dann gleich für die Brille |
 | 6 | Ausbau | offen |
 
