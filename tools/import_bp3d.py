@@ -269,6 +269,8 @@ class Part:
     mesh: object = field(repr=False)
     cap: int = 0
     original_faces: int = 0
+    # Muskel-id bzw. FMA-ID des Knochens; Teile desselben Muskels trennen wir nicht.
+    owner: str = ""
 
 
 def boundary_edges(mesh) -> int:
@@ -283,14 +285,94 @@ def to_scenekit(mesh) -> None:
     mesh.vertices = (mesh.vertices @ ROTATION.T) * MM_TO_M
 
 
-def clean(mesh, max_faces: int):
-    """Degenerierte Flächen entfernen, ggf. reduzieren, Normalen nach außen."""
+def points_inside(mesh, vertices: np.ndarray, candidates: np.ndarray, chunk: int = 1000):
+    """Welche Kandidaten liegen innerhalb von `mesh`? Entscheidet über den
+    nächsten Oberflächenpunkt und dessen Flächennormale (nach außen) – braucht
+    viel weniger Speicher als trimeshs Strahltest. Gibt Indizes, nächste Punkte
+    und Dreiecke der innen liegenden Vertices zurück."""
     import trimesh
 
-    # Keine Duplikat-Entfernung: Einige Muskeln bestehen aus mehreren Hüllen,
-    # die sich Flächen mit entgegengesetzter Orientierung teilen.
+    found, closest_points, closest_triangles = [], [], []
+    for start in range(0, len(candidates), chunk):
+        index = candidates[start:start + chunk]
+        points = vertices[index]
+        closest, _, triangles = trimesh.proximity.closest_point(mesh, points)
+        inside = ((points - closest) * mesh.face_normals[triangles]).sum(axis=1) < 0
+        found.append(index[inside])
+        closest_points.append(closest[inside])
+        closest_triangles.append(triangles[inside])
+    return np.concatenate(found), np.concatenate(closest_points), np.concatenate(closest_triangles)
+
+
+def separate_overlaps(parts: list["Part"], gap_mm: float, max_shift_mm: float, iterations: int = 2) -> int:
+    """Muskeln aus anderen Muskeln und Knochen herausschieben.
+
+    BodyParts3D-Muskeln durchdringen sich an Kontaktstellen um bis zu einige
+    Millimeter; die sich schneidenden Flächen flimmern beim Betrachten. Jeder
+    Muskel-Vertex, der in einem fremden Mesh steckt, wird auf dessen Oberfläche
+    plus `gap_mm` nach außen gesetzt, aber nur wenn er dafür höchstens
+    `max_shift_mm` wandern muss: Tiefere Durchdringungen sind keine flimmernden
+    Kontaktflächen, und dünne Muskelplatten (Trapezius, Rhomboidei) würden beim
+    weiten Verschieben umklappen und Löcher zeigen. Knochen bleiben unverändert.
+    Läuft auf den unreduzierten Original-Meshes (in mm), vor der Polygonreduktion.
+
+    Returns: Anzahl verschobener Vertices."""
+    from scipy.spatial import cKDTree
+
+    moved_total = 0
+    for _ in range(iterations):
+        moved = 0
+        for a in parts:
+            if a.group != "Muskeln":
+                continue
+            for b in parts:
+                if b is a or b.owner == a.owner:
+                    continue
+                lo = np.maximum(a.mesh.bounds[0], b.mesh.bounds[0])
+                hi = np.minimum(a.mesh.bounds[1], b.mesh.bounds[1])
+                if (lo > hi).any():
+                    continue
+                # Nur Vertices im gemeinsamen Quader und nahe an b prüfen
+                # (gemessene Eindringtiefen liegen unter 6 mm).
+                candidates = np.nonzero(((a.mesh.vertices >= lo) & (a.mesh.vertices <= hi)).all(axis=1))[0]
+                if len(candidates) == 0:
+                    continue
+                distance, _ = cKDTree(b.mesh.vertices).query(a.mesh.vertices[candidates], distance_upper_bound=10.0)
+                candidates = candidates[np.isfinite(distance)]
+                if len(candidates) == 0:
+                    continue
+                index, points, triangles = points_inside(b.mesh, a.mesh.vertices, candidates)
+                targets = points + b.mesh.face_normals[triangles] * gap_mm
+                near = np.linalg.norm(targets - a.mesh.vertices[index], axis=1) <= max_shift_mm
+                index, targets = index[near], targets[near]
+                if len(index) == 0:
+                    continue
+                vertices = a.mesh.vertices.copy()
+                vertices[index] = targets
+                a.mesh.vertices = vertices
+                moved += len(index)
+        moved_total += moved
+        if moved == 0:
+            break
+    return moved_total
+
+
+def prepare(mesh) -> None:
+    """Degenerierte Flächen der Originaldaten entfernen (vor dem Trennen).
+
+    Keine Duplikat-Entfernung: Einige Muskeln bestehen aus mehreren Hüllen,
+    die sich Flächen mit entgegengesetzter Orientierung teilen."""
     mesh.update_faces(mesh.nondegenerate_faces())
     mesh.remove_unreferenced_vertices()
+
+
+def clean(mesh, max_faces: int):
+    """Nach dem Trennen: zusammengerutschte Vertices vereinen, ggf. reduzieren,
+    Normalen nach außen. Beim Trennen entstandene flächenlose Splitter bleiben
+    drin – sie sind unsichtbar, und ihr Entfernen würde Löcher reißen."""
+    import trimesh
+
+    mesh.merge_vertices()
     original = len(mesh.faces)
     if original > max_faces:
         mesh = mesh.simplify_quadric_decimation(face_count=max_faces)
@@ -315,19 +397,31 @@ def cmd_build(args) -> None:
     parts: list[Part] = []
     for m in muscles:
         for fma in m["meshNodes"]:
-            parts.append(Part(fma, bp.names[fma], "Muskeln", bp.load_mesh(fma), cap=int(caps["Muskeln"])))
+            parts.append(Part(fma, bp.names[fma], "Muskeln", bp.load_mesh(fma), cap=int(caps["Muskeln"]), owner=m["id"]))
     for bone in config["bones"]:
         fma = bp.resolve(bone["bp3d"])
         if bp.kind(fma) not in ("bone", "cartilage"):
             print(f"WARNUNG: {fma} ({bone['bp3d']}) ist laut IS-A-Hierarchie kein Knochen/Knorpel, "
                   f"sondern „{bp.kind(fma)}“ – bitte Namen prüfen")
         cap = int(bone.get("maxTriangles", caps["Knochen"]))
-        parts.append(Part(fma, bp.names[fma], "Knochen", bp.load_mesh(fma), cap=cap))
+        parts.append(Part(fma, bp.names[fma], "Knochen", bp.load_mesh(fma), cap=cap, owner=fma))
 
     for part in parts:
-        # Erst in Millimetern bereinigen: trimeshs Toleranzen sind absolut und
-        # würden in Metern echte kleine Dreiecke als degeneriert entfernen.
+        prepare(part.mesh)
+
+    gap = float(config.get("separationGap_mm", 0.3))
+    if gap > 0:
+        print("Trenne sich durchdringende Muskeln …", flush=True)
+        max_shift = float(config.get("separationMaxShift_mm", 1.0))
+        moved = separate_overlaps(parts, gap, max_shift)
+        print(f"  {moved} Vertices verschoben (Abstand {gap} mm, höchstens {max_shift} mm weit)")
+
+    for part in parts:
+        # In Millimetern bereinigen: trimeshs Toleranzen sind absolut und
+        # würden in Metern echte kleine Dreiecke als degeneriert behandeln.
         part.mesh, part.original_faces = clean(part.mesh, part.cap)
+
+    for part in parts:
         to_scenekit(part.mesh)
 
     total = sum(len(p.mesh.faces) for p in parts)
@@ -362,6 +456,15 @@ def cmd_build(args) -> None:
         write_preview(Path(args.preview), config, muscles, parts, offset, total, bp)
         print(f"Vorschau: {args.preview}/index.html")
     report(problems, [])
+
+
+def safe_normals(mesh) -> np.ndarray:
+    """Vertex-Normalen ohne NaN (flächenlose Splitter haben keine Richtung)."""
+    normals = np.nan_to_num(np.asarray(mesh.vertex_normals, dtype=np.float64))
+    length = np.linalg.norm(normals, axis=1)
+    normals[length < 1e-6] = (0.0, 1.0, 0.0)
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    return np.ascontiguousarray(normals, dtype=np.float32)
 
 
 def write_usdz(output: Path, config: dict, parts: list[Part], offset: np.ndarray) -> None:
@@ -406,7 +509,7 @@ def write_usdz(output: Path, config: dict, parts: list[Part], offset: np.ndarray
         usd_mesh.CreatePointsAttr(points)
         usd_mesh.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(np.full(len(mesh.faces), 3, dtype=np.int32)))
         usd_mesh.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(np.ascontiguousarray(mesh.faces.ravel(), dtype=np.int32)))
-        usd_mesh.CreateNormalsAttr(Vt.Vec3fArray.FromNumpy(np.ascontiguousarray(mesh.vertex_normals, dtype=np.float32)))
+        usd_mesh.CreateNormalsAttr(Vt.Vec3fArray.FromNumpy(safe_normals(mesh)))
         usd_mesh.SetNormalsInterpolation(UsdGeom.Tokens.vertex)
         usd_mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
         usd_mesh.CreateOrientationAttr(UsdGeom.Tokens.rightHanded)

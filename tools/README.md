@@ -26,10 +26,12 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 ## Was der Export macht
 
 1. Muskeln (aus `muscles.json`) und Knochen (aus der Regionsdatei) über `isa_element_parts.txt` ihren OBJ-Dateien zuordnen; die IS-A-Hierarchie dient als Plausibilitätsprüfung.
-2. Je Konzept ein Mesh: degenerierte Flächen entfernen, bei Bedarf per Quadric-Decimation auf die Dreiecksgrenze reduzieren, Normalen nach außen richten (in Millimetern, wegen trimeshs absoluter Toleranzen).
-3. mm → m und Achsen drehen: BodyParts3D hat Z oben, −Y vorn; danach gilt Y oben, +Z vorn, rechte Körperseite bei −X.
-4. USD schreiben: `/<Region>/Muskeln/<FMA-ID>` und `/<Region>/Knochen/<FMA-ID>`, zwei Materialien. Die Meshes bleiben im gemeinsamen Körper-Koordinatensystem, nur die Wurzel verschiebt die Region in den Ursprung (unten mittig), damit Regionen später zusammenpassen.
-5. Als `.usdz` packen und mit allen USD-Validatoren prüfen; jeder `meshNodes`-Eintrag muss als Knoten existieren.
+2. Je Konzept ein Mesh: degenerierte Flächen entfernen (in Millimetern, wegen trimeshs absoluter Toleranzen).
+3. Durchdringungen trennen: BodyParts3D-Muskeln stecken an Kontaktstellen bis zu einige Millimeter in Nachbarmuskeln und Knochen; die sich schneidenden Flächen flimmern. Muskel-Vertices, die höchstens `separationMaxShift_mm` (1 mm) tief in einem fremden Mesh stecken, werden auf dessen Oberfläche plus `separationGap_mm` (0,3 mm) geschoben. Tiefere Durchdringungen bleiben, weil dünne Muskelplatten sonst umklappen. Knochen bleiben unverändert.
+4. Bei Bedarf per Quadric-Decimation auf die Dreiecksgrenze reduzieren, Normalen nach außen richten.
+5. mm → m und Achsen drehen: BodyParts3D hat Z oben, −Y vorn; danach gilt Y oben, +Z vorn, rechte Körperseite bei −X.
+6. USD schreiben: `/<Region>/Muskeln/<FMA-ID>` und `/<Region>/Knochen/<FMA-ID>`, zwei Materialien. Die Meshes bleiben im gemeinsamen Körper-Koordinatensystem, nur die Wurzel verschiebt die Region in den Ursprung (unten mittig), damit Regionen später zusammenpassen.
+7. Als `.usdz` packen und mit allen USD-Validatoren prüfen; jeder `meshNodes`-Eintrag muss als Knoten existieren.
 
 ## Bekannte Lücken in BodyParts3D 4.0
 

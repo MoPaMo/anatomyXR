@@ -5,6 +5,8 @@
   "output": "AnatomyXR/Resources/Anatomy/schulter.usdz",
   "maxTrianglesPerMesh": { "Muskeln": 8000, "Knochen": 3000 },
   "maxTriangles": 200000,
+  "separationGap_mm": 0.3,
+  "separationMaxShift_mm": 1.0,
   "side": "rechts",
   "bones": [
     { "bp3d": "right scapula", "latin": "Scapula", "german": "Schulterblatt", "maxTriangles": 8000 },
