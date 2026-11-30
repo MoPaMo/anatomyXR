@@ -46,11 +46,24 @@ open AnatomyXR.xcodeproj
 
 Tests: `swift test --package-path Packages/AnatomyCore` (macOS oder Linux).
 
-Die App läuft im Swift-5-Modus mit `SWIFT_STRICT_CONCURRENCY=complete`, damit Concurrency-Hinweise nur Warnungen sind. Auf Swift 6 umstellen, sobald sie auf dem Mac warnungsfrei baut.
+Die App läuft im Swift-5-Modus mit `SWIFT_STRICT_CONCURRENCY=complete`, damit Concurrency-Hinweise nur Warnungen sind. Auf Swift 6 umstellen, sobald sie warnungsfrei baut (siehe Warnungsliste im CI-Lauf).
+
+### CI (GitHub Actions)
+
+`.github/workflows/build.yml` läuft bei Änderungen an Code, Package, `Config/` oder `project.yml`:
+
+1. `core-tests` – `swift test` im Container `swift:6.2-noble`.
+2. `ios-build` – `macos-latest`: xcodegen, `xcodebuild` Release für `generic/platform=iOS` ohne Signierung, Artefakt `AnatomyXR-<run>` mit `AnatomyXR.ipa` (14 Tage). Compiler-Warnungen stehen in der Zusammenfassung des Laufs, bei Fehlschlag zusätzlich das Build-Log als Artefakt.
+
+Der Nutzer installiert die IPA mit Sideloadly/AltStore (sein Mac ist zu alt für aktuelles Xcode), siehe Testanleitung.
 
 ### Cloud-Sessions ohne Mac
 
-Xcode, iOS-SDK und Simulator fehlen dort. Was geht: eine Swift-Toolchain für Linux von swift.org laden und die AnatomyCore-Tests ausführen. App-Code (SwiftUI, GameController, ARKit) lässt sich dort nicht bauen; dem Nutzer dann klar sagen, was ungeprüft ist.
+Xcode, iOS-SDK und Simulator fehlen dort. Vorgehen:
+
+- AnatomyCore lokal testen: Swift-Toolchain für Linux von swift.org laden, `swift test --package-path Packages/AnatomyCore`.
+- App-Code (SwiftUI, GameController, ARKit) nach dem Push über CI prüfen: `gh api "repos/MoPaMo/anatomyXR/actions/runs?head_sha=<sha>"`, dann `…/actions/runs/<id>/jobs` und bei Fehlern `…/actions/jobs/<job-id>/logs`.
+- Was auf echter Hardware laufen muss, bleibt ungeprüft; das dem Nutzer klar sagen.
 
 ## Konventionen
 

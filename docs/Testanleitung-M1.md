@@ -2,25 +2,29 @@
 
 **Abnahmekriterium:** Für jede physische Taste des Anki-Controllers ist zu sehen, welches Element ankommt.
 
-## 1. Einmalig einrichten (Mac)
+## 1. App aufs iPhone bringen
 
-1. Xcode 16 oder neuer, dazu xcodegen: `brew install xcodegen`
-2. Repo klonen und Branch `claude/new-session-daq0ef` auschecken.
-3. Signierung eintragen:
-   ```sh
-   cp Config/Local.xcconfig.example Config/Local.xcconfig
-   ```
-   In `Config/Local.xcconfig` bei `DEVELOPMENT_TEAM` die Team-ID eintragen (Xcode › Settings › Accounts › Team auswählen; bei kostenloser Apple-ID das „Personal Team“).
-4. Projekt erzeugen und öffnen:
-   ```sh
-   xcodegen generate
-   open AnatomyXR.xcodeproj
-   ```
-5. iPhone per Kabel anschließen, oben als Ziel wählen, **Run** (⌘R).
-   - Beim ersten Mal auf dem iPhone: *Einstellungen › Datenschutz & Sicherheit › Entwicklermodus* einschalten und neu starten.
-   - Bei kostenloser Apple-ID: *Einstellungen › Allgemein › VPN & Geräteverwaltung* › Entwickler-App vertrauen. Die App läuft nach 7 Tagen ab.
+### Weg A: fertige IPA von GitHub (ohne Xcode)
 
-> Diese Session hatte keinen Mac. Die Logik in `Packages/AnatomyCore` ist getestet (18 Tests, unter Linux grün), `ControllerMonitor` wurde gegen einen nachgebauten GameController-Stub typgeprüft. Die SwiftUI-Views und der Xcode-Build selbst sind **ungetestet**. Falls der Build fehlschlägt, schick mir die Fehlermeldungen.
+GitHub baut die App bei jeder Code-Änderung automatisch (Workflow „Build“).
+
+1. **Sideloadly** installieren (sideloadly.io, für macOS und Windows). Open-Source-Alternative: **AltStore** mit AltServer.
+2. Auf GitHub im Repo › **Actions** › **Build** › den neuesten Lauf mit grünem Haken öffnen. Unten unter **Artifacts** `AnatomyXR-<Nummer>` herunterladen (dafür bei GitHub angemeldet sein) und die ZIP entpacken. Darin liegt `AnatomyXR.ipa`.
+3. iPhone per USB an den Mac, Sideloadly öffnen, die `.ipa` hineinziehen, Apple-ID eintragen, **Start**.
+   - Sideloadly ist ein Drittanbieter-Tool und bekommt dein Apple-ID-Passwort. Wer das nicht möchte, legt dafür eine zweite, kostenlose Apple-ID an.
+4. Auf dem iPhone:
+   - *Einstellungen › Allgemein › VPN & Geräteverwaltung* › deine Apple-ID › **Vertrauen**.
+   - *Einstellungen › Datenschutz & Sicherheit › Entwicklermodus* einschalten, iPhone neu starten.
+5. Mit kostenloser Apple-ID läuft die App nach 7 Tagen ab; dann Schritt 3 wiederholen.
+
+### Weg B: selbst bauen mit Xcode
+
+Braucht Xcode 16 oder neuer, also mindestens macOS 14.5.
+
+1. `brew install xcodegen`, Repo klonen, Branch `claude/new-session-daq0ef` auschecken.
+2. `cp Config/Local.xcconfig.example Config/Local.xcconfig` und dort bei `DEVELOPMENT_TEAM` die Team-ID eintragen (Xcode › Settings › Accounts; bei kostenloser Apple-ID das „Personal Team“).
+3. `xcodegen generate`, dann `open AnatomyXR.xcodeproj`.
+4. iPhone per Kabel anschließen, als Ziel wählen, **Run** (⌘R). Entwicklermodus und Vertrauen wie in Weg A, Schritt 4.
 
 ## 2. Controller koppeln
 

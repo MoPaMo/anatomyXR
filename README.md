@@ -7,6 +7,10 @@ Muskel-Lern-App für iOS (Swift, ARKit, SceneKit): Skelettmuskulatur als 3D-Mode
 
 ## Bauen
 
+Ohne eigenes Xcode: GitHub Actions baut bei jeder Code-Änderung eine unsignierte `AnatomyXR.ipa` (Actions › Build › Artifacts), installierbar mit Sideloadly oder AltStore. Details in der Testanleitung.
+
+Mit Xcode 16+:
+
 ```sh
 brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # Team-ID eintragen
