@@ -1,0 +1,109 @@
+# Automatischer Build: testet AnatomyCore unter Linux und baut die iOS-App
+# unsigniert auf einem macOS-Runner. Das Ergebnis (AnatomyXR.ipa) liegt als
+# Artefakt am Workflow-Lauf und wird mit Sideloadly/AltStore installiert.
+name: Build
+
+on:
+  push:
+    paths:
+      - "AnatomyXR/**"
+      - "Packages/**"
+      - "Config/**"
+      - "project.yml"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "AnatomyXR/**"
+      - "Packages/**"
+      - "Config/**"
+      - "project.yml"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    name: AnatomyCore-Tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        run: swift test --package-path Packages/AnatomyCore
+
+  ios-build:
+    name: iOS-App bauen
+    needs: core-tests
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode-Version
+        run: xcodebuild -version
+
+      - name: xcodegen installieren
+        run: brew install xcodegen
+
+      - name: Projekt erzeugen
+        run: xcodegen generate
+
+      - name: App bauen (unsigniert)
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild build \
+            -project AnatomyXR.xcodeproj \
+            -scheme AnatomyXR \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build/xcodebuild.log
+
+      - name: Warnungen zusammenfassen
+        if: always()
+        run: |
+          {
+            echo "### Compiler-Warnungen"
+            if [ -f build/xcodebuild.log ] && grep -qE '(warning|error): ' build/xcodebuild.log; then
+              echo '```'
+              grep -E '(warning|error): ' build/xcodebuild.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u
+              echo '```'
+            else
+              echo "keine"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: IPA packen
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/AnatomyXR.app build/Payload/
+          cd build && zip -qry AnatomyXR.ipa Payload
+
+      - name: IPA hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnatomyXR-${{ github.run_number }}
+          path: build/AnatomyXR.ipa
+          retention-days: 14
+
+      - name: Build-Log hochladen
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log-${{ github.run_number }}
+          path: build/xcodebuild.log
+          retention-days: 7
