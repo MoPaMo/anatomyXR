@@ -31,13 +31,15 @@ final class AnatomyModel {
             throw AnatomyModelError.missingAsset(region)
         }
         let scene = try SCNScene(url: url, options: nil)
+        // Lokale Referenz: Closures dürfen `self` vor Ende der Initialisierung nicht fangen.
+        let root = node
         for child in scene.rootNode.childNodes {
-            node.addChildNode(child)
+            root.addChildNode(child)
         }
         self.catalog = catalog
 
         for muscle in catalog.muscles(inRegion: region) {
-            let nodes = muscle.meshNodes.compactMap { node.childNode(withName: $0, recursively: true) }
+            let nodes = muscle.meshNodes.compactMap { root.childNode(withName: $0, recursively: true) }
             // Eigene Materialkopien, damit sich einzelne Muskeln hervorheben lassen.
             for meshNode in nodes {
                 guard let geometry = meshNode.geometry?.copy() as? SCNGeometry else { continue }
@@ -46,8 +48,8 @@ final class AnatomyModel {
             }
             muscleNodes[muscle.id] = nodes
         }
-        boneNodes = catalog.bones(inRegion: region).compactMap { node.childNode(withName: $0.id, recursively: true) }
-        height = Self.verticalExtent(of: node)
+        boneNodes = catalog.bones(inRegion: region).compactMap { root.childNode(withName: $0.id, recursively: true) }
+        height = Self.verticalExtent(of: root)
     }
 
     /// Muskel oder Knochen zu einem getroffenen Knoten (sucht auch in Elternknoten).
