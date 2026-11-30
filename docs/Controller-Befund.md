@@ -28,13 +28,14 @@ Nicht ausgelöst wurden: beide Sticks, Stick-Klicks und die Home-/Xbox-Taste (Sy
 
 Kürzeste gemessene Drücke: 0,12–0,15 s. Ein „langer Druck“ ab 0,5 s ist damit gut unterscheidbar.
 
+## Antworten des Nutzers (30.11.2026)
+
+- **Keine Sticks.** Der Controller hat nur Steuerkreuz und Tasten.
+- **Ansicht-Taste löst einen Screenshot aus.** Die Systemgeste ist aktiv.
+
 ## Folgen für die Belegung (ab Meilenstein 3)
 
-- Hat der Controller keine Sticks (offen, siehe unten), müssen Drehen, Zoomen und Verschieben über das Steuerkreuz laufen, z. B. Steuerkreuz = drehen, mit gehaltenem LB = zoomen, mit gehaltenem RB = verschieben.
-- „Ansicht“ (Button Options) ist von iOS für eine Systemgeste belegt. Vor der Nutzung in der App `preferredSystemGestureState = .disabled` setzen und prüfen, ob die Taste dann zuverlässig nur in der App wirkt; sonst eine andere Taste für „Modell neu platzieren“ nehmen.
+- Drehen, Zoomen und Verschieben laufen über das Steuerkreuz, z. B. Steuerkreuz = drehen, mit gehaltenem LB = zoomen, mit gehaltenem RB = verschieben.
+- „Ansicht“ (Button Options) nicht für App-Aktionen einplanen. Versuch: `preferredSystemGestureState = .disabled`; nur wenn danach zuverlässig kein Screenshot mehr kommt, darf die Taste belegt werden. „Modell neu platzieren“ bekommt standardmäßig eine andere Taste (z. B. Menü lang drücken).
 - Trigger sind faktisch digital und können wie normale Tasten belegt werden.
-
-## Offene Fragen an den Nutzer
-
-- Hat der Controller Sticks, die im Test nur nicht benutzt wurden?
-- Ist beim Drücken der Ansicht-Taste auf dem iPhone etwas passiert (z. B. Screenshot, Aufnahme)?
+- Verfügbar sind damit sicher: A, B, X, Y, Menü, Steuerkreuz (4 Richtungen), LB, RB, LT, RT, jeweils kurz und lang.

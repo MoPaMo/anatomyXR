@@ -16,7 +16,7 @@ Der vollständige Plan steht in [`docs/Projektplan.md`](docs/Projektplan.md).
 | # | Meilenstein | Stand |
 | --- | --- | --- |
 | 1 | Controller-Diagnose | abgenommen am 30.11.2026, Ergebnis: [Controller-Befund](docs/Controller-Befund.md) |
-| 2 | Daten-Pipeline | umgesetzt, wartet auf Abnahme ([Testanleitung](docs/Testanleitung-M2.md)) |
+| 2 | Daten-Pipeline | abgenommen am 30.11.2026 (Schulter, ohne M. latissimus dorsi – fehlt in BodyParts3D) |
 | 3 | Inspizieren (mono) | offen |
 | 4 | Abfragen + Lernen (mono) | offen |
 | 5 | Stereo-Modus | offen |
