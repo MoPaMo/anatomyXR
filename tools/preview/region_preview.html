@@ -1,0 +1,269 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a dissection lightbox next to an atlas key: the model lies on a dark box, the legend reads like a plate index
+   PICTURE the live 3D region, every muscle in its own warm hue, selection lit in gold
+   COLOUR white page (night #111315), dark ink, lightbox #1b1d20, muscle crimson, bone ivory, gold for selection
+   TYPE Source Serif 4 600 for Latin names and title + Inter for everything else
+   LAYOUT laptop: title row with view buttons, viewer 62% left, detail card + index right; phone: title, viewer, toggles, detail, index */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181a,#ecebe8);--muted:light-dark(#585e66,#a6aab0);--line:light-dark(#e2e0dc,#2b2e33);--panel:light-dark(#f6f4f1,#191b1e);--box:#1b1d20;--red:#b3262d;--gold:#f2b705;--chip:light-dark(#fbeaea,#3a1d1f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-block:28px 18px}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.main{padding-block:0 40px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+.stage{position:relative;height:min(76vh,760px);min-height:420px;background:var(--box);border-radius:12px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;inset:0;display:grid;place-items:center;color:#c9c5be;font-size:15px;padding:24px;text-align:center}
+.axes{position:absolute;left:14px;bottom:12px;color:#b9b4ac;font-size:13px;line-height:1.4;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:rgba(17,19,21,.92);color:#f3f1ec;border:1px solid #3a3d42;border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.35;max-width:260px;transform:translate(14px,14px)}
+.tip b{font:600 15px "Source Serif 4",Georgia,serif}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;font-size:15px}
+.toggles label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.toggles input{width:20px;height:20px;accent-color:var(--red)}
+.toggles button{margin-left:auto}
+.side{display:grid;gap:18px;position:sticky;top:16px}
+.detail{background:var(--panel);border-radius:12px;padding:20px}
+.detail h2{font:600 28px/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0}
+.detail .de{color:var(--muted);margin:4px 0 12px}
+.badge{display:inline-block;font-size:13px;font-weight:600;background:var(--chip);color:var(--red);border-radius:6px;padding:2px 8px;margin-right:6px}
+.meta{font-size:14px;color:var(--muted)}
+dl{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0}
+.nodes{margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.nodes code{font:500 13px ui-monospace,Menlo,monospace;color:var(--ink)}
+.index h3{font:600 15px Inter,system-ui,sans-serif;margin:14px 0 6px;color:var(--muted)}
+.index h3:first-child{margin-top:0}
+.items{display:grid;gap:4px}
+.item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:40px;padding:6px 10px;border-color:transparent;background:transparent}
+.item:hover{background:var(--panel)}
+.item[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--gold)}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.item .la{font:600 16px "Source Serif 4",Georgia,serif}
+.item .ge{color:var(--muted);font-size:14px;margin-left:auto;text-align:right}
+.foot{padding-block:0 32px;font-size:13px;color:var(--muted)}
+.foot a{color:inherit}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.stage{height:62svh;min-height:340px}}
+@media(max-width:600px){.toggles button{margin-left:0}.item .ge{display:none}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style>
+
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1 id="title">__TITLE__</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="views" role="group" aria-label="Ansicht">
+      <button data-view="vorne">Vorne</button>
+      <button data-view="hinten">Hinten</button>
+      <button data-view="rechts">Rechts</button>
+      <button data-view="oben">Oben</button>
+    </div>
+  </div>
+</header>
+
+<main class="band main">
+  <div class="wrap grid">
+    <section aria-label="3D-Modell">
+      <div class="stage" id="stage">
+        <canvas id="cv"></canvas>
+        <div class="hint" id="hint">Modell wird geladen …</div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="axes">+Y oben, +Z vorne<br>rechte Körperseite bei −X</div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-bones" checked> Knochen</label>
+        <label><input type="checkbox" id="t-l1" checked> Schicht 1</label>
+        <label><input type="checkbox" id="t-l2" checked> Schicht 2</label>
+        <label><input type="checkbox" id="t-l3" checked> Schicht 3</label>
+        <button id="isolate" aria-pressed="false">Nur Auswahl</button>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="detail" id="detail"></div>
+      <nav class="index" id="index" aria-label="Muskeln"></nav>
+    </aside>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">3D-Daten: BodyParts3D 4.0, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Ursprung, Ansatz, Innervation und Funktion sind von Claude vorbefüllt und noch nicht geprüft.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>const DATA = /*__DATA__*/null;</script>
+<script>
+{
+const D = DATA;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const hues = ["#b3262d", "#d4612f", "#8f2850", "#c98a3c", "#7c1f22", "#e07563", "#a9513b", "#c93e5a", "#86512c", "#d97f90", "#9b3a2a", "#e39a52"];
+const LAYERS = {1: "Schicht 1 – oberflächlich", 2: "Schicht 2", 3: "Schicht 3 – tief"};
+const byNode = {};
+D.muscles.forEach((m, i) => { m.color = hues[i % hues.length]; m.nodes.forEach(n => byNode[n.fma] = {kind: "muscle", m, part: n.bp3d}); });
+D.bones.forEach(b => byNode[b.fma] = {kind: "bone", b});
+const fmt = n => n.toLocaleString("de-DE");
+$("lede").textContent = `${D.muscles.length} Muskeln der rechten ${D.title}, ${D.bones.length} Knochen und Rippenknorpel als Referenz, ${fmt(D.triangles)} Dreiecke. Gleiche Pipeline wie ${D.asset}; die Knotennamen sind die FMA-IDs.`;
+
+let sel = D.muscles.find(m => m.id.startsWith("deltoideus")) || D.muscles[0];
+let hover = null, isolate = false;
+
+function renderIndex() {
+  const groups = [1, 2, 3].map(l => [l, D.muscles.filter(m => m.layer === l)]).filter(([, ms]) => ms.length);
+  $("index").innerHTML = groups.map(([l, ms]) => `<h3>${esc(LAYERS[l])}</h3><div class="items">${ms.map(m =>
+    `<button class="item" data-id="${esc(m.id)}" aria-pressed="${m === sel}"><span class="sw" style="background:${m.color}"></span><span class="la">${esc(m.latin)}</span><span class="ge">${esc(m.german)}</span></button>`).join("")}</div>`).join("");
+}
+function renderDetail(info) {
+  if (!info) { $("detail").innerHTML = `<p class="meta">Muskel im Modell oder in der Liste antippen.</p>`; return; }
+  if (info.kind === "bone") {
+    const b = info.b;
+    $("detail").innerHTML = `<h2>${esc(b.latin)}</h2><p class="de">${esc(b.german)}</p><p class="meta">Referenzschicht Knochen</p><ul class="nodes"><li><code>${esc(b.fma)}</code> ${esc(b.bp3d)}</li></ul>`;
+    return;
+  }
+  const m = info.m;
+  const rows = [["Ursprung", m.origin], ["Ansatz", m.insertion], ["Innervation", m.innervation], ["Funktion", m.action]];
+  $("detail").innerHTML = `<h2>${esc(m.latin)}</h2><p class="de">${esc(m.german)}</p>
+    <span class="badge">${m.verified ? "geprüft" : "unbestätigt"}</span><span class="meta">${esc(LAYERS[m.layer] || "Schicht " + m.layer)}</span>
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <ul class="nodes">${m.nodes.map(n => `<li><code>${esc(n.fma)}</code> ${esc(n.bp3d)}</li>`).join("")}</ul>`;
+}
+renderIndex();
+renderDetail({kind: "muscle", m: sel});
+
+const stage = $("stage"), cv = $("cv");
+const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b1d20);
+const cam = new THREE.PerspectiveCamera(32, 1, 0.01, 20);
+scene.add(cam);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3330, 0.75));
+const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
+keyLight.position.set(0.5, 0.8, 0.4);
+cam.add(keyLight);
+const ctl = new THREE.OrbitControls(cam, cv);
+ctl.enableDamping = true;
+const meshes = [];
+const center = new THREE.Vector3();
+let radius = 0.3;
+
+const VIEWS = {vorne: [0, 0, 1], hinten: [0, 0, -1], rechts: [-1, 0, 0], oben: [0, 1, 0.02]};
+function setView(name) {
+  const v = VIEWS[name] || VIEWS.vorne;
+  const dir = new THREE.Vector3(...v).normalize();
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * 1.02;
+  cam.position.copy(center).addScaledVector(dir, dist);
+  ctl.target.copy(center);
+  ctl.update();
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
+}
+function infoOf(mesh) { return byNode[mesh.name] || byNode[mesh.parent && mesh.parent.name]; }
+function paint() {
+  const on = {bones: $("t-bones").checked, 1: $("t-l1").checked, 2: $("t-l2").checked, 3: $("t-l3").checked};
+  for (const mesh of meshes) {
+    const info = mesh.userData.info;
+    const isSel = info && info.kind === "muscle" ? info.m === sel : info && info.b === sel;
+    const isHover = hover && info && (info.m ? info.m === hover : info.b === hover);
+    mesh.visible = !info ? true : info.kind === "bone" ? on.bones : on[info.m.layer] !== false && (!isolate || isSel);
+    mesh.material.emissive.set(isSel ? 0xf2b705 : isHover ? 0x6b4a10 : 0x000000);
+    mesh.material.emissiveIntensity = isSel ? 0.45 : 0.6;
+  }
+}
+function select(target) {
+  sel = target;
+  renderDetail(target ? (target.latin && target.nodes ? {kind: "muscle", m: target} : {kind: "bone", b: target}) : null);
+  renderIndex();
+  paint();
+}
+
+new THREE.GLTFLoader().load(D.glb, gltf => {
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const info = infoOf(o);
+    o.userData.info = info;
+    const color = info ? (info.kind === "muscle" ? info.m.color : "#e6dac3") : "#888888";
+    o.material = new THREE.MeshStandardMaterial({color, roughness: info && info.kind === "bone" ? 0.75 : 0.5, metalness: 0});
+    meshes.push(o);
+  });
+  scene.add(gltf.scene);
+  const box = new THREE.Box3().setFromObject(gltf.scene);
+  box.getCenter(center);
+  radius = box.getSize(new THREE.Vector3()).length() / 2;
+  cam.near = radius / 100; cam.far = radius * 20; cam.updateProjectionMatrix();
+  $("hint").hidden = true;
+  paint();
+  setView(location.hash.slice(1));
+  window.__ready = true;
+}, undefined, err => { $("hint").textContent = "Modell konnte nicht geladen werden."; console.error(err); });
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+function pick(ev) {
+  const r = cv.getBoundingClientRect();
+  ptr.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ptr, cam);
+  const hit = ray.intersectObjects(meshes.filter(m => m.visible), false)[0];
+  return hit ? hit.object.userData.info : null;
+}
+let down = null;
+cv.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+cv.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const info = pick(e);
+  select(info ? (info.kind === "muscle" ? info.m : info.b) : null);
+});
+cv.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || e.buttons) return;
+  const info = pick(e);
+  const target = info ? (info.kind === "muscle" ? info.m : info.b) : null;
+  const tip = $("tip");
+  if (target) {
+    const r = stage.getBoundingClientRect();
+    tip.innerHTML = `<b>${esc(target.latin)}</b><br>${esc(target.german)}${info.part ? `<br><span style="color:#b9b4ac">${esc(info.part)}</span>` : ""}`;
+    tip.style.left = Math.min(e.clientX - r.left, r.width - 280) + "px";
+    tip.style.top = (e.clientY - r.top) + "px";
+    tip.hidden = false;
+  } else tip.hidden = true;
+  if (target !== hover) { hover = target; paint(); }
+});
+cv.addEventListener("pointerleave", () => { $("tip").hidden = true; hover = null; paint(); });
+
+$("index").addEventListener("click", e => {
+  const b = e.target.closest("[data-id]");
+  if (b) select(D.muscles.find(m => m.id === b.dataset.id));
+});
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.view; }));
+window.addEventListener("hashchange", () => setView(location.hash.slice(1)));
+["t-bones", "t-l1", "t-l2", "t-l3"].forEach(id => $(id).addEventListener("change", paint));
+$("isolate").addEventListener("click", e => { isolate = !isolate; e.currentTarget.setAttribute("aria-pressed", String(isolate)); paint(); });
+
+const sizeObserver = new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h;
+  cam.updateProjectionMatrix();
+});
+sizeObserver.observe(stage);
+(function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+}
+</script>

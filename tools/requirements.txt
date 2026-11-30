@@ -1,0 +1,8 @@
+# Python-Werkzeuge für die Daten-Pipeline (nicht Teil der App).
+# Installation: python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
+numpy==2.5.5
+trimesh==5.2.2
+scipy==1.18.1                # von trimesh für Normalen/Graphen genutzt
+networkx==3.7
+fast-simplification==0.2.0   # Polygonreduktion für trimesh
+usd-core==26.11              # Pixars USD-Bibliothek zum Schreiben/Prüfen von .usdz

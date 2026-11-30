@@ -1,0 +1,1054 @@
+kind	bp3d_name	fma_id	element_files	isa_parents
+bone	atlas	FMA12519	FJ3176	cervical vertebra
+bone	atypical rib	FMA7596	FJ3228 FJ3229 FJ3334 FJ3336	true rib
+bone	axis	FMA12520	FJ3177	cervical vertebra
+bone	calcaneus	FMA24496	FJ3256 FJ3360	tarsal bone
+bone	capitate	FMA23727	FJ3257 FJ3361	distal carpal bone
+bone	carpal bone	FMA23889	FJ3257 FJ3261 FJ3268 FJ3276 FJ3278 FJ3283 FJ3284 FJ3285 FJ3361 FJ3367 FJ3374 FJ3382 FJ3383 FJ3388 FJ3389 FJ3390	short bone
+bone	cervical vertebra	FMA9915	FJ3161 FJ3164 FJ3167 FJ3170 FJ3172 FJ3176 FJ3177	vertebra
+bone	clavicle	FMA13321	FJ3237 FJ3362	long bone
+bone	cuboid bone	FMA24527	FJ3258 FJ3364	tarsal bone
+bone	cuneiform bone	FMA24517	FJ3264 FJ3267 FJ3271 FJ3370 FJ3373 FJ3377	tarsal bone
+bone	distal carpal bone	FMA33303	FJ3257 FJ3261 FJ3283 FJ3284 FJ3361 FJ3367 FJ3388 FJ3389	carpal bone
+bone	distal phalanx of big toe	FMA32627	FJ3182 FJ3192	phalanx of big toe
+bone	distal phalanx of fourth toe	FMA32630	FJ3181 FJ3191	phalanx of fourth toe
+bone	distal phalanx of index finger	FMA23946	FJ3183 FJ3193	phalanx of index finger
+bone	distal phalanx of left big toe	FMA32651	FJ3182	distal phalanx of big toe
+bone	distal phalanx of left fourth toe	FMA32657	FJ3181	distal phalanx of fourth toe
+bone	distal phalanx of left index finger	FMA23953	FJ3183	distal phalanx of index finger
+bone	distal phalanx of left little finger	FMA23959	FJ3184	distal phalanx of little finger
+bone	distal phalanx of left little toe	FMA32659	FJ3185	distal phalanx of little toe
+bone	distal phalanx of left middle finger	FMA23955	FJ3186	distal phalanx of middle finger
+bone	distal phalanx of left ring finger	FMA23957	FJ3187	distal phalanx of ring finger
+bone	distal phalanx of left second toe	FMA32653	FJ3179	distal phalanx of second toe
+bone	distal phalanx of left third toe	FMA32655	FJ3180	distal phalanx of third toe
+bone	distal phalanx of left thumb	FMA23951	FJ3188	distal phalanx of thumb
+bone	distal phalanx of little finger	FMA23949	FJ3184 FJ3194	phalanx of little finger
+bone	distal phalanx of little toe	FMA32631	FJ3185 FJ3195	phalanx of little toe
+bone	distal phalanx of middle finger	FMA23947	FJ3186 FJ3196	phalanx of middle finger
+bone	distal phalanx of right big toe	FMA32650	FJ3192	distal phalanx of big toe
+bone	distal phalanx of right fourth toe	FMA32656	FJ3191	distal phalanx of fourth toe
+bone	distal phalanx of right index finger	FMA24460	FJ3193	distal phalanx of index finger
+bone	distal phalanx of right little finger	FMA24463	FJ3194	distal phalanx of little finger
+bone	distal phalanx of right little toe	FMA32658	FJ3195	distal phalanx of little toe
+bone	distal phalanx of right middle finger	FMA24461	FJ3196	distal phalanx of middle finger
+bone	distal phalanx of right ring finger	FMA24462	FJ3197	distal phalanx of ring finger
+bone	distal phalanx of right second toe	FMA32652	FJ3189	distal phalanx of second toe
+bone	distal phalanx of right third toe	FMA32654	FJ3190	distal phalanx of third toe
+bone	distal phalanx of right thumb	FMA24459	FJ3198	distal phalanx of thumb
+bone	distal phalanx of ring finger	FMA23948	FJ3187 FJ3197	phalanx of ring finger
+bone	distal phalanx of second toe	FMA32628	FJ3179 FJ3189	phalanx of second toe
+bone	distal phalanx of third toe	FMA32629	FJ3180 FJ3190	phalanx of third toe
+bone	distal phalanx of thumb	FMA23945	FJ3188 FJ3198	phalanx of thumb
+bone	eighth rib	FMA8120	FJ3235 FJ3347	false rib
+bone	eighth thoracic vertebra	FMA9991	FJ3174	thoracic vertebra
+bone	eleventh rib	FMA8499	FJ3226 FJ3331	floating rib
+bone	eleventh thoracic vertebra	FMA10059	FJ3155	thoracic vertebra
+bone	ethmoid	FMA52740	FJ3199	pneumatized bone
+bone	false rib	FMA7594	FJ3225 FJ3226 FJ3227 FJ3235 FJ3236 FJ3330 FJ3331 FJ3332 FJ3347 FJ3348	rib
+bone	femur	FMA9611	FJ3259 FJ3365	long bone
+bone	fibula	FMA24479	FJ3260 FJ3366	long bone
+bone	fifth cervical vertebra	FMA12523	FJ3167	cervical vertebra
+bone	fifth lumbar vertebra	FMA13076	FJ3168	lumbar vertebra
+bone	fifth metacarpal bone	FMA23903	FJ3252 FJ3358	metacarpal bone
+bone	fifth metatarsal bone	FMA24506	FJ3253 FJ3359	metatarsal bone
+bone	fifth rib	FMA7776	FJ3232 FJ3342	typical rib
+bone	fifth thoracic vertebra	FMA9922	FJ3169	thoracic vertebra
+bone	first lumbar vertebra	FMA13072	FJ3157	lumbar vertebra
+bone	first metacarpal bone	FMA23899	FJ3240 FJ3350	metacarpal bone
+bone	first metatarsal bone	FMA24502	FJ3241 FJ3351	metatarsal bone
+bone	first rib	FMA7597	FJ3228 FJ3334	atypical rib
+bone	first thoracic vertebra	FMA9165	FJ3158	thoracic vertebra
+bone	flat bone	FMA7476	FJ3152 FJ3200 FJ3272 FJ3274 FJ3279 FJ3288 FJ3309 FJ3378 FJ3380 FJ3384	bone organ
+bone	floating rib	FMA7595	FJ3226 FJ3227 FJ3331 FJ3332	false rib
+bone	fourth cervical vertebra	FMA12522	FJ3164	cervical vertebra
+bone	fourth lumbar vertebra	FMA13075	FJ3165	lumbar vertebra
+bone	fourth metacarpal bone	FMA23902	FJ3249 FJ3356	metacarpal bone
+bone	fourth metatarsal bone	FMA24505	FJ3250 FJ3357	metatarsal bone
+bone	fourth rib	FMA7749	FJ3231 FJ3340	typical rib
+bone	fourth thoracic vertebra	FMA9248	FJ3166	thoracic vertebra
+bone	frontal bone	FMA52734	FJ3200	flat bone
+bone	hamate	FMA23730	FJ3261 FJ3367	distal carpal bone
+bone	hip bone	FMA16585	FJ3152 FJ3288	flat bone
+bone	humerus	FMA13303	FJ3262 FJ3368	long bone
+bone	hyoid bone	FMA52749	FJ2772 FJ3201	irregular bone
+bone	inferior nasal concha	FMA54736	FJ3263 FJ3369	irregular bone
+bone	intermediate cuneiform bone	FMA24519	FJ3264 FJ3370	cuneiform bone
+bone	irregular bone	FMA7477	FJ2772 FJ3154 FJ3155 FJ3156 FJ3157 FJ3158 FJ3159 FJ3160 FJ3161 FJ3162 FJ3163 FJ3164 FJ3165 FJ3166 FJ3167 FJ3168 FJ3169 FJ3170 FJ3171 FJ3172 FJ3173 FJ3174 FJ3175 FJ3176 FJ3177 FJ3199 FJ3201 FJ3263 FJ3265 FJ3269 FJ3273 FJ3281 FJ3287 FJ3289 FJ3369 FJ3371 FJ3375 FJ3379 FJ3386 FJ3392 FJ3393 FJ3394 FJ3395	bone organ
+bone	lacrimal bone	FMA52741	FJ3265 FJ3371	irregular bone
+bone	lateral cuneiform bone	FMA24520	FJ3267 FJ3373	cuneiform bone
+bone	left calcaneus	FMA24498	FJ3256	calcaneus
+bone	left capitate	FMA24447	FJ3257	capitate
+bone	left clavicle	FMA13323	FJ3237	clavicle
+bone	left cuboid bone	FMA24529	FJ3258	cuboid bone
+bone	left eighth rib	FMA8310	FJ3235	eighth rib
+bone	left eleventh rib	FMA8532	FJ3226	eleventh rib
+bone	left femur	FMA24475	FJ3259	femur
+bone	left fibula	FMA24481	FJ3260	fibula
+bone	left fifth metacarpal bone	FMA24473	FJ3252	fifth metacarpal bone
+bone	left fifth metatarsal bone	FMA24516	FJ3253	fifth metatarsal bone
+bone	left fifth rib	FMA8093	FJ3232	fifth rib
+bone	left first metacarpal bone	FMA24465	FJ3240	first metacarpal bone
+bone	left first metatarsal bone	FMA24508	FJ3241	first metatarsal bone
+bone	left first rib	FMA7987	FJ3228	first rib
+bone	left fourth metacarpal bone	FMA24471	FJ3249	fourth metacarpal bone
+bone	left fourth metatarsal bone	FMA24514	FJ3250	fourth metatarsal bone
+bone	left fourth rib	FMA8148	FJ3231	fourth rib
+bone	left hamate	FMA24449	FJ3261	hamate
+bone	left hip bone	FMA16587	FJ3288	hip bone
+bone	left humerus	FMA23131	FJ3262	humerus
+bone	left inferior nasal concha	FMA54738	FJ3263	inferior nasal concha
+bone	left intermediate cuneiform bone	FMA24524	FJ3264	intermediate cuneiform bone
+bone	left lacrimal bone	FMA53646	FJ3265	lacrimal bone
+bone	left lateral cuneiform bone	FMA24526	FJ3267	lateral cuneiform bone
+bone	left lunate	FMA24438	FJ3268	lunate
+bone	left maxilla	FMA53650	FJ3269	maxilla
+bone	left medial cuneiform bone	FMA24522	FJ3271	medial cuneiform bone
+bone	left nasal bone	FMA53648	FJ3272	nasal bone
+bone	left ninth rib	FMA8391	FJ3236	ninth rib
+bone	left palatine bone	FMA53656	FJ3273	palatine bone
+bone	left parietal bone	FMA52789	FJ3274	parietal bone
+bone	left patella	FMA24487	FJ3275	patella
+bone	left pisiform	FMA24442	FJ3276	pisiform
+bone	left radius	FMA23465	FJ3277	radius
+bone	left scaphoid	FMA24436	FJ3278	scaphoid
+bone	left scapula	FMA13396	FJ3279	scapula
+bone	left second metacarpal bone	FMA24467	FJ3243	second metacarpal bone
+bone	left second metatarsal bone	FMA24510	FJ3244	second metatarsal bone
+bone	left second rib	FMA8012	FJ3229	second rib
+bone	left seventh rib	FMA8256	FJ3234	seventh rib
+bone	left sixth rib	FMA8202	FJ3233	sixth rib
+bone	left talus	FMA24483	FJ3280	talus
+bone	left temporal bone	FMA52739	FJ3281	temporal bone
+bone	left tenth rib	FMA8472	FJ3225	tenth rib
+bone	left third metacarpal bone	FMA24469	FJ3246	third metacarpal bone
+bone	left third metatarsal bone	FMA24512	FJ3247	third metatarsal bone
+bone	left third rib	FMA8039	FJ3230	third rib
+bone	left tibia	FMA24478	FJ3282	tibia
+bone	left trapezium	FMA24444	FJ3283	trapezium
+bone	left trapezoid	FMA24445	FJ3284	trapezoid
+bone	left triquetral	FMA24440	FJ3285	triquetral
+bone	left twelfth rib	FMA8534	FJ3227	twelfth rib
+bone	left ulna	FMA23468	FJ3286	ulna
+bone	left zygomatic bone	FMA52893	FJ3287	zygomatic bone
+bone	long bone	FMA7474	FJ3179 FJ3180 FJ3181 FJ3182 FJ3183 FJ3184 FJ3185 FJ3186 FJ3187 FJ3188 FJ3189 FJ3190 FJ3191 FJ3192 FJ3193 FJ3194 FJ3195 FJ3196 FJ3197 FJ3198 FJ3225 FJ3226 FJ3227 FJ3228 FJ3229 FJ3230 FJ3231 FJ3232 FJ3233 FJ3234 FJ3235 FJ3236 FJ3237 FJ3240 FJ3241 FJ3243 FJ3244 FJ3246 FJ3247 FJ3249 FJ3250 FJ3252 FJ3253 FJ3259 FJ3260 FJ3262 FJ3277 FJ3282 FJ3286 FJ3291 FJ3292 FJ3293 FJ3294 FJ3295 FJ3296 FJ3297 FJ3298 FJ3299 FJ3300 FJ3301 FJ3302 FJ3303 FJ3304 FJ3305 FJ3306 FJ3310 FJ3311 FJ3312 FJ3313 FJ3314 FJ3315 FJ3316 FJ3317 FJ3318 FJ3319 FJ3320 FJ3321 FJ3322 FJ3323 FJ3324 FJ3325 FJ3326 FJ3327 FJ3328 FJ3329 FJ3330 FJ3331 FJ3332 FJ3334 FJ3336 FJ3338 FJ3340 FJ3342 FJ3344 FJ3346 FJ3347 FJ3348 FJ3349 FJ3350 FJ3351 FJ3352 FJ3353 FJ3354 FJ3355 FJ3356 FJ3357 FJ3358 FJ3359 FJ3362 FJ3365 FJ3366 FJ3368 FJ3387 FJ3391	bone organ
+bone	lumbar vertebra	FMA9921	FJ3157 FJ3159 FJ3162 FJ3165 FJ3168	vertebra
+bone	lunate	FMA23712	FJ3268 FJ3374	proximal carpal bone
+bone	mandible	FMA52748	FJ3289	irregular bone
+bone	manubrium	FMA7486	FJ3290	zone of sternum
+bone	maxilla	FMA9711	FJ3269 FJ3375	pneumatized bone
+bone	medial cuneiform bone	FMA24518	FJ3271 FJ3377	cuneiform bone
+bone	metacarpal bone	FMA9612	FJ3240 FJ3243 FJ3246 FJ3249 FJ3252 FJ3350 FJ3352 FJ3354 FJ3356 FJ3358	long bone
+bone	metatarsal bone	FMA24492	FJ3241 FJ3244 FJ3247 FJ3250 FJ3253 FJ3351 FJ3353 FJ3355 FJ3357 FJ3359	long bone
+bone	middle phalanx of fourth toe	FMA32625	FJ3295 FJ3302	phalanx of fourth toe
+bone	middle phalanx of index finger	FMA23933	FJ3296 FJ3303	phalanx of index finger
+bone	middle phalanx of left fourth toe	FMA32647	FJ3295	middle phalanx of fourth toe
+bone	middle phalanx of left index finger	FMA23938	FJ3296	middle phalanx of index finger
+bone	middle phalanx of left little finger	FMA23944	FJ3297	middle phalanx of little finger
+bone	middle phalanx of left little toe	FMA230988	FJ3298	middle phalanx of little toe
+bone	middle phalanx of left middle finger	FMA23940	FJ3299	middle phalanx of middle finger
+bone	middle phalanx of left ring finger	FMA23942	FJ3291	middle phalanx of ring finger
+bone	middle phalanx of left second toe	FMA32643	FJ3293	middle phalanx of second toe
+bone	middle phalanx of left third toe	FMA32645	FJ3294	middle phalanx of third toe
+bone	middle phalanx of little finger	FMA23936	FJ3297 FJ3304	phalanx of little finger
+bone	middle phalanx of little toe	FMA230984	FJ3298 FJ3305	phalanx of little toe
+bone	middle phalanx of middle finger	FMA23934	FJ3299 FJ3306	phalanx of middle finger
+bone	middle phalanx of right fourth toe	FMA32646	FJ3302	middle phalanx of fourth toe
+bone	middle phalanx of right index finger	FMA24455	FJ3303	middle phalanx of index finger
+bone	middle phalanx of right little finger	FMA24458	FJ3304	middle phalanx of little finger
+bone	middle phalanx of right little toe	FMA230986	FJ3305	middle phalanx of little toe
+bone	middle phalanx of right middle finger	FMA24456	FJ3306	middle phalanx of middle finger
+bone	middle phalanx of right ring finger	FMA24457	FJ3292	middle phalanx of ring finger
+bone	middle phalanx of right second toe	FMA32642	FJ3300	middle phalanx of second toe
+bone	middle phalanx of right third toe	FMA32644	FJ3301	middle phalanx of third toe
+bone	middle phalanx of ring finger	FMA23935	FJ3291 FJ3292	phalanx of ring finger
+bone	middle phalanx of second toe	FMA32623	FJ3293 FJ3300	phalanx of second toe
+bone	middle phalanx of third toe	FMA32624	FJ3294 FJ3301	phalanx of third toe
+bone	nasal bone	FMA52745	FJ3272 FJ3378	flat bone
+bone	navicular bone of foot	FMA24499	FJ3307 FJ3308	tarsal bone
+bone	navicular bone of left foot	FMA24501	FJ3307	navicular bone of foot
+bone	navicular bone of right foot	FMA24500	FJ3308	navicular bone of foot
+bone	ninth rib	FMA8337	FJ3236 FJ3348	false rib
+bone	ninth thoracic vertebra	FMA10014	FJ3175	thoracic vertebra
+bone	occipital bone	FMA52735	FJ3309	flat bone
+bone	palatine bone	FMA52746	FJ3273 FJ3379	irregular bone
+bone	parietal bone	FMA9613	FJ3274 FJ3380	flat bone
+bone	patella	FMA24485	FJ3275 FJ3381	sesamoid bone
+bone	phalanx of big toe	FMA32884	FJ3182 FJ3192 FJ3310 FJ3329	phalanx of toe
+bone	phalanx of finger	FMA23914	FJ3183 FJ3184 FJ3186 FJ3187 FJ3188 FJ3193 FJ3194 FJ3196 FJ3197 FJ3198 FJ3291 FJ3292 FJ3296 FJ3297 FJ3299 FJ3303 FJ3304 FJ3306 FJ3313 FJ3314 FJ3316 FJ3317 FJ3318 FJ3322 FJ3323 FJ3325 FJ3326 FJ3327	long bone
+bone	phalanx of fourth toe	FMA32901	FJ3181 FJ3191 FJ3295 FJ3302 FJ3312 FJ3321	phalanx of toe
+bone	phalanx of index finger	FMA35480	FJ3183 FJ3193 FJ3296 FJ3303 FJ3313 FJ3322	phalanx of finger
+bone	phalanx of little finger	FMA35489	FJ3184 FJ3194 FJ3297 FJ3304 FJ3314 FJ3323	phalanx of finger
+bone	phalanx of little toe	FMA32902	FJ3185 FJ3195 FJ3298 FJ3305 FJ3315 FJ3324	phalanx of toe
+bone	phalanx of middle finger	FMA35483	FJ3186 FJ3196 FJ3299 FJ3306 FJ3316 FJ3325	phalanx of finger
+bone	phalanx of ring finger	FMA35486	FJ3187 FJ3197 FJ3291 FJ3292 FJ3317 FJ3326	phalanx of finger
+bone	phalanx of second toe	FMA32899	FJ3179 FJ3189 FJ3293 FJ3300 FJ3319 FJ3328	phalanx of toe
+bone	phalanx of third toe	FMA32900	FJ3180 FJ3190 FJ3294 FJ3301 FJ3311 FJ3320	phalanx of toe
+bone	phalanx of thumb	FMA35477	FJ3188 FJ3198 FJ3318 FJ3327	phalanx of finger
+bone	phalanx of toe	FMA24493	FJ3179 FJ3180 FJ3181 FJ3182 FJ3185 FJ3189 FJ3190 FJ3191 FJ3192 FJ3195 FJ3293 FJ3294 FJ3295 FJ3298 FJ3300 FJ3301 FJ3302 FJ3305 FJ3310 FJ3311 FJ3312 FJ3315 FJ3319 FJ3320 FJ3321 FJ3324 FJ3328 FJ3329	long bone
+bone	pisiform	FMA23718	FJ3276 FJ3382	proximal carpal bone
+bone	pneumatized bone	FMA7478	FJ3199 FJ3269 FJ3281 FJ3375 FJ3386 FJ3394	irregular bone
+bone	proximal carpal bone	FMA33302	FJ3268 FJ3276 FJ3278 FJ3285 FJ3374 FJ3382 FJ3383 FJ3390	carpal bone
+bone	proximal phalanx of big toe	FMA43252	FJ3310 FJ3329	phalanx of big toe
+bone	proximal phalanx of fourth toe	FMA32620	FJ3312 FJ3321	phalanx of fourth toe
+bone	proximal phalanx of index finger	FMA23919	FJ3313 FJ3322	phalanx of index finger
+bone	proximal phalanx of left big toe	FMA43254	FJ3329	proximal phalanx of big toe
+bone	proximal phalanx of left fourth toe	FMA32639	FJ3312	proximal phalanx of fourth toe
+bone	proximal phalanx of left index finger	FMA71915	FJ3313	proximal phalanx of index finger
+bone	proximal phalanx of left little finger	FMA66791	FJ3314	proximal phalanx of little finger
+bone	proximal phalanx of left little toe	FMA32641	FJ3315	proximal phalanx of little toe
+bone	proximal phalanx of left middle finger	FMA71908	FJ3316	proximal phalanx of middle finger
+bone	proximal phalanx of left ring finger	FMA71916	FJ3317	proximal phalanx of ring finger
+bone	proximal phalanx of left second toe	FMA32635	FJ3328	proximal phalanx of second toe
+bone	proximal phalanx of left third toe	FMA32637	FJ3311	proximal phalanx of third toe
+bone	proximal phalanx of left thumb	FMA65470	FJ3318	proximal phalanx of thumb
+bone	proximal phalanx of little finger	FMA23922	FJ3314 FJ3323	phalanx of little finger
+bone	proximal phalanx of little toe	FMA32621	FJ3315 FJ3324	phalanx of little toe
+bone	proximal phalanx of middle finger	FMA23920	FJ3316 FJ3325	phalanx of middle finger
+bone	proximal phalanx of right big toe	FMA43253	FJ3310	proximal phalanx of big toe
+bone	proximal phalanx of right fourth toe	FMA32638	FJ3321	proximal phalanx of fourth toe
+bone	proximal phalanx of right index finger	FMA24451	FJ3322	proximal phalanx of index finger
+bone	proximal phalanx of right little finger	FMA24454	FJ3323	proximal phalanx of little finger
+bone	proximal phalanx of right little toe	FMA32640	FJ3324	proximal phalanx of little toe
+bone	proximal phalanx of right middle finger	FMA24452	FJ3325	proximal phalanx of middle finger
+bone	proximal phalanx of right ring finger	FMA24453	FJ3326	proximal phalanx of ring finger
+bone	proximal phalanx of right second toe	FMA32634	FJ3319	proximal phalanx of second toe
+bone	proximal phalanx of right third toe	FMA32636	FJ3320	proximal phalanx of third toe
+bone	proximal phalanx of right thumb	FMA24450	FJ3327	proximal phalanx of thumb
+bone	proximal phalanx of ring finger	FMA23921	FJ3317 FJ3326	phalanx of ring finger
+bone	proximal phalanx of second toe	FMA32618	FJ3319 FJ3328	phalanx of second toe
+bone	proximal phalanx of third toe	FMA32619	FJ3311 FJ3320	phalanx of third toe
+bone	proximal phalanx of thumb	FMA23918	FJ3318 FJ3327	phalanx of thumb
+bone	radius	FMA23463	FJ3277 FJ3349	long bone
+bone	rib	FMA7574	FJ3225 FJ3226 FJ3227 FJ3228 FJ3229 FJ3230 FJ3231 FJ3232 FJ3233 FJ3234 FJ3235 FJ3236 FJ3330 FJ3331 FJ3332 FJ3334 FJ3336 FJ3338 FJ3340 FJ3342 FJ3344 FJ3346 FJ3347 FJ3348	long bone
+bone	right calcaneus	FMA24497	FJ3360	calcaneus
+bone	right capitate	FMA24446	FJ3361	capitate
+bone	right clavicle	FMA13322	FJ3362	clavicle
+bone	right cuboid bone	FMA24528	FJ3364	cuboid bone
+bone	right eighth rib	FMA8283	FJ3347	eighth rib
+bone	right eleventh rib	FMA8531	FJ3331	eleventh rib
+bone	right femur	FMA24474	FJ3365	femur
+bone	right fibula	FMA24480	FJ3366	fibula
+bone	right fifth metacarpal bone	FMA24472	FJ3358	fifth metacarpal bone
+bone	right fifth metatarsal bone	FMA24515	FJ3359	fifth metatarsal bone
+bone	right fifth rib	FMA8066	FJ3342	fifth rib
+bone	right first metacarpal bone	FMA24464	FJ3350	first metacarpal bone
+bone	right first metatarsal bone	FMA24507	FJ3351	first metatarsal bone
+bone	right first rib	FMA7857	FJ3334	first rib
+bone	right fourth metacarpal bone	FMA24470	FJ3356	fourth metacarpal bone
+bone	right fourth metatarsal bone	FMA24513	FJ3357	fourth metatarsal bone
+bone	right fourth rib	FMA7957	FJ3340	fourth rib
+bone	right hamate	FMA24448	FJ3367	hamate
+bone	right hip bone	FMA16586	FJ3152	hip bone
+bone	right humerus	FMA23130	FJ3368	humerus
+bone	right inferior nasal concha	FMA54737	FJ3369	inferior nasal concha
+bone	right intermediate cuneiform bone	FMA24523	FJ3370	intermediate cuneiform bone
+bone	right lacrimal bone	FMA53645	FJ3371	lacrimal bone
+bone	right lateral cuneiform bone	FMA24525	FJ3373	lateral cuneiform bone
+bone	right lunate	FMA24437	FJ3374	lunate
+bone	right maxilla	FMA53649	FJ3375	maxilla
+bone	right medial cuneiform bone	FMA24521	FJ3377	medial cuneiform bone
+bone	right nasal bone	FMA53647	FJ3378	nasal bone
+bone	right ninth rib	FMA8364	FJ3348	ninth rib
+bone	right palatine bone	FMA53655	FJ3379	palatine bone
+bone	right parietal bone	FMA52788	FJ3380	parietal bone
+bone	right patella	FMA24486	FJ3381	patella
+bone	right pisiform	FMA24441	FJ3382	pisiform
+bone	right radius	FMA23464	FJ3349	radius
+bone	right scaphoid	FMA24435	FJ3383	scaphoid
+bone	right scapula	FMA13395	FJ3384	scapula
+bone	right second metacarpal bone	FMA24466	FJ3352	second metacarpal bone
+bone	right second metatarsal bone	FMA24509	FJ3353	second metatarsal bone
+bone	right second rib	FMA7882	FJ3336	second rib
+bone	right seventh rib	FMA8229	FJ3346	seventh rib
+bone	right sixth rib	FMA8175	FJ3344	sixth rib
+bone	right talus	FMA24482	FJ3385	talus
+bone	right temporal bone	FMA52738	FJ3386	temporal bone
+bone	right tenth rib	FMA8445	FJ3330	tenth rib
+bone	right third metacarpal bone	FMA24468	FJ3354	third metacarpal bone
+bone	right third metatarsal bone	FMA24511	FJ3355	third metatarsal bone
+bone	right third rib	FMA7909	FJ3338	third rib
+bone	right tibia	FMA24477	FJ3387	tibia
+bone	right trapezium	FMA24443	FJ3388	trapezium
+bone	right trapezoid	FMA23725	FJ3389	trapezoid
+bone	right triquetral	FMA24439	FJ3390	triquetral
+bone	right twelfth rib	FMA8533	FJ3332	twelfth rib
+bone	right ulna	FMA23467	FJ3391	ulna
+bone	right zygomatic bone	FMA52892	FJ3392	zygomatic bone
+bone	sacrum	FMA16202	FJ3393	irregular bone
+bone	scaphoid	FMA23709	FJ3278 FJ3383	proximal carpal bone
+bone	scapula	FMA13394	FJ3279 FJ3384	flat bone
+bone	second lumbar vertebra	FMA13073	FJ3159	lumbar vertebra
+bone	second metacarpal bone	FMA23900	FJ3243 FJ3352	metacarpal bone
+bone	second metatarsal bone	FMA24503	FJ3244 FJ3353	metatarsal bone
+bone	second rib	FMA7620	FJ3229 FJ3336	atypical rib
+bone	second thoracic vertebra	FMA9187	FJ3160	thoracic vertebra
+bone	sesamoid bone	FMA32672	FJ3266 FJ3270 FJ3275 FJ3372 FJ3376 FJ3381	short bone
+bone	sesamoid bone of foot	FMA45096	FJ3266 FJ3270 FJ3372 FJ3376	sesamoid bone
+bone	sesamoid bone of left foot	FMA45098	FJ3266 FJ3270	sesamoid bone of foot
+bone	sesamoid bone of right foot	FMA45097	FJ3372 FJ3376	sesamoid bone of foot
+bone	seventh cervical vertebra	FMA12525	FJ3172	cervical vertebra
+bone	seventh rib	FMA7830	FJ3234 FJ3346	typical rib
+bone	seventh thoracic vertebra	FMA9968	FJ3173	thoracic vertebra
+bone	short bone	FMA7475	FJ3256 FJ3257 FJ3258 FJ3261 FJ3264 FJ3266 FJ3267 FJ3268 FJ3270 FJ3271 FJ3275 FJ3276 FJ3278 FJ3280 FJ3283 FJ3284 FJ3285 FJ3307 FJ3308 FJ3360 FJ3361 FJ3364 FJ3367 FJ3370 FJ3372 FJ3373 FJ3374 FJ3376 FJ3377 FJ3381 FJ3382 FJ3383 FJ3385 FJ3388 FJ3389 FJ3390	bone organ
+bone	sixth cervical vertebra	FMA12524	FJ3170	cervical vertebra
+bone	sixth rib	FMA8147	FJ3233 FJ3344	typical rib
+bone	sixth thoracic vertebra	FMA9945	FJ3171	thoracic vertebra
+bone	sphenoid bone	FMA52736	FJ3394	pneumatized bone
+bone	talus	FMA9708	FJ3280 FJ3385	tarsal bone
+bone	tarsal bone	FMA24491	FJ3256 FJ3258 FJ3264 FJ3267 FJ3271 FJ3280 FJ3307 FJ3308 FJ3360 FJ3364 FJ3370 FJ3373 FJ3377 FJ3385	short bone
+bone	temporal bone	FMA52737	FJ3281 FJ3386	pneumatized bone
+bone	tenth rib	FMA8418	FJ3225 FJ3330	false rib
+bone	tenth thoracic vertebra	FMA10037	FJ3154	thoracic vertebra
+bone	third cervical vertebra	FMA12521	FJ3161	cervical vertebra
+bone	third lumbar vertebra	FMA13074	FJ3162	lumbar vertebra
+bone	third metacarpal bone	FMA23901	FJ3246 FJ3354	metacarpal bone
+bone	third metatarsal bone	FMA24504	FJ3247 FJ3355	metatarsal bone
+bone	third rib	FMA7638	FJ3230 FJ3338	typical rib
+bone	third thoracic vertebra	FMA9209	FJ3163	thoracic vertebra
+bone	thoracic vertebra	FMA9139	FJ3154 FJ3155 FJ3156 FJ3158 FJ3160 FJ3163 FJ3166 FJ3169 FJ3171 FJ3173 FJ3174 FJ3175	vertebra
+bone	tibia	FMA24476	FJ3282 FJ3387	long bone
+bone	trapezium	FMA23721	FJ3283 FJ3388	distal carpal bone
+bone	trapezoid	FMA23724	FJ3284 FJ3389	distal carpal bone
+bone	triquetral	FMA23715	FJ3285 FJ3390	proximal carpal bone
+bone	true rib	FMA7592	FJ3228 FJ3229 FJ3230 FJ3231 FJ3232 FJ3233 FJ3234 FJ3334 FJ3336 FJ3338 FJ3340 FJ3342 FJ3344 FJ3346	rib
+bone	twelfth rib	FMA8515	FJ3227 FJ3332	floating rib
+bone	twelfth thoracic vertebra	FMA10081	FJ3156	thoracic vertebra
+bone	typical rib	FMA7593	FJ3230 FJ3231 FJ3232 FJ3233 FJ3234 FJ3338 FJ3340 FJ3342 FJ3344 FJ3346	true rib
+bone	ulna	FMA23466	FJ3286 FJ3391	long bone
+bone	vertebra	FMA9914	FJ3154 FJ3155 FJ3156 FJ3157 FJ3158 FJ3159 FJ3160 FJ3161 FJ3162 FJ3163 FJ3164 FJ3165 FJ3166 FJ3167 FJ3168 FJ3169 FJ3170 FJ3171 FJ3172 FJ3173 FJ3174 FJ3175 FJ3176 FJ3177	irregular bone
+bone	vomer	FMA9710	FJ3395	irregular bone
+bone	zone of sternum	FMA12215	FJ3290	zone of bone organ
+bone	zygomatic bone	FMA52747	FJ3287 FJ3392	irregular bone
+cartilage	articular disk of symphysis	FMA67396	FJ3202 FJ3203 FJ3204 FJ3205 FJ3206 FJ3207 FJ3208 FJ3209 FJ3210 FJ3211 FJ3212 FJ3213 FJ3214 FJ3215 FJ3216 FJ3217 FJ3218 FJ3219 FJ3220 FJ3221 FJ3222 FJ3223 FJ3224	cartilage organ
+cartilage	arytenoid cartilage	FMA55109	FJ2775 FJ2792	laryngeal cartilage
+cartilage	corniculate cartilage	FMA55110	FJ2776 FJ2793	laryngeal cartilage
+cartilage	costal cartilage	FMA7591	FJ3239 FJ3242 FJ3245 FJ3248 FJ3251 FJ3254 FJ3255 FJ3333 FJ3335 FJ3337 FJ3339 FJ3341 FJ3343 FJ3345	cartilage organ component
+cartilage	cricoid cartilage	FMA9615	FJ2440 FJ2769	laryngeal cartilage
+cartilage	cuneiform cartilage	FMA55111	FJ2773 FJ2795	laryngeal cartilage
+cartilage	fifth costal cartilage	FMA7795	FJ3251 FJ3341	costal cartilage
+cartilage	first costal cartilage	FMA7603	FJ3239 FJ3333	costal cartilage
+cartilage	fourth costal cartilage	FMA7768	FJ3248 FJ3339	costal cartilage
+cartilage	intervertebral disk	FMA10446	FJ3202 FJ3203 FJ3204 FJ3205 FJ3206 FJ3207 FJ3208 FJ3209 FJ3210 FJ3211 FJ3212 FJ3213 FJ3214 FJ3215 FJ3216 FJ3217 FJ3218 FJ3219 FJ3220 FJ3221 FJ3222 FJ3223 FJ3224	articular disk of symphysis
+cartilage	intervertebral disk of axis	FMA25058	FJ3202	intervertebral disk of cervical vertebra
+cartilage	intervertebral disk of cervical vertebra	FMA13895	FJ3202 FJ3213 FJ3218 FJ3219 FJ3220 FJ3221	intervertebral disk
+cartilage	intervertebral disk of eighth thoracic vertebra	FMA13505	FJ3207	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of eleventh thoracic vertebra	FMA13508	FJ3210	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of fifth cervical vertebra	FMA13898	FJ3219	intervertebral disk of cervical vertebra
+cartilage	intervertebral disk of fifth lumbar vertebra	FMA16037	FJ3217	intervertebral disk of lumbar vertebra
+cartilage	intervertebral disk of fifth thoracic vertebra	FMA13502	FJ3204	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of first lumbar vertebra	FMA16033	FJ3212	intervertebral disk of lumbar vertebra
+cartilage	intervertebral disk of first thoracic vertebra	FMA10458	FJ3222	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of fourth cervical vertebra	FMA13897	FJ3218	intervertebral disk of cervical vertebra
+cartilage	intervertebral disk of fourth lumbar vertebra	FMA16036	FJ3216	intervertebral disk of lumbar vertebra
+cartilage	intervertebral disk of fourth thoracic vertebra	FMA13501	FJ3203	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of lumbar vertebra	FMA13894	FJ3212 FJ3214 FJ3215 FJ3216 FJ3217	intervertebral disk
+cartilage	intervertebral disk of ninth thoracic vertebra	FMA13506	FJ3208	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of second lumbar vertebra	FMA16034	FJ3214	intervertebral disk of lumbar vertebra
+cartilage	intervertebral disk of second thoracic vertebra	FMA13495	FJ3223	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of seventh cervical vertebra	FMA13900	FJ3221	intervertebral disk of cervical vertebra
+cartilage	intervertebral disk of seventh thoracic vertebra	FMA13504	FJ3206	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of sixth cervical vertebra	FMA13899	FJ3220	intervertebral disk of cervical vertebra
+cartilage	intervertebral disk of sixth thoracic vertebra	FMA13503	FJ3205	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of tenth thoracic vertebra	FMA13507	FJ3209	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of third cervical vertebra	FMA13896	FJ3213	intervertebral disk of cervical vertebra
+cartilage	intervertebral disk of third lumbar vertebra	FMA16035	FJ3215	intervertebral disk of lumbar vertebra
+cartilage	intervertebral disk of third thoracic vertebra	FMA13500	FJ3224	intervertebral disk of thoracic vertebra
+cartilage	intervertebral disk of thoracic vertebra	FMA10455	FJ3203 FJ3204 FJ3205 FJ3206 FJ3207 FJ3208 FJ3209 FJ3210 FJ3222 FJ3223 FJ3224	intervertebral disk
+cartilage	laryngeal cartilage	FMA55108	FJ2440 FJ2769 FJ2773 FJ2775 FJ2776 FJ2792 FJ2793 FJ2795 FJ2808	cartilage organ
+cartilage	lateral nasal cartilage	FMA59511	FJ2556 FJ2558	nasal cartilage
+cartilage	left arytenoid cartilage	FMA55114	FJ2775	arytenoid cartilage
+cartilage	left corniculate cartilage	FMA55116	FJ2776	corniculate cartilage
+cartilage	left cuneiform cartilage	FMA55118	FJ2773	cuneiform cartilage
+cartilage	left fifth costal cartilage	FMA8112	FJ3251	fifth costal cartilage
+cartilage	left first costal cartilage	FMA8005	FJ3239	first costal cartilage
+cartilage	left fourth costal cartilage	FMA8167	FJ3248	fourth costal cartilage
+cartilage	left lateral nasal cartilage	FMA59513	FJ2556	lateral nasal cartilage
+cartilage	left major alar cartilage	FMA59506	FJ2555	major alar cartilage
+cartilage	left second costal cartilage	FMA8031	FJ3242	second costal cartilage
+cartilage	left seventh costal cartilage	FMA8275	FJ3255	seventh costal cartilage
+cartilage	left sixth costal cartilage	FMA8221	FJ3254	sixth costal cartilage
+cartilage	left third costal cartilage	FMA8058	FJ3245	third costal cartilage
+cartilage	major alar cartilage	FMA59504	FJ2554 FJ2555	nasal cartilage
+cartilage	nasal cartilage	FMA59502	FJ2554 FJ2555 FJ2556 FJ2557 FJ2558	cartilage organ
+cartilage	right arytenoid cartilage	FMA55113	FJ2792	arytenoid cartilage
+cartilage	right corniculate cartilage	FMA55115	FJ2793	corniculate cartilage
+cartilage	right cuneiform cartilage	FMA55117	FJ2795	cuneiform cartilage
+cartilage	right fifth costal cartilage	FMA8070	FJ3341	fifth costal cartilage
+cartilage	right first costal cartilage	FMA7875	FJ3333	first costal cartilage
+cartilage	right fourth costal cartilage	FMA7976	FJ3339	fourth costal cartilage
+cartilage	right lateral nasal cartilage	FMA59512	FJ2558	lateral nasal cartilage
+cartilage	right major alar cartilage	FMA59505	FJ2554	major alar cartilage
+cartilage	right second costal cartilage	FMA7886	FJ3335	second costal cartilage
+cartilage	right seventh costal cartilage	FMA8248	FJ3345	seventh costal cartilage
+cartilage	right sixth costal cartilage	FMA8194	FJ3343	sixth costal cartilage
+cartilage	right third costal cartilage	FMA7913	FJ3337	third costal cartilage
+cartilage	second costal cartilage	FMA7703	FJ3242 FJ3335	costal cartilage
+cartilage	septal nasal cartilage	FMA59503	FJ2557	nasal cartilage
+cartilage	seventh costal cartilage	FMA7849	FJ3255 FJ3345	costal cartilage
+cartilage	sixth costal cartilage	FMA7822	FJ3254 FJ3343	costal cartilage
+cartilage	third costal cartilage	FMA7741	FJ3245 FJ3337	costal cartilage
+cartilage	thyroid cartilage	FMA55099	FJ2808	laryngeal cartilage
+muscle	abdominal part of left pectoralis major	FMA45875	FJ1446M	abdominal part of pectoralis major
+muscle	abdominal part of pectoralis major	FMA34699	FJ1446 FJ1446M	zone of pectoralis major
+muscle	abdominal part of right pectoralis major	FMA45874	FJ1446	abdominal part of pectoralis major
+muscle	abductor digiti minimi of foot	FMA37451	FJ1390 FJ1390M	intrinsic muscle of plantar part of foot
+muscle	abductor digiti minimi of hand	FMA37382	FJ1466 FJ1466M	hypothenar muscle
+muscle	abductor digiti minimi of left foot	FMA37464	FJ1390M	abductor digiti minimi of foot
+muscle	abductor digiti minimi of left hand	FMA37397	FJ1466M	abductor digiti minimi of hand
+muscle	abductor digiti minimi of right foot	FMA37463	FJ1390	abductor digiti minimi of foot
+muscle	abductor digiti minimi of right hand	FMA37396	FJ1466	abductor digiti minimi of hand
+muscle	abductor hallucis	FMA37448	FJ1400 FJ1400M	intrinsic muscle of plantar part of foot
+muscle	abductor pollicis brevis	FMA37373	FJ1483 FJ1483M	thenar muscle
+muscle	abductor pollicis longus	FMA38515	FJ1484 FJ1484M	deep muscle of posterior compartment of forearm
+muscle	acromial part of deltoid	FMA34678	FJ1467 FJ1467M	zone of deltoid
+muscle	acromial part of left deltoid	FMA34683	FJ1467M	acromial part of deltoid
+muscle	acromial part of right deltoid	FMA34682	FJ1467	acromial part of deltoid
+muscle	adductor brevis	FMA22442	FJ1401 FJ1401M	muscle of medial compartment of thigh
+muscle	adductor longus	FMA22441	FJ1402 FJ1402M	muscle of medial compartment of thigh
+muscle	adductor magnus	FMA22443	FJ1403 FJ1403M	muscle of medial compartment of thigh
+muscle	adductor minimus	FMA43885	FJ1404 FJ1404M	muscle of medial compartment of thigh
+muscle	anconeus	FMA37704	FJ1485 FJ1485M	muscle of posterior compartment of arm
+muscle	anterior suboccipital muscle	FMA64875	FJ1566 FJ1569 FJ1588 FJ1591	prevertebral muscle
+muscle	aryepiglotticus	FMA46602	FJ2774 FJ2791	zone of oblique arytenoid
+muscle	brachialis	FMA37667	FJ1486 FJ1486M	muscle of anterior compartment of arm
+muscle	brachioradialis	FMA38485	FJ1487 FJ1487M	superficial muscle of posterior compartment of forearm
+muscle	cervical rotator	FMA23082	FJ1524 FJ1524M	rotator muscle
+muscle	clavicular part of deltoid	FMA34677	FJ1468 FJ1468M	zone of deltoid
+muscle	clavicular part of left deltoid	FMA34681	FJ1468M	clavicular part of deltoid
+muscle	clavicular part of left pectoralis major	FMA34691	FJ1447M	clavicular part of pectoralis major
+muscle	clavicular part of pectoralis major	FMA34687	FJ1447 FJ1447M	head of muscle organ
+muscle	clavicular part of right deltoid	FMA34680	FJ1468	clavicular part of deltoid
+muscle	clavicular part of right pectoralis major	FMA34690	FJ1447	clavicular part of pectoralis major
+muscle	coccygeus	FMA19088	FJ1449M FJ2542 FJ2547	muscle of pelvis
+muscle	constrictor muscle of pharynx	FMA46620	FJ2740 FJ2742 FJ2747 FJ2752 FJ2754 FJ2759	muscle of pharynx
+muscle	coracobrachialis	FMA37664	FJ1488 FJ1488M	muscle of anterior compartment of arm
+muscle	deep extrinsic muscle of shoulder	FMA32518	FJ1459 FJ1459M FJ1532 FJ1532M FJ1536 FJ1536M FJ1537 FJ1537M	extrinsic muscle of shoulder
+muscle	deep muscle of anterior compartment of forearm	FMA38475	FJ1497 FJ1497M FJ1498 FJ1498M FJ1503 FJ1503M	muscle of anterior compartment of forearm
+muscle	deep muscle of posterior compartment of forearm	FMA38509	FJ1484 FJ1484M FJ1493 FJ1493M FJ1494 FJ1494M FJ1495 FJ1495M FJ1505 FJ1505M	muscle of posterior compartment of forearm
+muscle	deep muscle of posterior compartment of leg	FMA65008	FJ1414 FJ1414M FJ1415 FJ1415M FJ1430 FJ1430M FJ1440 FJ1440M	muscle of posterior compartment of leg
+muscle	deep postvertebral muscle	FMA32561	FJ1522 FJ1522M FJ1524 FJ1524M FJ1525 FJ1525M FJ1547 FJ1547M FJ1548 FJ1548M FJ1551 FJ1551M FJ1563 FJ1564 FJ1567 FJ1568 FJ1584 FJ1585 FJ1589 FJ1590	postvertebral muscle
+muscle	diaphragm	FMA13295	FJ3131	muscle of thorax
+muscle	digastric	FMA46291	FJ1555 FJ1556 FJ1560 FJ1578 FJ1579	suprahyoid muscle
+muscle	extensor carpi radialis brevis	FMA38497	FJ1489 FJ1489M	superficial muscle of posterior compartment of forearm
+muscle	extensor carpi radialis longus	FMA38494	FJ1490 FJ1490M	superficial muscle of posterior compartment of forearm
+muscle	extensor carpi ulnaris	FMA38506	FJ1472 FJ1472M FJ1517 FJ1517M	superficial muscle of posterior compartment of forearm
+muscle	extensor digiti minimi	FMA38503	FJ1491 FJ1491M	superficial muscle of posterior compartment of forearm
+muscle	extensor digitorum	FMA38500	FJ1492 FJ1492M	superficial muscle of posterior compartment of forearm
+muscle	extensor digitorum longus	FMA22534	FJ1406 FJ1406M	muscle of anterior compartment of leg
+muscle	extensor hallucis brevis	FMA51141	FJ1407 FJ1407M	intrinsic muscle of dorsum of foot
+muscle	extensor hallucis longus	FMA22533	FJ1408 FJ1408M	muscle of anterior compartment of leg
+muscle	extensor indicis	FMA38524	FJ1493 FJ1493M	deep muscle of posterior compartment of forearm
+muscle	extensor pollicis brevis	FMA38518	FJ1494 FJ1494M	deep muscle of posterior compartment of forearm
+muscle	extensor pollicis longus	FMA38521	FJ1495 FJ1495M	deep muscle of posterior compartment of forearm
+muscle	external anal sphincter	FMA21930	FJ1450 FJ1450M FJ2543 FJ2548	superficial perineal muscle
+muscle	external intercostal muscle	FMA9756	FJ1451 FJ1451M	intercostal muscle
+muscle	external oblique	FMA13335	FJ1452 FJ1452M	muscle of anterior abdominal wall
+muscle	extra-ocular muscle	FMA49033	FJ1294 FJ1295 FJ1304 FJ1306 FJ1308 FJ1322 FJ1323 FJ1345 FJ1346 FJ1355 FJ1357 FJ1359 FJ1373 FJ1374	muscle of face
+muscle	extrinsic muscle of shoulder	FMA32516	FJ1459 FJ1459M FJ1532 FJ1532M FJ1536 FJ1536M FJ1537 FJ1537M	muscle of shoulder
+muscle	extrinsic muscle of tongue	FMA46699	FJ2738 FJ2739 FJ2750 FJ2751	muscle of tongue
+muscle	fibularis brevis	FMA22540	FJ1409 FJ1409M	muscle of lateral compartment of leg
+muscle	fibularis longus	FMA22539	FJ1410 FJ1410M	muscle of lateral compartment of leg
+muscle	fibularis tertius	FMA22538	FJ1411 FJ1411M	muscle of anterior compartment of leg
+muscle	first lumbrical of foot	FMA37479	FJ1383 FJ1383M	lumbrical of foot
+muscle	first lumbrical of left foot	FMA37718	FJ1383M	first lumbrical of foot
+muscle	first lumbrical of right foot	FMA37717	FJ1383	first lumbrical of foot
+muscle	first plantar interosseous of foot	FMA37738	FJ1384 FJ1384M	plantar interosseous of foot
+muscle	first plantar interosseous of left foot	FMA37746	FJ1384M	first plantar interosseous of foot
+muscle	first plantar interosseous of right foot	FMA37745	FJ1384	first plantar interosseous of foot
+muscle	flexor accessorius	FMA37452	FJ1412 FJ1412M	intrinsic muscle of plantar part of foot
+muscle	flexor carpi radialis	FMA38459	FJ1496 FJ1496M	superficial muscle of anterior compartment of forearm
+muscle	flexor digiti minimi brevis of foot	FMA37455	FJ1391 FJ1391M	intrinsic muscle of plantar part of foot
+muscle	flexor digiti minimi brevis of hand	FMA37383	FJ1470 FJ1470M	hypothenar muscle
+muscle	flexor digiti minimi brevis of left foot	FMA37472	FJ1391M	flexor digiti minimi brevis of foot
+muscle	flexor digiti minimi brevis of left hand	FMA37399	FJ1470M	flexor digiti minimi brevis of hand
+muscle	flexor digiti minimi brevis of right foot	FMA37471	FJ1391	flexor digiti minimi brevis of foot
+muscle	flexor digiti minimi brevis of right hand	FMA37398	FJ1470	flexor digiti minimi brevis of hand
+muscle	flexor digitorum brevis	FMA37450	FJ1413 FJ1413M	intrinsic muscle of plantar part of foot
+muscle	flexor digitorum longus	FMA51071	FJ1414 FJ1414M	deep muscle of posterior compartment of leg
+muscle	flexor digitorum profundus	FMA38478	FJ1497 FJ1497M	deep muscle of anterior compartment of forearm
+muscle	flexor digitorum superficialis	FMA38469	FJ1475 FJ1475M FJ1499 FJ1499M	superficial muscle of anterior compartment of forearm
+muscle	flexor hallucis longus	FMA22593	FJ1415 FJ1415M	deep muscle of posterior compartment of leg
+muscle	flexor pollicis brevis	FMA37378	FJ1469 FJ1469M	thenar muscle
+muscle	flexor pollicis longus	FMA38481	FJ1498 FJ1498M	deep muscle of anterior compartment of forearm
+muscle	fourth lumbrical of foot	FMA37482	FJ1389 FJ1389M	lumbrical of foot
+muscle	fourth lumbrical of left foot	FMA37484	FJ1389M	fourth lumbrical of foot
+muscle	fourth lumbrical of right foot	FMA37483	FJ1389	fourth lumbrical of foot
+muscle	gemellus	FMA22319	FJ1416 FJ1416M FJ1417 FJ1417M	gluteal muscle
+muscle	gemellus inferior	FMA22320	FJ1416 FJ1416M	gemellus
+muscle	gemellus superior	FMA22318	FJ1417 FJ1417M	gemellus
+muscle	genioglossus	FMA46690	FJ2738 FJ2750	extrinsic muscle of tongue
+muscle	geniohyoid	FMA46325	FJ1559 FJ1580	suprahyoid muscle
+muscle	gluteal muscle	FMA64922	FJ1416 FJ1416M FJ1417 FJ1417M FJ1418 FJ1418M FJ1419 FJ1419M FJ1420 FJ1420M FJ1425 FJ1425M FJ1426 FJ1426M FJ1428 FJ1428M FJ1432 FJ1432M FJ1438 FJ1438M	muscle of pelvic girdle
+muscle	gluteus maximus	FMA22314	FJ1418 FJ1418M	gluteal muscle
+muscle	gluteus medius	FMA22315	FJ1419 FJ1419M	gluteal muscle
+muscle	gluteus minimus	FMA22317	FJ1420 FJ1420M	gluteal muscle
+muscle	gracilis	FMA43882	FJ1421 FJ1421M	muscle of medial compartment of thigh
+muscle	head of adductor hallucis	FMA46012	FJ1398 FJ1398M FJ1445 FJ1445M	head of muscle organ
+muscle	head of biceps femoris	FMA45881	FJ1395 FJ1395M FJ1444 FJ1444M	head of muscle organ
+muscle	head of flexor hallucis brevis	FMA45963	FJ1393 FJ1393M FJ1396 FJ1396M	head of muscle organ
+muscle	head of gastrocnemius	FMA45950	FJ1394 FJ1394M FJ1397 FJ1397M	head of muscle organ
+muscle	humeral head of flexor carpi ulnaris	FMA38615	FJ1473 FJ1473M	head of muscle organ
+muscle	humeral head of left flexor carpi ulnaris	FMA38618	FJ1473M	humeral head of flexor carpi ulnaris
+muscle	humeral head of left pronator teres	FMA38561	FJ1474M	humeral head of pronator teres
+muscle	humeral head of pronator teres	FMA38558	FJ1474 FJ1474M	head of muscle organ
+muscle	humeral head of right flexor carpi ulnaris	FMA38617	FJ1473	humeral head of flexor carpi ulnaris
+muscle	humeral head of right pronator teres	FMA38560	FJ1474	humeral head of pronator teres
+muscle	hyoglossus	FMA46691	FJ2739 FJ2751	extrinsic muscle of tongue
+muscle	hypothenar muscle	FMA64917	FJ1466 FJ1466M FJ1470 FJ1470M FJ1482 FJ1482M	intrinsic muscle of hand
+muscle	iliacus	FMA22310	FJ1422 FJ1422M	muscle of pelvic girdle
+muscle	iliococcygeus	FMA19092	FJ1453M FJ2544 FJ2549	zone of levator ani
+muscle	iliocostalis	FMA77177	FJ1526 FJ1526M FJ1527 FJ1527M FJ1528 FJ1528M	superficial postvertebral muscle
+muscle	iliocostalis cervicis	FMA22704	FJ1526 FJ1526M	iliocostalis
+muscle	iliocostalis lumborum	FMA22702	FJ1527 FJ1527M	iliocostalis
+muscle	iliocostalis thoracis	FMA22703	FJ1528 FJ1528M	iliocostalis
+muscle	inferior oblique	FMA49040	FJ1294 FJ1345	extra-ocular muscle
+muscle	inferior oblique part of left longus colli	FMA46288	FJ1557	inferior oblique part of longus colli
+muscle	inferior oblique part of longus colli	FMA46281	FJ1557	zone of longus colli
+muscle	inferior pharyngeal constrictor	FMA46623	FJ2740 FJ2752	constrictor muscle of pharynx
+muscle	inferior rectus	FMA49036	FJ1295 FJ1346	extra-ocular muscle
+muscle	infrahyoid muscle	FMA13338	FJ1565 FJ1574 FJ1575 FJ1577 FJ1586 FJ1596 FJ1597 FJ1599	muscle of neck
+muscle	infraspinatus	FMA32546	FJ1500 FJ1500M	intrinsic muscle of shoulder
+muscle	innermost intercostal muscle	FMA9758	FJ1454 FJ1454M	intercostal muscle
+muscle	intercostal muscle	FMA13354	FJ1451 FJ1451M FJ1454 FJ1454M FJ1455 FJ1455M	muscle of thorax
+muscle	intermediate postvertebral muscle	FMA32560	FJ1538 FJ1538M FJ1539 FJ1539M FJ1540 FJ1540M	postvertebral muscle
+muscle	internal intercostal muscle	FMA9757	FJ1455 FJ1455M	intercostal muscle
+muscle	interosseous of foot	FMA37456	FJ1384 FJ1384M FJ1386 FJ1386M FJ1388 FJ1388M	intrinsic muscle of plantar part of foot
+muscle	interspinalis muscle	FMA22841	FJ1551 FJ1551M	deep postvertebral muscle
+muscle	interspinalis thoracis	FMA22846	FJ1551 FJ1551M	interspinalis muscle
+muscle	intertransversarius muscle	FMA22848	FJ1547 FJ1547M FJ1548 FJ1548M	deep postvertebral muscle
+muscle	intrinsic muscle of dorsum of foot	FMA65045	FJ1407 FJ1407M	intrinsic muscle of foot
+muscle	intrinsic muscle of foot	FMA65020	FJ1383 FJ1383M FJ1384 FJ1384M FJ1385 FJ1385M FJ1386 FJ1386M FJ1387 FJ1387M FJ1388 FJ1388M FJ1389 FJ1389M FJ1390 FJ1390M FJ1391 FJ1391M FJ1399 FJ1399M FJ1400 FJ1400M FJ1407 FJ1407M FJ1412 FJ1412M FJ1413 FJ1413M	muscle of foot
+muscle	intrinsic muscle of hand	FMA42380	FJ1466 FJ1466M FJ1469 FJ1469M FJ1470 FJ1470M FJ1482 FJ1482M FJ1483 FJ1483M FJ1501 FJ1501M	muscle of hand
+muscle	intrinsic muscle of larynx	FMA55226	FJ2778 FJ2780 FJ2782 FJ2784 FJ2785 FJ2788 FJ2796 FJ2798 FJ2800 FJ2802 FJ2803 FJ2806 FJ2809	muscle of larynx
+muscle	intrinsic muscle of plantar part of foot	FMA65046	FJ1383 FJ1383M FJ1384 FJ1384M FJ1385 FJ1385M FJ1386 FJ1386M FJ1387 FJ1387M FJ1388 FJ1388M FJ1389 FJ1389M FJ1390 FJ1390M FJ1391 FJ1391M FJ1399 FJ1399M FJ1400 FJ1400M FJ1412 FJ1412M FJ1413 FJ1413M	intrinsic muscle of foot
+muscle	intrinsic muscle of shoulder	FMA32520	FJ1500 FJ1500M FJ1504 FJ1504M FJ1506 FJ1506M FJ1507 FJ1507M FJ1508 FJ1508M	muscle of shoulder
+muscle	lateral crico-arytenoid	FMA46579	FJ2778 FJ2796	intrinsic muscle of larynx
+muscle	lateral head of flexor hallucis brevis	FMA45970	FJ1393 FJ1393M	head of flexor hallucis brevis
+muscle	lateral head of gastrocnemius	FMA45959	FJ1394 FJ1394M	head of gastrocnemius
+muscle	lateral head of left flexor hallucis brevis	FMA45974	FJ1393M	lateral head of flexor hallucis brevis
+muscle	lateral head of left gastrocnemius	FMA45961	FJ1394M	lateral head of gastrocnemius
+muscle	lateral head of left triceps brachii	FMA37698	FJ1477M	lateral head of triceps brachii
+muscle	lateral head of right flexor hallucis brevis	FMA45973	FJ1393	lateral head of flexor hallucis brevis
+muscle	lateral head of right gastrocnemius	FMA45960	FJ1394	lateral head of gastrocnemius
+muscle	lateral head of right triceps brachii	FMA37697	FJ1477	lateral head of triceps brachii
+muscle	lateral head of triceps brachii	FMA37694	FJ1477 FJ1477M	head of muscle organ
+muscle	lateral lumbar intertransversarius	FMA22850	FJ1547 FJ1547M	lumbar intertransversarius
+muscle	lateral rectus	FMA49038	FJ1304 FJ1355	extra-ocular muscle
+muscle	left abductor hallucis	FMA37460	FJ1400M	abductor hallucis
+muscle	left abductor pollicis brevis	FMA37387	FJ1483M	abductor pollicis brevis
+muscle	left abductor pollicis longus	FMA38517	FJ1484M	abductor pollicis longus
+muscle	left adductor brevis	FMA22454	FJ1401M	adductor brevis
+muscle	left adductor longus	FMA22457	FJ1402M	adductor longus
+muscle	left adductor magnus	FMA22460	FJ1403M	adductor magnus
+muscle	left adductor minimus	FMA43887	FJ1404M	adductor minimus
+muscle	left anconeus	FMA37706	FJ1485M	anconeus
+muscle	left aryepiglotticus	FMA46605	FJ2774	aryepiglotticus
+muscle	left brachialis	FMA37669	FJ1486M	brachialis
+muscle	left brachioradialis	FMA38487	FJ1487M	brachioradialis
+muscle	left cervical rotator	FMA81753	FJ1524M	cervical rotator
+muscle	left coccygeus	FMA46444	FJ1449M FJ2542	coccygeus
+muscle	left coracobrachialis	FMA37666	FJ1488M	coracobrachialis
+muscle	left digastric	FMA46293	FJ1555 FJ1560 FJ1578	digastric
+muscle	left extensor carpi radialis brevis	FMA38499	FJ1489M	extensor carpi radialis brevis
+muscle	left extensor carpi radialis longus	FMA38496	FJ1490M	extensor carpi radialis longus
+muscle	left extensor carpi ulnaris	FMA38508	FJ1472M FJ1517M	extensor carpi ulnaris
+muscle	left extensor digiti minimi	FMA38505	FJ1491M	extensor digiti minimi
+muscle	left extensor digitorum	FMA38502	FJ1492M	extensor digitorum
+muscle	left extensor digitorum longus	FMA22549	FJ1406M	extensor digitorum longus
+muscle	left extensor hallucis brevis	FMA51145	FJ1407M	extensor hallucis brevis
+muscle	left extensor hallucis longus	FMA22547	FJ1408M	extensor hallucis longus
+muscle	left extensor indicis	FMA38526	FJ1493M	extensor indicis
+muscle	left extensor pollicis brevis	FMA38520	FJ1494M	extensor pollicis brevis
+muscle	left extensor pollicis longus	FMA38523	FJ1495M	extensor pollicis longus
+muscle	left external oblique	FMA13337	FJ1452M	external oblique
+muscle	left fibularis brevis	FMA22555	FJ1409M	fibularis brevis
+muscle	left fibularis longus	FMA22553	FJ1410M	fibularis longus
+muscle	left fibularis tertius	FMA22551	FJ1411M	fibularis tertius
+muscle	left flexor accessorius	FMA37466	FJ1412M	flexor accessorius
+muscle	left flexor carpi radialis	FMA38461	FJ1496M	flexor carpi radialis
+muscle	left flexor digitorum brevis	FMA37462	FJ1413M	flexor digitorum brevis
+muscle	left flexor digitorum longus	FMA65017	FJ1414M	flexor digitorum longus
+muscle	left flexor digitorum profundus	FMA38480	FJ1497M	flexor digitorum profundus
+muscle	left flexor digitorum superficialis	FMA38471	FJ1475M FJ1499M	flexor digitorum superficialis
+muscle	left flexor hallucis longus	FMA65015	FJ1415M	flexor hallucis longus
+muscle	left flexor pollicis brevis	FMA37389	FJ1469	flexor pollicis brevis
+muscle	left flexor pollicis longus	FMA38484	FJ1498M	flexor pollicis longus
+muscle	left gemellus inferior	FMA22337	FJ1416M	gemellus inferior
+muscle	left gemellus superior	FMA22335	FJ1417M	gemellus superior
+muscle	left genioglossus	FMA46702	FJ2738	genioglossus
+muscle	left geniohyoid	FMA46327	FJ1559	geniohyoid
+muscle	left gluteus maximus	FMA22329	FJ1418M	gluteus maximus
+muscle	left gluteus medius	FMA22331	FJ1419M	gluteus medius
+muscle	left gluteus minimus	FMA22333	FJ1420M	gluteus minimus
+muscle	left gracilis	FMA43884	FJ1421M	gracilis
+muscle	left hyoglossus	FMA46704	FJ2739	hyoglossus
+muscle	left iliacus	FMA22323	FJ1422M	iliacus
+muscle	left iliococcygeus	FMA45859	FJ1453M FJ2544	iliococcygeus
+muscle	left iliocostalis cervicis	FMA22745	FJ1526M	iliocostalis cervicis
+muscle	left iliocostalis lumborum	FMA22741	FJ1527M	iliocostalis lumborum
+muscle	left iliocostalis thoracis	FMA22743	FJ1528M	iliocostalis thoracis
+muscle	left inferior oblique	FMA49051	FJ1294	inferior oblique
+muscle	left inferior pharyngeal constrictor	FMA46636	FJ2740	inferior pharyngeal constrictor
+muscle	left inferior rectus	FMA49047	FJ1295	inferior rectus
+muscle	left infraspinatus muscle	FMA32548	FJ1500M	infraspinatus
+muscle	left interspinalis thoracis	FMA22891	FJ1551M	interspinalis thoracis
+muscle	left lateral crico-arytenoid	FMA46581	FJ2778	lateral crico-arytenoid
+muscle	left lateral rectus	FMA49055	FJ1304	lateral rectus
+muscle	left levator palpebrae superioris	FMA49049	FJ1306	levator palpebrae superioris
+muscle	left levator scapulae	FMA32541	FJ1532M	levator scapulae
+muscle	left levator veli palatini	FMA46729	FJ2741	levator veli palatini
+muscle	left longissimus capitis	FMA22756	FJ1533M	longissimus capitis
+muscle	left longissimus cervicis	FMA22758	FJ1534M	longissimus cervicis
+muscle	left longissimus thoracis	FMA22753	FJ1535M	longissimus thoracis
+muscle	left longus capitis	FMA46310	FJ1561	longus capitis
+muscle	left lumbar rotator	FMA23090	FJ1522M	lumbar rotator
+muscle	left medial rectus	FMA49057	FJ1308	medial rectus
+muscle	left middle pharyngeal constrictor	FMA46634	FJ2754	middle pharyngeal constrictor
+muscle	left mylohyoid	FMA46322	FJ1562	mylohyoid
+muscle	left oblique arytenoid	FMA46585	FJ2780	oblique arytenoid
+muscle	left obliquus capitis inferior	FMA32537	FJ1563	obliquus capitis inferior
+muscle	left obliquus capitis superior	FMA32535	FJ1564	obliquus capitis superior
+muscle	left obturator externus	FMA22327	FJ1425M	obturator externus
+muscle	left obturator internus	FMA22325	FJ1426M	obturator internus
+muscle	left omohyoid	FMA13349	FJ1565	omohyoid
+muscle	left opponens pollicis	FMA37391	FJ1501M	opponens pollicis
+muscle	left palatopharyngeus	FMA46672	FJ2743	palatopharyngeus
+muscle	left palmaris longus	FMA38464	FJ1502M	palmaris longus
+muscle	left pectineus	FMA22451	FJ1427M	pectineus
+muscle	left pectoralis minor	FMA13376	FJ1456M	pectoralis minor
+muscle	left piriformis	FMA22341	FJ1428M	piriformis
+muscle	left plantaris	FMA22561	FJ1429M	plantaris
+muscle	left platysma	FMA45740	FJ1558	platysma
+muscle	left popliteus	FMA22592	FJ1430M	popliteus
+muscle	left posterior crico-arytenoid	FMA46578	FJ2782	posterior crico-arytenoid
+muscle	left pronator quadratus	FMA38455	FJ1503M	pronator quadratus
+muscle	left psoas major	FMA22343	FJ1431M	psoas major
+muscle	left pubococcygeus	FMA45855	FJ1457M FJ2545	pubococcygeus
+muscle	left puborectalis	FMA45857	FJ1458M FJ2546	puborectalis
+muscle	left quadratus femoris	FMA22339	FJ1432M	quadratus femoris
+muscle	left rectus capitis anterior	FMA46314	FJ1566	rectus capitis anterior
+muscle	left rectus capitis lateralis	FMA46318	FJ1569	rectus capitis lateralis
+muscle	left rectus capitis posterior major	FMA32531	FJ1567	rectus capitis posterior major
+muscle	left rectus capitis posterior minor	FMA32533	FJ1568	rectus capitis posterior minor
+muscle	left rectus femoris	FMA38929	FJ1433M	rectus femoris
+muscle	left rhomboid major	FMA13382	FJ1536M	rhomboid major
+muscle	left rhomboid minor	FMA13384	FJ1537M	rhomboid minor
+muscle	left salpingopharyngeus	FMA46670	FJ2745	salpingopharyngeus
+muscle	left sartorius	FMA22355	FJ1434M	sartorius
+muscle	left scalenus anterior	FMA13393	FJ1570	scalenus anterior
+muscle	left scalenus medius	FMA13391	FJ1571	scalenus medius
+muscle	left scalenus posterior	FMA13389	FJ1572	scalenus posterior
+muscle	left semimembranosus	FMA22449	FJ1435M	semimembranosus
+muscle	left semispinalis capitis	FMA22877	FJ1538M	semispinalis capitis
+muscle	left semispinalis cervicis	FMA22875	FJ1539M	semispinalis cervicis
+muscle	left semispinalis thoracis	FMA22873	FJ1540M	semispinalis thoracis
+muscle	left semitendinosus	FMA22359	FJ1436M	semitendinosus
+muscle	left serratus anterior	FMA13399	FJ1459M	serratus anterior
+muscle	left serratus posterior inferior	FMA13406	FJ1541M	serratus posterior inferior
+muscle	left serratus posterior superior	FMA13404	FJ1542M	serratus posterior superior
+muscle	left soleus	FMA22559	FJ1437M	soleus
+muscle	left spinalis thoracis	FMA22780	FJ1544M	spinalis thoracis
+muscle	left splenius capitis	FMA22729	FJ1545M	splenius capitis
+muscle	left splenius cervicis	FMA22727	FJ1546M	splenius cervicis
+muscle	left sternocleidomastoid	FMA13409	FJ1573	sternocleidomastoid
+muscle	left sternohyoid	FMA13347	FJ1574	sternohyoid
+muscle	left sternothyroid	FMA13351	FJ1575	sternothyroid
+muscle	left stylohyoid	FMA45827	FJ1576	stylohyoid
+muscle	left stylopharyngeus	FMA46668	FJ2746	stylopharyngeus
+muscle	left subclavius	FMA13411	FJ1460M	subclavius
+muscle	left subscapularis	FMA13415	FJ1504M	subscapularis
+muscle	left superior oblique	FMA49053	FJ1322	superior oblique
+muscle	left superior pharyngeal constrictor	FMA46632	FJ2747	superior pharyngeal constrictor
+muscle	left superior rectus	FMA49045	FJ1323	superior rectus
+muscle	left supinator	FMA38514	FJ1505M	supinator
+muscle	left supraspinatus	FMA32545	FJ1506M	supraspinatus
+muscle	left tensor fasciae latae	FMA22426	FJ1438M	tensor fasciae latae
+muscle	left tensor veli palatini	FMA46732	FJ2748	tensor veli palatini
+muscle	left teres major	FMA32552	FJ1507M	teres major
+muscle	left teres minor	FMA32554	FJ1508M	teres minor
+muscle	left thyro-arytenoid	FMA46590	FJ2784 FJ2785	thyro-arytenoid
+muscle	left thyrohyoid	FMA13353	FJ1577	thyrohyoid
+muscle	left tibialis anterior	FMA22545	FJ1439M	tibialis anterior
+muscle	left tibialis posterior	FMA65019	FJ1440M	tibialis posterior
+muscle	left transversus thoracis	FMA9762	FJ1461M	transversus thoracis
+muscle	left vastus intermedius	FMA38935	FJ1441M	vastus intermedius
+muscle	left vastus lateralis	FMA38931	FJ1442M	vastus lateralis
+muscle	left vastus medialis	FMA38933	FJ1443M	vastus medialis
+muscle	left vocalis	FMA46593	FJ2788	vocalis
+muscle	levator palpebrae superioris	FMA49041	FJ1306 FJ1357	extra-ocular muscle
+muscle	levator scapulae	FMA32519	FJ1532 FJ1532M	deep extrinsic muscle of shoulder
+muscle	levator veli palatini	FMA46727	FJ2741 FJ2753	muscle of palate
+muscle	long head of biceps brachii	FMA37683	FJ1478 FJ1478M	head of muscle organ
+muscle	long head of biceps femoris	FMA45887	FJ1395 FJ1395M	head of biceps femoris
+muscle	long head of left biceps brachii	FMA37687	FJ1478M	long head of biceps brachii
+muscle	long head of left biceps femoris	FMA45889	FJ1395M	long head of biceps femoris
+muscle	long head of left triceps brachii	FMA37700	FJ1479M	long head of triceps brachii
+muscle	long head of right biceps brachii	FMA37686	FJ1478	long head of biceps brachii
+muscle	long head of right biceps femoris	FMA45888	FJ1395	long head of biceps femoris
+muscle	long head of right triceps brachii	FMA37699	FJ1479	long head of triceps brachii
+muscle	long head of triceps brachii	FMA37692	FJ1479 FJ1479M	head of muscle organ
+muscle	longissimus	FMA77178	FJ1533 FJ1533M FJ1534 FJ1534M FJ1535 FJ1535M	superficial postvertebral muscle
+muscle	longissimus capitis	FMA22714	FJ1533 FJ1533M	longissimus
+muscle	longissimus cervicis	FMA22711	FJ1534 FJ1534M	longissimus
+muscle	longissimus thoracis	FMA22709	FJ1535 FJ1535M	longissimus
+muscle	longus capitis	FMA46308	FJ1561 FJ1582	prevertebral muscle
+muscle	lumbar intertransversarius	FMA22849	FJ1547 FJ1547M FJ1548 FJ1548M	intertransversarius muscle
+muscle	lumbar rotator	FMA23084	FJ1522 FJ1522M	rotator muscle
+muscle	lumbrical of foot	FMA37453	FJ1383 FJ1383M FJ1385 FJ1385M FJ1387 FJ1387M FJ1389 FJ1389M	intrinsic muscle of plantar part of foot
+muscle	medial head of flexor hallucis brevis	FMA45969	FJ1396 FJ1396M	head of flexor hallucis brevis
+muscle	medial head of gastrocnemius	FMA45956	FJ1397 FJ1397M	head of gastrocnemius
+muscle	medial head of left flexor hallucis brevis	FMA45972	FJ1396M	medial head of flexor hallucis brevis
+muscle	medial head of left gastrocnemius	FMA45958	FJ1397M	medial head of gastrocnemius
+muscle	medial head of left triceps brachii	FMA37696	FJ1480M	medial head of triceps brachii
+muscle	medial head of right flexor hallucis brevis	FMA45971	FJ1396	medial head of flexor hallucis brevis
+muscle	medial head of right gastrocnemius	FMA45957	FJ1397	medial head of gastrocnemius
+muscle	medial head of right triceps brachii	FMA37695	FJ1480	medial head of triceps brachii
+muscle	medial head of triceps brachii	FMA37693	FJ1480 FJ1480M	head of muscle organ
+muscle	medial lumbar intertransversarius	FMA22851	FJ1548 FJ1548M	lumbar intertransversarius
+muscle	medial rectus	FMA49037	FJ1308 FJ1359	extra-ocular muscle
+muscle	middle pharyngeal constrictor	FMA46622	FJ2742 FJ2754	constrictor muscle of pharynx
+muscle	muscle of abdomen	FMA9620	FJ1452 FJ1452M	muscle of trunk
+muscle	muscle of anterior abdominal wall	FMA20278	FJ1452 FJ1452M	muscle of abdomen
+muscle	muscle of anterior compartment of arm	FMA37711	FJ1486 FJ1486M FJ1488 FJ1488M	muscle of arm
+muscle	muscle of anterior compartment of forearm	FMA38456	FJ1475 FJ1475M FJ1496 FJ1496M FJ1497 FJ1497M FJ1498 FJ1498M FJ1499 FJ1499M FJ1502 FJ1502M FJ1503 FJ1503M	muscle of forearm
+muscle	muscle of anterior compartment of leg	FMA22472	FJ1406 FJ1406M FJ1408 FJ1408M FJ1411 FJ1411M FJ1439 FJ1439M	muscle of leg
+muscle	muscle of anterior compartment of thigh	FMA22424	FJ1434 FJ1434M	muscle of thigh
+muscle	muscle of arm	FMA37370	FJ1485 FJ1485M FJ1486 FJ1486M FJ1488 FJ1488M	muscle of free upper limb
+muscle	muscle of face	FMA46751	FJ1294 FJ1295 FJ1304 FJ1306 FJ1308 FJ1322 FJ1323 FJ1345 FJ1346 FJ1355 FJ1357 FJ1359 FJ1373 FJ1374	muscle of head
+muscle	muscle of foot	FMA37369	FJ1383 FJ1383M FJ1384 FJ1384M FJ1385 FJ1385M FJ1386 FJ1386M FJ1387 FJ1387M FJ1388 FJ1388M FJ1389 FJ1389M FJ1390 FJ1390M FJ1391 FJ1391M FJ1399 FJ1399M FJ1400 FJ1400M FJ1407 FJ1407M FJ1412 FJ1412M FJ1413 FJ1413M	muscle of free lower limb
+muscle	muscle of forearm	FMA37371	FJ1472 FJ1472M FJ1475 FJ1475M FJ1484 FJ1484M FJ1487 FJ1487M FJ1489 FJ1489M FJ1490 FJ1490M FJ1491 FJ1491M FJ1492 FJ1492M FJ1493 FJ1493M FJ1494 FJ1494M FJ1495 FJ1495M FJ1496 FJ1496M FJ1497 FJ1497M FJ1498 FJ1498M FJ1499 FJ1499M FJ1502 FJ1502M FJ1503 FJ1503M FJ1505 FJ1505M FJ1517 FJ1517M	muscle of free upper limb
+muscle	muscle of free lower limb	FMA37368	FJ1383 FJ1383M FJ1384 FJ1384M FJ1385 FJ1385M FJ1386 FJ1386M FJ1387 FJ1387M FJ1388 FJ1388M FJ1389 FJ1389M FJ1390 FJ1390M FJ1391 FJ1391M FJ1399 FJ1399M FJ1400 FJ1400M FJ1401 FJ1401M FJ1402 FJ1402M FJ1403 FJ1403M FJ1404 FJ1404M FJ1406 FJ1406M FJ1407 FJ1407M FJ1408 FJ1408M FJ1409 FJ1409M FJ1410 FJ1410M FJ1411 FJ1411M FJ1412 FJ1412M FJ1413 FJ1413M FJ1414 FJ1414M FJ1415 FJ1415M FJ1421 FJ1421M FJ1427 FJ1427M FJ1429 FJ1429M FJ1430 FJ1430M FJ1434 FJ1434M FJ1435 FJ1435M FJ1436 FJ1436M FJ1437 FJ1437M FJ1439 FJ1439M FJ1440 FJ1440M	muscle of lower limb
+muscle	muscle of free upper limb	FMA37348	FJ1466 FJ1466M FJ1469 FJ1469M FJ1470 FJ1470M FJ1472 FJ1472M FJ1475 FJ1475M FJ1482 FJ1482M FJ1483 FJ1483M FJ1484 FJ1484M FJ1485 FJ1485M FJ1486 FJ1486M FJ1487 FJ1487M FJ1488 FJ1488M FJ1489 FJ1489M FJ1490 FJ1490M FJ1491 FJ1491M FJ1492 FJ1492M FJ1493 FJ1493M FJ1494 FJ1494M FJ1495 FJ1495M FJ1496 FJ1496M FJ1497 FJ1497M FJ1498 FJ1498M FJ1499 FJ1499M FJ1501 FJ1501M FJ1502 FJ1502M FJ1503 FJ1503M FJ1505 FJ1505M FJ1517 FJ1517M	muscle of upper limb
+muscle	muscle of hand	FMA37372	FJ1466 FJ1466M FJ1469 FJ1469M FJ1470 FJ1470M FJ1482 FJ1482M FJ1483 FJ1483M FJ1501 FJ1501M	muscle of free upper limb
+muscle	muscle of head	FMA9616	FJ1294 FJ1295 FJ1304 FJ1306 FJ1308 FJ1322 FJ1323 FJ1345 FJ1346 FJ1355 FJ1357 FJ1359 FJ1373 FJ1374 FJ2738 FJ2739 FJ2741 FJ2748 FJ2750 FJ2751 FJ2753 FJ2760 FJ2762	muscle organ
+muscle	muscle of larynx	FMA46562	FJ2778 FJ2780 FJ2782 FJ2784 FJ2785 FJ2788 FJ2796 FJ2798 FJ2800 FJ2802 FJ2803 FJ2806 FJ2809	muscle of neck
+muscle	muscle of lateral compartment of leg	FMA22473	FJ1409 FJ1409M FJ1410 FJ1410M	muscle of leg
+muscle	muscle of leg	FMA22471	FJ1406 FJ1406M FJ1408 FJ1408M FJ1409 FJ1409M FJ1410 FJ1410M FJ1411 FJ1411M FJ1414 FJ1414M FJ1415 FJ1415M FJ1429 FJ1429M FJ1430 FJ1430M FJ1437 FJ1437M FJ1439 FJ1439M FJ1440 FJ1440M	muscle of free lower limb
+muscle	muscle of lower limb	FMA9622	FJ1383 FJ1383M FJ1384 FJ1384M FJ1385 FJ1385M FJ1386 FJ1386M FJ1387 FJ1387M FJ1388 FJ1388M FJ1389 FJ1389M FJ1390 FJ1390M FJ1391 FJ1391M FJ1399 FJ1399M FJ1400 FJ1400M FJ1401 FJ1401M FJ1402 FJ1402M FJ1403 FJ1403M FJ1404 FJ1404M FJ1406 FJ1406M FJ1407 FJ1407M FJ1408 FJ1408M FJ1409 FJ1409M FJ1410 FJ1410M FJ1411 FJ1411M FJ1412 FJ1412M FJ1413 FJ1413M FJ1414 FJ1414M FJ1415 FJ1415M FJ1416 FJ1416M FJ1417 FJ1417M FJ1418 FJ1418M FJ1419 FJ1419M FJ1420 FJ1420M FJ1421 FJ1421M FJ1422 FJ1422M FJ1425 FJ1425M FJ1426 FJ1426M FJ1427 FJ1427M FJ1428 FJ1428M FJ1429 FJ1429M FJ1430 FJ1430M FJ1432 FJ1432M FJ1434 FJ1434M FJ1435 FJ1435M FJ1436 FJ1436M FJ1437 FJ1437M FJ1438 FJ1438M FJ1439 FJ1439M FJ1440 FJ1440M	muscle organ
+muscle	muscle of medial compartment of thigh	FMA22439	FJ1401 FJ1401M FJ1402 FJ1402M FJ1403 FJ1403M FJ1404 FJ1404M FJ1421 FJ1421M FJ1427 FJ1427M	muscle of thigh
+muscle	muscle of neck	FMA9617	FJ1555 FJ1556 FJ1558 FJ1559 FJ1560 FJ1562 FJ1565 FJ1570 FJ1571 FJ1572 FJ1573 FJ1574 FJ1575 FJ1576 FJ1577 FJ1578 FJ1579 FJ1580 FJ1583 FJ1586 FJ1587 FJ1592 FJ1593 FJ1594 FJ1595 FJ1596 FJ1597 FJ1598 FJ1599 FJ2740 FJ2742 FJ2743 FJ2745 FJ2746 FJ2747 FJ2752 FJ2754 FJ2755 FJ2757 FJ2758 FJ2759 FJ2778 FJ2780 FJ2782 FJ2784 FJ2785 FJ2788 FJ2796 FJ2798 FJ2800 FJ2802 FJ2803 FJ2806 FJ2809	muscle organ
+muscle	muscle of palate	FMA46726	FJ2741 FJ2748 FJ2753 FJ2760 FJ2762	muscle of head
+muscle	muscle of pectoral girdle	FMA37347	FJ1456 FJ1456M FJ1459 FJ1459M FJ1460 FJ1460M FJ1500 FJ1500M FJ1504 FJ1504M FJ1506 FJ1506M FJ1507 FJ1507M FJ1508 FJ1508M FJ1532 FJ1532M FJ1536 FJ1536M FJ1537 FJ1537M	muscle of upper limb
+muscle	muscle of pelvic girdle	FMA37367	FJ1416 FJ1416M FJ1417 FJ1417M FJ1418 FJ1418M FJ1419 FJ1419M FJ1420 FJ1420M FJ1422 FJ1422M FJ1425 FJ1425M FJ1426 FJ1426M FJ1428 FJ1428M FJ1432 FJ1432M FJ1438 FJ1438M	muscle of lower limb
+muscle	muscle of pelvis	FMA19086	FJ1449M FJ2542 FJ2547	muscle of trunk
+muscle	muscle of pharynx	FMA46619	FJ2740 FJ2742 FJ2743 FJ2745 FJ2746 FJ2747 FJ2752 FJ2754 FJ2755 FJ2757 FJ2758 FJ2759	muscle of neck
+muscle	muscle of posterior compartment of arm	FMA37712	FJ1485 FJ1485M	muscle of arm
+muscle	muscle of posterior compartment of forearm	FMA38488	FJ1472 FJ1472M FJ1484 FJ1484M FJ1487 FJ1487M FJ1489 FJ1489M FJ1490 FJ1490M FJ1491 FJ1491M FJ1492 FJ1492M FJ1493 FJ1493M FJ1494 FJ1494M FJ1495 FJ1495M FJ1505 FJ1505M FJ1517 FJ1517M	muscle of forearm
+muscle	muscle of posterior compartment of leg	FMA22474	FJ1414 FJ1414M FJ1415 FJ1415M FJ1429 FJ1429M FJ1430 FJ1430M FJ1437 FJ1437M FJ1440 FJ1440M	muscle of leg
+muscle	muscle of posterior compartment of thigh	FMA22427	FJ1435 FJ1435M FJ1436 FJ1436M	muscle of thigh
+muscle	muscle of shoulder	FMA33531	FJ1459 FJ1459M FJ1500 FJ1500M FJ1504 FJ1504M FJ1506 FJ1506M FJ1507 FJ1507M FJ1508 FJ1508M FJ1532 FJ1532M FJ1536 FJ1536M FJ1537 FJ1537M	muscle of pectoral girdle
+muscle	muscle of thigh	FMA22470	FJ1401 FJ1401M FJ1402 FJ1402M FJ1403 FJ1403M FJ1404 FJ1404M FJ1421 FJ1421M FJ1427 FJ1427M FJ1434 FJ1434M FJ1435 FJ1435M FJ1436 FJ1436M	muscle of free lower limb
+muscle	muscle of thorax	FMA9619	FJ1451 FJ1451M FJ1454 FJ1454M FJ1455 FJ1455M FJ1461 FJ1461M FJ3131	muscle of trunk
+muscle	muscle of tongue	FMA46689	FJ2738 FJ2739 FJ2750 FJ2751	muscle of head
+muscle	muscle of trunk	FMA58274	FJ1449M FJ1450 FJ1450M FJ1451 FJ1451M FJ1452 FJ1452M FJ1454 FJ1454M FJ1455 FJ1455M FJ1461 FJ1461M FJ2542 FJ2543 FJ2547 FJ2548 FJ3131	muscle organ
+muscle	muscle of upper limb	FMA9621	FJ1456 FJ1456M FJ1459 FJ1459M FJ1460 FJ1460M FJ1466 FJ1466M FJ1469 FJ1469M FJ1470 FJ1470M FJ1472 FJ1472M FJ1475 FJ1475M FJ1482 FJ1482M FJ1483 FJ1483M FJ1484 FJ1484M FJ1485 FJ1485M FJ1486 FJ1486M FJ1487 FJ1487M FJ1488 FJ1488M FJ1489 FJ1489M FJ1490 FJ1490M FJ1491 FJ1491M FJ1492 FJ1492M FJ1493 FJ1493M FJ1494 FJ1494M FJ1495 FJ1495M FJ1496 FJ1496M FJ1497 FJ1497M FJ1498 FJ1498M FJ1499 FJ1499M FJ1500 FJ1500M FJ1501 FJ1501M FJ1502 FJ1502M FJ1503 FJ1503M FJ1504 FJ1504M FJ1505 FJ1505M FJ1506 FJ1506M FJ1507 FJ1507M FJ1508 FJ1508M FJ1517 FJ1517M FJ1532 FJ1532M FJ1536 FJ1536M FJ1537 FJ1537M	muscle organ
+muscle	muscle of vertebral column	FMA22594	FJ1431 FJ1431M FJ1522 FJ1522M FJ1524 FJ1524M FJ1525 FJ1525M FJ1526 FJ1526M FJ1527 FJ1527M FJ1528 FJ1528M FJ1533 FJ1533M FJ1534 FJ1534M FJ1535 FJ1535M FJ1538 FJ1538M FJ1539 FJ1539M FJ1540 FJ1540M FJ1541 FJ1541M FJ1542 FJ1542M FJ1543 FJ1543M FJ1544 FJ1544M FJ1545 FJ1545M FJ1546 FJ1546M FJ1547 FJ1547M FJ1548 FJ1548M FJ1551 FJ1551M FJ1561 FJ1563 FJ1564 FJ1566 FJ1567 FJ1568 FJ1569 FJ1582 FJ1584 FJ1585 FJ1588 FJ1589 FJ1590 FJ1591	muscle organ
+muscle	mylohyoid	FMA46320	FJ1562 FJ1583	suprahyoid muscle
+muscle	oblique arytenoid	FMA46583	FJ2780 FJ2798	intrinsic muscle of larynx
+muscle	oblique head of adductor hallucis	FMA46014	FJ1398 FJ1398M	head of adductor hallucis
+muscle	oblique head of adductor pollicis	FMA46119	FJ1481 FJ1481M	head of muscle organ
+muscle	oblique head of left adductor hallucis	FMA46019	FJ1398M	oblique head of adductor hallucis
+muscle	oblique head of left adductor pollicis	FMA46122	FJ1481M	oblique head of adductor pollicis
+muscle	oblique head of right adductor hallucis	FMA46018	FJ1398	oblique head of adductor hallucis
+muscle	oblique head of right adductor pollicis	FMA46121	FJ1481	oblique head of adductor pollicis
+muscle	oblique part of cricothyroid	FMA46610	FJ2781 FJ2799	zone of cricothyroid
+muscle	oblique part of left cricothyroid	FMA46614	FJ2781	oblique part of cricothyroid
+muscle	oblique part of right cricothyroid	FMA46613	FJ2799	oblique part of cricothyroid
+muscle	obliquus capitis inferior	FMA32528	FJ1563 FJ1584	posterior suboccipital muscle
+muscle	obliquus capitis superior	FMA32527	FJ1564 FJ1585	posterior suboccipital muscle
+muscle	obturator externus	FMA22299	FJ1425 FJ1425M	obturator muscle
+muscle	obturator internus	FMA22298	FJ1426 FJ1426M	obturator muscle
+muscle	obturator muscle	FMA19083	FJ1425 FJ1425M FJ1426 FJ1426M	gluteal muscle
+muscle	omohyoid	FMA13342	FJ1565 FJ1586	infrahyoid muscle
+muscle	opponens digiti minimi of foot	FMA86033	FJ1399 FJ1399M	intrinsic muscle of plantar part of foot
+muscle	opponens digiti minimi of hand	FMA37384	FJ1482 FJ1482M	hypothenar muscle
+muscle	opponens digiti minimi of left foot	FMA86035	FJ1399M	opponens digiti minimi of foot
+muscle	opponens digiti minimi of left hand	FMA37401	FJ1482M	opponens digiti minimi of hand
+muscle	opponens digiti minimi of right foot	FMA86034	FJ1399	opponens digiti minimi of foot
+muscle	opponens digiti minimi of right hand	FMA37400	FJ1482	opponens digiti minimi of hand
+muscle	opponens pollicis	FMA37379	FJ1501 FJ1501M	thenar muscle
+muscle	palatopharyngeus	FMA46666	FJ2743 FJ2755	muscle of pharynx
+muscle	palmaris longus	FMA38462	FJ1502 FJ1502M	superficial muscle of anterior compartment of forearm
+muscle	pectineus	FMA22440	FJ1427 FJ1427M	muscle of medial compartment of thigh
+muscle	pectoral muscle	FMA37349	FJ1456 FJ1456M FJ1460 FJ1460M	muscle of pectoral girdle
+muscle	pectoralis minor	FMA13109	FJ1456 FJ1456M	pectoral muscle
+muscle	perineal muscle	FMA9623	FJ1450 FJ1450M FJ2543 FJ2548	muscle of trunk
+muscle	piriformis	FMA19082	FJ1428 FJ1428M	gluteal muscle
+muscle	plantar interosseous of foot	FMA37458	FJ1384 FJ1384M FJ1386 FJ1386M FJ1388 FJ1388M	interosseous of foot
+muscle	plantaris	FMA22543	FJ1429 FJ1429M	superficial muscle of posterior compartment of leg
+muscle	platysma	FMA45738	FJ1558 FJ1587	superficial muscle of neck
+muscle	popliteus	FMA22590	FJ1430 FJ1430M	deep muscle of posterior compartment of leg
+muscle	posterior crico-arytenoid	FMA46576	FJ2782 FJ2800	intrinsic muscle of larynx
+muscle	posterior suboccipital muscle	FMA32582	FJ1563 FJ1564 FJ1567 FJ1568 FJ1584 FJ1585 FJ1589 FJ1590	deep postvertebral muscle
+muscle	postvertebral muscle	FMA32515	FJ1522 FJ1522M FJ1524 FJ1524M FJ1525 FJ1525M FJ1526 FJ1526M FJ1527 FJ1527M FJ1528 FJ1528M FJ1533 FJ1533M FJ1534 FJ1534M FJ1535 FJ1535M FJ1538 FJ1538M FJ1539 FJ1539M FJ1540 FJ1540M FJ1543 FJ1543M FJ1544 FJ1544M FJ1545 FJ1545M FJ1546 FJ1546M FJ1547 FJ1547M FJ1548 FJ1548M FJ1551 FJ1551M FJ1563 FJ1564 FJ1567 FJ1568 FJ1584 FJ1585 FJ1589 FJ1590	muscle of vertebral column
+muscle	prevertebral muscle	FMA32514	FJ1431 FJ1431M FJ1561 FJ1566 FJ1569 FJ1582 FJ1588 FJ1591	muscle of vertebral column
+muscle	pronator quadratus	FMA38453	FJ1503 FJ1503M	deep muscle of anterior compartment of forearm
+muscle	psoas major	FMA18060	FJ1431 FJ1431M	prevertebral muscle
+muscle	pubococcygeus	FMA19090	FJ1457M FJ2545 FJ2550	zone of levator ani
+muscle	puborectalis	FMA19091	FJ1458M FJ2546 FJ2551	zone of levator ani
+muscle	quadratus femoris	FMA22321	FJ1432 FJ1432M	gluteal muscle
+muscle	rectus capitis anterior	FMA46312	FJ1566 FJ1588	anterior suboccipital muscle
+muscle	rectus capitis lateralis	FMA46316	FJ1569 FJ1591	anterior suboccipital muscle
+muscle	rectus capitis posterior major	FMA32525	FJ1567 FJ1589	posterior suboccipital muscle
+muscle	rectus capitis posterior minor	FMA32526	FJ1568 FJ1590	posterior suboccipital muscle
+muscle	rectus femoris	FMA22430	FJ1433 FJ1433M	zone of quadriceps femoris
+muscle	rhomboid major	FMA13379	FJ1536 FJ1536M	deep extrinsic muscle of shoulder
+muscle	rhomboid minor	FMA13380	FJ1537 FJ1537M	deep extrinsic muscle of shoulder
+muscle	right abductor hallucis	FMA37459	FJ1400	abductor hallucis
+muscle	right abductor pollicis brevis	FMA37386	FJ1483	abductor pollicis brevis
+muscle	right abductor pollicis longus	FMA38516	FJ1484	abductor pollicis longus
+muscle	right adductor brevis	FMA22452	FJ1401	adductor brevis
+muscle	right adductor longus	FMA22456	FJ1402	adductor longus
+muscle	right adductor magnus	FMA22459	FJ1403	adductor magnus
+muscle	right adductor minimus	FMA43886	FJ1404	adductor minimus
+muscle	right anconeus	FMA37705	FJ1485	anconeus
+muscle	right aryepiglotticus	FMA46604	FJ2791	aryepiglotticus
+muscle	right brachialis	FMA37668	FJ1486	brachialis
+muscle	right brachioradialis	FMA38486	FJ1487	brachioradialis
+muscle	right cervical rotator	FMA81752	FJ1524	cervical rotator
+muscle	right coccygeus	FMA46443	FJ2547	coccygeus
+muscle	right coracobrachialis	FMA37665	FJ1488	coracobrachialis
+muscle	right digastric	FMA46292	FJ1556 FJ1579	digastric
+muscle	right extensor carpi radialis brevis	FMA38498	FJ1489	extensor carpi radialis brevis
+muscle	right extensor carpi radialis longus	FMA38495	FJ1490	extensor carpi radialis longus
+muscle	right extensor carpi ulnaris	FMA38507	FJ1472 FJ1517	extensor carpi ulnaris
+muscle	right extensor digiti minimi	FMA38504	FJ1491	extensor digiti minimi
+muscle	right extensor digitorum	FMA38501	FJ1492	extensor digitorum
+muscle	right extensor digitorum longus	FMA22548	FJ1406	extensor digitorum longus
+muscle	right extensor hallucis brevis	FMA51144	FJ1407	extensor hallucis brevis
+muscle	right extensor hallucis longus	FMA22546	FJ1408	extensor hallucis longus
+muscle	right extensor indicis	FMA38525	FJ1493	extensor indicis
+muscle	right extensor pollicis brevis	FMA38519	FJ1494	extensor pollicis brevis
+muscle	right extensor pollicis longus	FMA38522	FJ1495	extensor pollicis longus
+muscle	right external oblique	FMA13336	FJ1452	external oblique
+muscle	right fibularis brevis	FMA22554	FJ1409	fibularis brevis
+muscle	right fibularis longus	FMA22552	FJ1410	fibularis longus
+muscle	right fibularis tertius	FMA22550	FJ1411	fibularis tertius
+muscle	right flexor accessorius	FMA37465	FJ1412	flexor accessorius
+muscle	right flexor carpi radialis	FMA38460	FJ1496	flexor carpi radialis
+muscle	right flexor digitorum brevis	FMA37461	FJ1413	flexor digitorum brevis
+muscle	right flexor digitorum longus	FMA65016	FJ1414	flexor digitorum longus
+muscle	right flexor digitorum profundus	FMA38479	FJ1497	flexor digitorum profundus
+muscle	right flexor digitorum superficialis	FMA38470	FJ1475 FJ1499	flexor digitorum superficialis
+muscle	right flexor hallucis longus	FMA65014	FJ1415	flexor hallucis longus
+muscle	right flexor pollicis brevis	FMA37388	FJ1469M	flexor pollicis brevis
+muscle	right flexor pollicis longus	FMA38482	FJ1498	flexor pollicis longus
+muscle	right gemellus inferior	FMA22336	FJ1416	gemellus inferior
+muscle	right gemellus superior	FMA22334	FJ1417	gemellus superior
+muscle	right genioglossus	FMA46698	FJ2750	genioglossus
+muscle	right geniohyoid	FMA46326	FJ1580	geniohyoid
+muscle	right gluteus maximus	FMA22328	FJ1418	gluteus maximus
+muscle	right gluteus medius	FMA22330	FJ1419	gluteus medius
+muscle	right gluteus minimus	FMA22332	FJ1420	gluteus minimus
+muscle	right gracilis	FMA43883	FJ1421	gracilis
+muscle	right hyoglossus	FMA46703	FJ2751	hyoglossus
+muscle	right iliacus	FMA22322	FJ1422	iliacus
+muscle	right iliococcygeus	FMA45858	FJ2549	iliococcygeus
+muscle	right iliocostalis cervicis	FMA22744	FJ1526	iliocostalis cervicis
+muscle	right iliocostalis lumborum	FMA22740	FJ1527	iliocostalis lumborum
+muscle	right iliocostalis thoracis	FMA22742	FJ1528	iliocostalis thoracis
+muscle	right inferior oblique	FMA49050	FJ1345	inferior oblique
+muscle	right inferior pharyngeal constrictor	FMA46635	FJ2752	inferior pharyngeal constrictor
+muscle	right inferior rectus	FMA49046	FJ1346	inferior rectus
+muscle	right infraspinatus muscle	FMA32547	FJ1500	infraspinatus
+muscle	right interspinalis thoracis	FMA22890	FJ1551	interspinalis thoracis
+muscle	right lateral crico-arytenoid	FMA46580	FJ2796	lateral crico-arytenoid
+muscle	right lateral rectus	FMA49054	FJ1355	lateral rectus
+muscle	right levator palpebrae superioris	FMA49048	FJ1357	levator palpebrae superioris
+muscle	right levator scapulae	FMA32540	FJ1532	levator scapulae
+muscle	right levator veli palatini	FMA46728	FJ2753	levator veli palatini
+muscle	right longissimus capitis	FMA22754	FJ1533	longissimus capitis
+muscle	right longissimus cervicis	FMA22757	FJ1534	longissimus cervicis
+muscle	right longissimus thoracis	FMA22751	FJ1535	longissimus thoracis
+muscle	right longus capitis	FMA46309	FJ1582	longus capitis
+muscle	right lumbar rotator	FMA23089	FJ1522	lumbar rotator
+muscle	right medial rectus	FMA49056	FJ1359	medial rectus
+muscle	right middle pharyngeal constrictor	FMA46633	FJ2742	middle pharyngeal constrictor
+muscle	right mylohyoid	FMA46321	FJ1583	mylohyoid
+muscle	right oblique arytenoid	FMA46584	FJ2798	oblique arytenoid
+muscle	right obliquus capitis inferior	FMA32536	FJ1584	obliquus capitis inferior
+muscle	right obliquus capitis superior	FMA32534	FJ1585	obliquus capitis superior
+muscle	right obturator externus	FMA22326	FJ1425	obturator externus
+muscle	right obturator internus	FMA22324	FJ1426	obturator internus
+muscle	right omohyoid	FMA13348	FJ1586	omohyoid
+muscle	right opponens pollicis	FMA37390	FJ1501	opponens pollicis
+muscle	right palatopharyngeus	FMA46671	FJ2755	palatopharyngeus
+muscle	right palmaris longus	FMA38463	FJ1502	palmaris longus
+muscle	right pectineus	FMA22450	FJ1427	pectineus
+muscle	right pectoralis minor	FMA13375	FJ1456	pectoralis minor
+muscle	right piriformis	FMA22340	FJ1428	piriformis
+muscle	right plantaris	FMA22560	FJ1429	plantaris
+muscle	right platysma	FMA45739	FJ1587	platysma
+muscle	right popliteus	FMA22591	FJ1430	popliteus
+muscle	right posterior crico-arytenoid	FMA46577	FJ2800	posterior crico-arytenoid
+muscle	right pronator quadratus	FMA38454	FJ1503	pronator quadratus
+muscle	right psoas major	FMA22342	FJ1431	psoas major
+muscle	right pubococcygeus	FMA45854	FJ2550	pubococcygeus
+muscle	right puborectalis	FMA45856	FJ2551	puborectalis
+muscle	right quadratus femoris	FMA22338	FJ1432	quadratus femoris
+muscle	right rectus capitis anterior	FMA46313	FJ1588	rectus capitis anterior
+muscle	right rectus capitis lateralis	FMA46317	FJ1591	rectus capitis lateralis
+muscle	right rectus capitis posterior major	FMA32530	FJ1589	rectus capitis posterior major
+muscle	right rectus capitis posterior minor	FMA32532	FJ1590	rectus capitis posterior minor
+muscle	right rectus femoris	FMA38928	FJ1433	rectus femoris
+muscle	right rhomboid major	FMA13381	FJ1536	rhomboid major
+muscle	right rhomboid minor	FMA13383	FJ1537	rhomboid minor
+muscle	right salpingopharyngeus	FMA46669	FJ2757	salpingopharyngeus
+muscle	right sartorius	FMA22354	FJ1434	sartorius
+muscle	right scalenus anterior	FMA13392	FJ1592	scalenus anterior
+muscle	right scalenus medius	FMA13390	FJ1593	scalenus medius
+muscle	right scalenus posterior	FMA13388	FJ1594	scalenus posterior
+muscle	right semimembranosus	FMA22448	FJ1435	semimembranosus
+muscle	right semispinalis capitis	FMA22876	FJ1538	semispinalis capitis
+muscle	right semispinalis cervicis	FMA22874	FJ1539	semispinalis cervicis
+muscle	right semispinalis thoracis	FMA22872	FJ1540	semispinalis thoracis
+muscle	right semitendinosus	FMA22358	FJ1436	semitendinosus
+muscle	right serratus anterior	FMA13398	FJ1459	serratus anterior
+muscle	right serratus posterior inferior	FMA13405	FJ1541	serratus posterior inferior
+muscle	right serratus posterior superior	FMA13403	FJ1542	serratus posterior superior
+muscle	right soleus	FMA22558	FJ1437	soleus
+muscle	right spinalis thoracis	FMA22779	FJ1544	spinalis thoracis
+muscle	right splenius capitis	FMA22728	FJ1545	splenius capitis
+muscle	right splenius cervicis	FMA22726	FJ1546	splenius cervicis
+muscle	right sternocleidomastoid	FMA13408	FJ1595	sternocleidomastoid
+muscle	right sternohyoid	FMA13346	FJ1596	sternohyoid
+muscle	right sternothyroid	FMA13350	FJ1597	sternothyroid
+muscle	right stylohyoid	FMA45826	FJ1598	stylohyoid
+muscle	right stylopharyngeus	FMA46667	FJ2758	stylopharyngeus
+muscle	right subclavius	FMA13412	FJ1460	subclavius
+muscle	right subscapularis	FMA13414	FJ1504	subscapularis
+muscle	right superior oblique	FMA49052	FJ1373	superior oblique
+muscle	right superior pharyngeal constrictor	FMA46631	FJ2759	superior pharyngeal constrictor
+muscle	right superior rectus	FMA49044	FJ1374	superior rectus
+muscle	right supinator	FMA38513	FJ1505	supinator
+muscle	right supraspinatus	FMA32544	FJ1506	supraspinatus
+muscle	right tensor fasciae latae	FMA22425	FJ1438	tensor fasciae latae
+muscle	right tensor veli palatini	FMA46731	FJ2760	tensor veli palatini
+muscle	right teres major	FMA32551	FJ1507	teres major
+muscle	right teres minor	FMA32553	FJ1508	teres minor
+muscle	right thyro-arytenoid	FMA46589	FJ2802 FJ2803	thyro-arytenoid
+muscle	right thyrohyoid	FMA13352	FJ1599	thyrohyoid
+muscle	right tibialis anterior	FMA22544	FJ1439	tibialis anterior
+muscle	right tibialis posterior	FMA65018	FJ1440	tibialis posterior
+muscle	right transversus thoracis	FMA9761	FJ1461	transversus thoracis
+muscle	right vastus intermedius	FMA38934	FJ1441	vastus intermedius
+muscle	right vastus lateralis	FMA38930	FJ1442	vastus lateralis
+muscle	right vastus medialis	FMA38932	FJ1443	vastus medialis
+muscle	right vocalis	FMA46592	FJ2806	vocalis
+muscle	rotator muscle	FMA23081	FJ1522 FJ1522M FJ1524 FJ1524M FJ1525 FJ1525M	deep postvertebral muscle
+muscle	salpingopharyngeus	FMA46665	FJ2745 FJ2757	muscle of pharynx
+muscle	sartorius	FMA22353	FJ1434 FJ1434M	muscle of anterior compartment of thigh
+muscle	scalene muscle	FMA64829	FJ1570 FJ1571 FJ1572 FJ1592 FJ1593 FJ1594	muscle of neck
+muscle	scalenus anterior	FMA13385	FJ1570 FJ1592	scalene muscle
+muscle	scalenus medius	FMA13386	FJ1571 FJ1593	scalene muscle
+muscle	scalenus posterior	FMA13387	FJ1572 FJ1594	scalene muscle
+muscle	second lumbrical of foot	FMA37480	FJ1385 FJ1385M	lumbrical of foot
+muscle	second lumbrical of left foot	FMA37720	FJ1385M	second lumbrical of foot
+muscle	second lumbrical of right foot	FMA37719	FJ1385	second lumbrical of foot
+muscle	second plantar interosseous of foot	FMA37739	FJ1386 FJ1386M	plantar interosseous of foot
+muscle	second plantar interosseous of left foot	FMA37744	FJ1386M	second plantar interosseous of foot
+muscle	second plantar interosseous of right foot	FMA37743	FJ1386	second plantar interosseous of foot
+muscle	semimembranosus	FMA22438	FJ1435 FJ1435M	muscle of posterior compartment of thigh
+muscle	semispinalis	FMA22823	FJ1538 FJ1538M FJ1539 FJ1539M FJ1540 FJ1540M	intermediate postvertebral muscle
+muscle	semispinalis capitis	FMA22830	FJ1538 FJ1538M	semispinalis
+muscle	semispinalis cervicis	FMA22829	FJ1539 FJ1539M	semispinalis
+muscle	semispinalis thoracis	FMA22828	FJ1540 FJ1540M	semispinalis
+muscle	semitendinosus	FMA22357	FJ1436 FJ1436M	muscle of posterior compartment of thigh
+muscle	serratus anterior	FMA13397	FJ1459 FJ1459M	deep extrinsic muscle of shoulder
+muscle	serratus posterior	FMA13400	FJ1541 FJ1541M FJ1542 FJ1542M	muscle of vertebral column
+muscle	serratus posterior inferior	FMA13402	FJ1541 FJ1541M	serratus posterior
+muscle	serratus posterior superior	FMA13401	FJ1542 FJ1542M	serratus posterior
+muscle	short head of biceps brachii	FMA37682	FJ1512 FJ1512M	head of muscle organ
+muscle	short head of biceps femoris	FMA45890	FJ1444 FJ1444M	head of biceps femoris
+muscle	short head of left biceps brachii	FMA37685	FJ1512M	short head of biceps brachii
+muscle	short head of left biceps femoris	FMA45892	FJ1444M	short head of biceps femoris
+muscle	short head of right biceps brachii	FMA37684	FJ1512	short head of biceps brachii
+muscle	short head of right biceps femoris	FMA45891	FJ1444	short head of biceps femoris
+muscle	soleus	FMA22542	FJ1437 FJ1437M	superficial muscle of posterior compartment of leg
+muscle	spinal part of deltoid	FMA34679	FJ1513 FJ1513M	zone of deltoid
+muscle	spinal part of left deltoid	FMA34685	FJ1513M	spinal part of deltoid
+muscle	spinal part of right deltoid	FMA34684	FJ1513	spinal part of deltoid
+muscle	spinalis	FMA77179	FJ1543 FJ1543M FJ1544 FJ1544M	superficial postvertebral muscle
+muscle	spinalis thoracis	FMA22765	FJ1544 FJ1544M	spinalis
+muscle	splenius	FMA77180	FJ1545 FJ1545M FJ1546 FJ1546M	superficial postvertebral muscle
+muscle	splenius capitis	FMA22653	FJ1545 FJ1545M	splenius
+muscle	splenius cervicis	FMA22681	FJ1546 FJ1546M	splenius
+muscle	sternocleidomastoid	FMA13407	FJ1573 FJ1595	superficial muscle of neck
+muscle	sternocostal part of left pectoralis major	FMA79980	FJ1464M	sternocostal part of pectoralis major
+muscle	sternocostal part of pectoralis major	FMA34696	FJ1464 FJ1464M	zone of pectoralis major
+muscle	sternocostal part of right pectoralis major	FMA79979	FJ1464	sternocostal part of pectoralis major
+muscle	sternohyoid	FMA13341	FJ1574 FJ1596	infrahyoid muscle
+muscle	sternothyroid	FMA13343	FJ1575 FJ1597	infrahyoid muscle
+muscle	straight part of cricothyroid	FMA46609	FJ2783 FJ2801	zone of cricothyroid
+muscle	straight part of left cricothyroid	FMA46612	FJ2783	straight part of cricothyroid
+muscle	straight part of right cricothyroid	FMA46611	FJ2801	straight part of cricothyroid
+muscle	stylohyoid	FMA9625	FJ1576 FJ1598	suprahyoid muscle
+muscle	stylopharyngeus	FMA46664	FJ2746 FJ2758	muscle of pharynx
+muscle	subclavius	FMA13410	FJ1460 FJ1460M	pectoral muscle
+muscle	subscapularis	FMA13413	FJ1504 FJ1504M	intrinsic muscle of shoulder
+muscle	superficial head of flexor pollicis brevis	FMA46104	FJ1514 FJ1514M	head of muscle organ
+muscle	superficial head of left flexor pollicis brevis	FMA65199	FJ1514M	superficial head of flexor pollicis brevis
+muscle	superficial head of right flexor pollicis brevis	FMA65198	FJ1514	superficial head of flexor pollicis brevis
+muscle	superficial muscle of anterior compartment of forearm	FMA38472	FJ1475 FJ1475M FJ1496 FJ1496M FJ1499 FJ1499M FJ1502 FJ1502M	muscle of anterior compartment of forearm
+muscle	superficial muscle of neck	FMA64822	FJ1558 FJ1573 FJ1587 FJ1595	muscle of neck
+muscle	superficial muscle of posterior compartment of forearm	FMA38491	FJ1472 FJ1472M FJ1487 FJ1487M FJ1489 FJ1489M FJ1490 FJ1490M FJ1491 FJ1491M FJ1492 FJ1492M FJ1517 FJ1517M	muscle of posterior compartment of forearm
+muscle	superficial muscle of posterior compartment of leg	FMA65004	FJ1429 FJ1429M FJ1437 FJ1437M	muscle of posterior compartment of leg
+muscle	superficial perineal muscle	FMA19728	FJ1450 FJ1450M FJ2543 FJ2548	perineal muscle
+muscle	superficial postvertebral muscle	FMA32559	FJ1526 FJ1526M FJ1527 FJ1527M FJ1528 FJ1528M FJ1533 FJ1533M FJ1534 FJ1534M FJ1535 FJ1535M FJ1543 FJ1543M FJ1544 FJ1544M FJ1545 FJ1545M FJ1546 FJ1546M	postvertebral muscle
+muscle	superior oblique	FMA49039	FJ1322 FJ1373	extra-ocular muscle
+muscle	superior oblique part of left longus colli	FMA46284	FJ1600	superior oblique part of longus colli
+muscle	superior oblique part of longus colli	FMA46280	FJ1600	zone of longus colli
+muscle	superior pharyngeal constrictor	FMA46621	FJ2747 FJ2759	constrictor muscle of pharynx
+muscle	superior rectus	FMA49035	FJ1323 FJ1374	extra-ocular muscle
+muscle	supinator	FMA38512	FJ1505 FJ1505M	deep muscle of posterior compartment of forearm
+muscle	suprahyoid muscle	FMA46290	FJ1555 FJ1556 FJ1559 FJ1560 FJ1562 FJ1576 FJ1578 FJ1579 FJ1580 FJ1583 FJ1598	muscle of neck
+muscle	supraspinatus	FMA9629	FJ1506 FJ1506M	intrinsic muscle of shoulder
+muscle	tensor fasciae latae	FMA22423	FJ1438 FJ1438M	gluteal muscle
+muscle	tensor veli palatini	FMA46730	FJ2748 FJ2760	muscle of palate
+muscle	teres major	FMA32549	FJ1507 FJ1507M	intrinsic muscle of shoulder
+muscle	teres minor	FMA32550	FJ1508 FJ1508M	intrinsic muscle of shoulder
+muscle	thenar muscle	FMA64916	FJ1469 FJ1469M FJ1483 FJ1483M FJ1501 FJ1501M	intrinsic muscle of hand
+muscle	third lumbrical of foot	FMA37481	FJ1387 FJ1387M	lumbrical of foot
+muscle	third lumbrical of left foot	FMA37486	FJ1387M	third lumbrical of foot
+muscle	third lumbrical of right foot	FMA37485	FJ1387	third lumbrical of foot
+muscle	third plantar interosseous of foot	FMA37740	FJ1388 FJ1388M	plantar interosseous of foot
+muscle	third plantar interosseous of left foot	FMA37742	FJ1388M	third plantar interosseous of foot
+muscle	third plantar interosseous of right foot	FMA37741	FJ1388	third plantar interosseous of foot
+muscle	thoracic rotator	FMA23083	FJ1525 FJ1525M	rotator muscle
+muscle	thyro-arytenoid	FMA46588	FJ2784 FJ2785 FJ2802 FJ2803	intrinsic muscle of larynx
+muscle	thyrohyoid	FMA13344	FJ1577 FJ1599	infrahyoid muscle
+muscle	tibialis anterior	FMA22532	FJ1439 FJ1439M	muscle of anterior compartment of leg
+muscle	tibialis posterior	FMA51099	FJ1440 FJ1440M	deep muscle of posterior compartment of leg
+muscle	transverse arytenoid	FMA46582	FJ2809	intrinsic muscle of larynx
+muscle	transverse head of adductor hallucis	FMA46015	FJ1445 FJ1445M	head of adductor hallucis
+muscle	transverse head of adductor pollicis	FMA46120	FJ1515 FJ1515M	head of muscle organ
+muscle	transverse head of left adductor hallucis	FMA46021	FJ1445M	transverse head of adductor hallucis
+muscle	transverse head of left adductor pollicis	FMA46124	FJ1515M	transverse head of adductor pollicis
+muscle	transverse head of right adductor hallucis	FMA46020	FJ1445	transverse head of adductor hallucis
+muscle	transverse head of right adductor pollicis	FMA46123	FJ1515	transverse head of adductor pollicis
+muscle	transverse part of left trapezius	FMA33585	FJ1554M	transverse part of trapezius
+muscle	transverse part of right trapezius	FMA33584	FJ1554	transverse part of trapezius
+muscle	transverse part of trapezius	FMA32556	FJ1554 FJ1554M	zone of trapezius
+muscle	transversus thoracis	FMA9760	FJ1461 FJ1461M	muscle of thorax
+muscle	ulnar head of flexor carpi ulnaris	FMA38616	FJ1518 FJ1518M	head of muscle organ
+muscle	ulnar head of left flexor carpi ulnaris	FMA38620	FJ1518M	ulnar head of flexor carpi ulnaris
+muscle	ulnar head of left pronator teres	FMA38563	FJ1516M	ulnar head of pronator teres
+muscle	ulnar head of pronator teres	FMA38559	FJ1516 FJ1516M	head of muscle organ
+muscle	ulnar head of right flexor carpi ulnaris	FMA38619	FJ1518	ulnar head of flexor carpi ulnaris
+muscle	ulnar head of right pronator teres	FMA38562	FJ1516	ulnar head of pronator teres
+muscle	uvular muscle	FMA46733	FJ2762	muscle of palate
+muscle	vastus intermedius	FMA22433	FJ1441 FJ1441M	zone of quadriceps femoris
+muscle	vastus lateralis	FMA22431	FJ1442 FJ1442M	zone of quadriceps femoris
+muscle	vastus medialis	FMA22432	FJ1443 FJ1443M	zone of quadriceps femoris
+muscle	vertical intermediate part of left longus colli	FMA46286	FJ1601	vertical intermediate part of longus colli
+muscle	vertical intermediate part of longus colli	FMA46282	FJ1601	zone of longus colli
+muscle	vocalis	FMA46591	FJ2788 FJ2806	intrinsic muscle of larynx
+muscle	zone of cricothyroid	FMA46608	FJ2781 FJ2783 FJ2799 FJ2801	zone of muscle organ
+muscle	zone of deltoid	FMA34676	FJ1467 FJ1467M FJ1468 FJ1468M FJ1513 FJ1513M	zone of muscle organ
+muscle	zone of levator ani	FMA19089	FJ1453M FJ1457M FJ1458M FJ2544 FJ2545 FJ2546 FJ2549 FJ2550 FJ2551	zone of muscle organ
+muscle	zone of longus colli	FMA46279	FJ1557 FJ1600 FJ1601	zone of muscle organ
+muscle	zone of oblique arytenoid	FMA46601	FJ2774 FJ2791	zone of muscle organ
+muscle	zone of pectoralis major	FMA34686	FJ1446 FJ1446M FJ1464 FJ1464M	zone of muscle organ
+muscle	zone of quadriceps femoris	FMA22429	FJ1433 FJ1433M FJ1441 FJ1441M FJ1442 FJ1442M FJ1443 FJ1443M	zone of muscle organ
+muscle	zone of trapezius	FMA32529	FJ1554 FJ1554M	zone of muscle organ
