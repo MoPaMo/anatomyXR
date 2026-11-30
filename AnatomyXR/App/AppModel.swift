@@ -2,23 +2,30 @@ import AnatomyCore
 import Foundation
 import Observation
 
-/// Verbindet Eingaben, Modi und Inhalte der App.
+/// Verbindet Eingaben, Modi, Darstellung und Inhalte der App.
 @MainActor
 @Observable
 final class AppModel {
     enum Mode {
         case inspect
+        case headsetSettings
         case diagnostics
     }
 
     private(set) var mode: Mode = .inspect
     /// Gesetzt, wenn Inhalte oder Modell nicht geladen werden konnten.
     let loadError: String?
+    /// Gesetzt, wenn die Stereo-Darstellung nicht eingerichtet werden konnte.
+    let stereoError: String?
 
     let hub: ControllerHub
     let monitor: ControllerMonitor
     let router: InputRouter
-    let inspect: InspectController?
+    let settings: StereoSettingsStore
+    let scene: InspectScene?
+    let mono: InspectController?
+    let stereo: StereoController?
+    private var editor: StereoSettingsEditor?
     private let feedback = InputFeedback()
 
     init() {
@@ -27,19 +34,32 @@ final class AppModel {
         monitor = ControllerMonitor(hub: hub)
         let router = InputRouter(hub: hub, bindings: DefaultBindings.inspect)
         self.router = router
+        let settings = StereoSettingsStore()
+        self.settings = settings
 
-        var inspect: InspectController?
+        var scene: InspectScene?
         var loadError: String?
         do {
-            let catalog = try Self.loadCatalog()
-            inspect = try InspectController(catalog: catalog, region: "schulter", title: "Schulter") { [weak router] in
+            scene = try InspectScene(catalog: Self.loadCatalog(), region: "schulter", title: "Schulter") { [weak router] in
                 router?.heldActions ?? []
             }
         } catch {
             loadError = error.localizedDescription
         }
-        self.inspect = inspect
+        var stereo: StereoController?
+        var stereoError: String?
+        if let scene {
+            do {
+                stereo = try StereoController(scene: scene) { settings.value }
+            } catch {
+                stereoError = error.localizedDescription
+            }
+        }
+        self.scene = scene
+        mono = scene.map { InspectController(scene: $0) }
+        self.stereo = stereo
         self.loadError = loadError
+        self.stereoError = stereoError
 
         router.onAction = { [weak self] action in
             self?.handle(action)
@@ -47,21 +67,72 @@ final class AppModel {
         hub.start()
     }
 
+    /// Brille gewählt und verfügbar?
+    var usesHeadset: Bool {
+        settings.value.displayMode == .headset && stereo != nil
+    }
+
     func show(_ mode: Mode) {
         guard mode != self.mode else { return }
         self.mode = mode
-        router.reset()
+        if mode == .headsetSettings {
+            let editor = StereoSettingsEditor(settings: settings.value)
+            self.editor = editor
+            scene?.settingsEditor = editor
+            router.bindings = DefaultBindings.settings
+        } else {
+            editor = nil
+            scene?.settingsEditor = nil
+            router.bindings = DefaultBindings.inspect
+        }
+    }
+
+    func setDisplayMode(_ displayMode: StereoSettings.DisplayMode) {
+        settings.value.displayMode = displayMode
+        if editor != nil {
+            let editor = StereoSettingsEditor(settings: settings.value)
+            self.editor = editor
+            scene?.settingsEditor = editor
+        }
     }
 
     /// Einzelaktion vom Controller oder per Touch.
+    /// Menü schaltet durch: Modell › Brillen-Einstellungen › Diagnose › Modell.
     func handle(_ action: InputAction) {
-        if action == .modeMenu {
-            show(mode == .inspect ? .diagnostics : .inspect)
-            feedback.success()
-            return
+        switch mode {
+        case .inspect:
+            if action == .modeMenu {
+                show(.headsetSettings)
+                feedback.success()
+            } else if let scene {
+                report(scene.perform(action))
+            }
+        case .headsetSettings:
+            switch action {
+            case .modeMenu:
+                show(.diagnostics)
+                feedback.success()
+            case .back:
+                show(.inspect)
+                feedback.success()
+            default:
+                guard var editor else { return }
+                let result = editor.handle(action)
+                self.editor = editor
+                settings.value = editor.settings
+                scene?.settingsEditor = editor
+                report(result)
+            }
+        case .diagnostics:
+            if action == .modeMenu {
+                show(.inspect)
+                feedback.success()
+            }
         }
-        guard mode == .inspect, let inspect else { return }
-        switch inspect.perform(action) {
+    }
+
+    private func report(_ result: InspectState.Feedback) {
+        switch result {
         case .ok: feedback.success()
         case .rejected: feedback.failure()
         }

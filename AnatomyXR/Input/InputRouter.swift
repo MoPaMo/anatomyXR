@@ -30,6 +30,15 @@ final class InputRouter {
         interpreter.heldActions
     }
 
+    /// Belegung wechseln (z. B. im Einstellungs-Modus); gehaltene Tasten verfallen.
+    var bindings: [InputBinding] {
+        get { interpreter.bindings }
+        set {
+            interpreter.bindings = newValue
+            reset()
+        }
+    }
+
     /// Alle Tasten als losgelassen behandeln, ohne Aktionen auszulösen.
     func reset() {
         interpreter.reset()

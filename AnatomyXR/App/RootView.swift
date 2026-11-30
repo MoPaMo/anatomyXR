@@ -1,16 +1,20 @@
 import SwiftUI
 import UIKit
 
-/// Wurzel der App: Inspizieren-Modus oder Controller-Diagnose.
-/// Die Menü-Taste am Controller wechselt zwischen beiden.
+/// Wurzel der App: Modell (Hand oder Brille) oder Controller-Diagnose.
+/// Die Menü-Taste schaltet Modell › Brillen-Einstellungen › Diagnose durch.
 struct RootView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         Group {
             switch app.mode {
-            case .inspect:
-                inspectView
+            case .inspect, .headsetSettings:
+                if app.usesHeadset, let stereo = app.stereo {
+                    stereoView(stereo)
+                } else {
+                    monoView
+                }
             case .diagnostics:
                 NavigationStack {
                     ControllerDiagnosticsView()
@@ -38,24 +42,51 @@ struct RootView: View {
         }
     }
 
+    private func stereoView(_ stereo: StereoController) -> some View {
+        StereoScreen(controller: stereo)
+            .ignoresSafeArea()
+            .statusBarHidden()
+            .persistentSystemOverlays(.hidden)
+            .onAppear { stereo.start() }
+            .onDisappear { stereo.stop() }
+            // Ohne Controller: Tippen = A, lange drücken = zurück zur Hand-Ansicht.
+            .onTapGesture { app.handle(.confirm) }
+            .onLongPressGesture { app.setDisplayMode(.hand) }
+    }
+
     @ViewBuilder
-    private var inspectView: some View {
-        if let inspect = app.inspect {
-            InspectScreen(controller: inspect)
+    private var monoView: some View {
+        if let mono = app.mono {
+            InspectScreen(controller: mono)
                 .ignoresSafeArea()
-                .onAppear { inspect.start() }
-                .onDisappear { inspect.stop() }
-                // Mono-Modus ohne Controller: Tippen = A.
+                .onAppear { mono.start() }
+                .onDisappear { mono.stop() }
+                // Ohne Controller: Tippen = A.
                 .onTapGesture { app.handle(.confirm) }
                 .overlay(alignment: .topTrailing) {
-                    Button("Diagnose", systemImage: "gamecontroller") {
-                        app.show(.diagnostics)
+                    VStack(spacing: 12) {
+                        Button("Brille", systemImage: "visionpro") {
+                            app.setDisplayMode(.headset)
+                        }
+                        .disabled(app.stereo == nil)
+                        Button("Diagnose", systemImage: "gamecontroller") {
+                            app.show(.diagnostics)
+                        }
                     }
                     .labelStyle(.iconOnly)
                     .font(.title2)
                     .padding(12)
-                    .background(.ultraThinMaterial, in: Circle())
+                    .background(.ultraThinMaterial, in: Capsule())
                     .padding()
+                }
+                .overlay(alignment: .bottom) {
+                    if let error = app.stereoError {
+                        Text("Brillen-Modus nicht verfügbar: \(error)")
+                            .font(.footnote)
+                            .padding(10)
+                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10))
+                            .padding()
+                    }
                 }
         } else {
             ContentUnavailableView(

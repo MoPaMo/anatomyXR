@@ -17,12 +17,15 @@ final class HUDPanel {
     private let planeNode = SCNNode()
     private let plane = SCNPlane(width: 0.1, height: 0.05)
     private let alignment: Alignment
+    private let renderScale: CGFloat
 
     /// Meter je SwiftUI-Punkt: 300 pt ergeben 15 cm.
     static let metersPerPoint: CGFloat = 0.0005
 
-    init(alignment: Alignment = .center) {
+    /// - Parameter renderScale: Pixel je Punkt der Textur (große Panels kleiner rendern).
+    init(alignment: Alignment = .center, renderScale: CGFloat = 3) {
         self.alignment = alignment
+        self.renderScale = renderScale
         let material = SCNMaterial()
         material.lightingModel = .constant
         material.isDoubleSided = true
@@ -38,7 +41,7 @@ final class HUDPanel {
 
     func show<Content: View>(_ content: Content) {
         let renderer = ImageRenderer(content: content)
-        renderer.scale = 3
+        renderer.scale = renderScale
         guard let image = renderer.uiImage else { return }
         plane.width = image.size.width * Self.metersPerPoint
         plane.height = image.size.height * Self.metersPerPoint
@@ -188,5 +191,69 @@ struct HUDDetailCard: View {
                 .font(.system(size: 15))
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+}
+
+/// Brillen-Einstellungen: Zeilen mit Wert, ausgewählte Zeile hervorgehoben.
+struct HUDSettingsCard: View {
+    let rows: [StereoSettingsEditor.Row]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Brillen-Einstellungen")
+                .font(.system(size: 24, weight: .semibold))
+                .padding(.bottom, 4)
+            ForEach(rows, id: \.item) { row in
+                HStack {
+                    Text(row.label)
+                    Spacer(minLength: 24)
+                    Text(row.isSelected ? "‹ \(row.value) ›" : row.value)
+                        .monospacedDigit()
+                }
+                .font(.system(size: 17, weight: row.isSelected ? .semibold : .regular))
+                .foregroundStyle(row.isSelected ? Color.black : Color.white)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(row.isSelected ? Color(red: 1.0, green: 0.76, blue: 0.1) : Color.clear)
+                )
+            }
+            Text("Steuerkreuz ↑↓ wählen, ←→ ändern · A umschalten · Y lang: Standardwerte · B oder Menü: weiter")
+                .font(.system(size: 12))
+                .foregroundStyle(.white.opacity(0.65))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
+        }
+        .frame(width: 420, alignment: .leading)
+        .modifier(HUDBackground())
+    }
+}
+
+/// Testgitter zum Kalibrieren: gerade Linien sollen in der Brille gerade
+/// aussehen und beide Augenbilder deckungsgleich sein.
+struct HUDGridView: View {
+    var body: some View {
+        Canvas { context, size in
+            let step: CGFloat = 50
+            var path = Path()
+            var x: CGFloat = 0
+            while x <= size.width {
+                path.move(to: CGPoint(x: x, y: 0))
+                path.addLine(to: CGPoint(x: x, y: size.height))
+                x += step
+            }
+            var y: CGFloat = 0
+            while y <= size.height {
+                path.move(to: CGPoint(x: 0, y: y))
+                path.addLine(to: CGPoint(x: size.width, y: y))
+                y += step
+            }
+            context.stroke(path, with: .color(.white.opacity(0.8)), lineWidth: 2)
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
+            context.fill(Path(ellipseIn: CGRect(x: center.x - 8, y: center.y - 8, width: 16, height: 16)),
+                         with: .color(Color(red: 1.0, green: 0.76, blue: 0.1)))
+        }
+        .frame(width: 1000, height: 1000)
     }
 }

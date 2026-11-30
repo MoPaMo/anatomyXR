@@ -1,0 +1,94 @@
+// Shader des Stereo-Modus. Wird zur Laufzeit mit makeLibrary(source:)
+// kompiliert (siehe StereoRenderer.swift); CI prüft die Übersetzung mit
+// tools/check_shaders.swift.
+#include <metal_stdlib>
+using namespace metal;
+
+struct QuadOut {
+    float4 position [[position]];
+    float2 uv;
+};
+
+// Rechteck als Triangle-Strip: 0 oben links, 1 oben rechts, 2 unten links, 3 unten rechts.
+static float2 quadCorner(uint vid) {
+    return float2((vid & 1) ? 1.0 : -1.0, (vid & 2) ? -1.0 : 1.0);
+}
+
+// Texturkoordinate mit Ursprung oben links.
+static float2 cornerUV(float2 corner) {
+    return float2((corner.x + 1.0) * 0.5, (1.0 - corner.y) * 0.5);
+}
+
+// ---------------------------------------------------------------------------
+// Kamerabild als Hintergrund je Auge
+
+struct BackgroundUniforms {
+    float2 halfExtent;    // Größe des Kamerafensters in normierten Gerätekoordinaten
+    float2 transformRow0; // affine Abbildung Bildschirm → Kamerabild: (a, c)
+    float2 transformRow1; // (b, d)
+    float2 translation;   // (tx, ty)
+};
+
+vertex QuadOut background_vertex(uint vid [[vertex_id]],
+                                 constant BackgroundUniforms &u [[buffer(0)]]) {
+    float2 corner = quadCorner(vid);
+    float2 uv = cornerUV(corner);
+    QuadOut out;
+    out.position = float4(corner * u.halfExtent, 0.0, 1.0);
+    out.uv = float2(dot(u.transformRow0, uv), dot(u.transformRow1, uv)) + u.translation;
+    return out;
+}
+
+fragment float4 background_fragment(QuadOut in [[stage_in]],
+                                    texture2d<float> luma [[texture(0)]],
+                                    texture2d<float> chroma [[texture(1)]]) {
+    constexpr sampler s(filter::linear, address::clamp_to_edge);
+    float y = luma.sample(s, in.uv).r;
+    float2 cbcr = chroma.sample(s, in.uv).rg - float2(0.5);
+    // ARKit liefert YCbCr (BT.601, voller Wertebereich).
+    float3 rgb = float3(y + 1.402 * cbcr.y,
+                        y - 0.344136 * cbcr.x - 0.714136 * cbcr.y,
+                        y + 1.772 * cbcr.x);
+    rgb = clamp(rgb, 0.0, 1.0);
+    // Das Kamerabild ist sRGB-kodiert, das Ziel (sRGB-Textur) erwartet linear.
+    float3 linearRGB = select(pow((rgb + 0.055) / 1.055, float3(2.4)), rgb / 12.92, rgb <= 0.04045);
+    return float4(linearRGB, 1.0);
+}
+
+// ---------------------------------------------------------------------------
+// Augenbild mit Linsen-Gegenverzerrung auf das Display
+
+struct CompositeUniforms {
+    float2 lensCenter;  // Linsenmitte im Viewport (0…1, oben links = 0)
+    float aspect;       // Breite / Höhe des Viewports
+    float k1;
+    float k2;
+    float distortion;   // 1 = Gegenverzerrung an, 0 = aus
+};
+
+vertex QuadOut fullscreen_vertex(uint vid [[vertex_id]]) {
+    float2 corner = quadCorner(vid);
+    QuadOut out;
+    out.position = float4(corner, 0.0, 1.0);
+    out.uv = cornerUV(corner);
+    return out;
+}
+
+// Entspricht StereoLayout.distortedSource in AnatomyCore.
+fragment float4 composite_fragment(QuadOut in [[stage_in]],
+                                   texture2d<float> eye [[texture(0)]],
+                                   constant CompositeUniforms &u [[buffer(0)]]) {
+    constexpr sampler s(filter::linear, address::clamp_to_zero);
+    float2 scale = float2(2.0 * u.aspect, 2.0);
+    float2 p = (in.uv - u.lensCenter) * scale;
+    float factor = 1.0;
+    if (u.distortion > 0.5) {
+        float r2 = dot(p, p);
+        factor = (1.0 + u.k1 * r2 + u.k2 * r2 * r2) / (1.0 + u.k1 + u.k2);
+    }
+    float2 uv = float2(0.5) + p * factor / scale;
+    if (any(uv < 0.0) || any(uv > 1.0)) {
+        return float4(0.0, 0.0, 0.0, 1.0);
+    }
+    return float4(eye.sample(s, uv).rgb, 1.0);
+}
