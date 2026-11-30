@@ -17,7 +17,7 @@ Der vollständige Plan steht in [`docs/Projektplan.md`](docs/Projektplan.md).
 | --- | --- | --- |
 | 1 | Controller-Diagnose | abgenommen am 30.11.2026, Ergebnis: [Controller-Befund](docs/Controller-Befund.md) |
 | 2 | Daten-Pipeline | abgenommen am 30.11.2026 (Schulter, ohne M. latissimus dorsi – fehlt in BodyParts3D) |
-| 3 | Inspizieren (mono) | in Arbeit |
+| 3 | Inspizieren (mono) | umgesetzt, wartet auf Abnahme ([Testanleitung](docs/Testanleitung-M3.md)) |
 | 5 | Stereo-Modus | offen – **vorgezogen**, kommt direkt nach 3 |
 | 4 | Abfragen + Lernen | offen – nach 5, dann gleich für die Brille |
 | 6 | Ausbau | offen |
@@ -31,10 +31,11 @@ Diese Tabelle nach jeder Abnahme aktualisieren.
 - `project.yml` – xcodegen-Spezifikation. Die `.xcodeproj` wird daraus erzeugt und ist nicht im Git.
 - `Config/AnatomyXR.xcconfig` – Bundle-ID-Präfix; bindet die lokale, nicht versionierte `Config/Local.xcconfig` ein (Team-ID).
 - `AnatomyXR/` – App-Quellen (SwiftUI, iOS 18+, nur iPhone).
-  - `App/` – Einstieg und Wurzel-View.
-  - `Input/Diagnostics/` – Diagnose-Screen aus Meilenstein 1; `ControllerMonitor` übersetzt GameController-Ereignisse in AnatomyCore-Typen.
+  - `App/` – Einstieg, `AppModel` (verbindet Eingaben, Modi, Inhalte), Wurzel-View.
+  - `Input/` – `ControllerHub` (einzige Stelle, die GameController ausliest, verteilt an Zuhörer), `InputRouter` (Tasten → `InputAction` über `ButtonInterpreter`), `InputFeedback` (Vibration/Klick). `Diagnostics/` ist der Diagnose-Screen aus Meilenstein 1.
+  - `Inspect/` – Inspizieren-Modus: `InspectController` (ARSCNView, Platzieren, Fadenkreuz-Hit-Test, Transform), `AnatomyModel` (USDZ laden, Knoten je Muskel, Hervorhebung), `HUD` (Panels als SCNPlane mit SwiftUI-Textur).
   - `Resources/Anatomy/` – `muscles.json` (Inhalte, von Hand gepflegt) und je Region ein `.usdz` (von `tools/import_bp3d.py` erzeugt, eingecheckt). Knoten heißen nach FMA-ID, z. B. `/Schulter/Muskeln/FMA34680`.
-- `Packages/AnatomyCore/` – lokales Swift-Package mit der plattformunabhängigen Logik (nur `Foundation`, Swift 6) und deren Tests.
+- `Packages/AnatomyCore/` – lokales Swift-Package mit der plattformunabhängigen Logik (nur `Foundation`, Swift 6) und deren Tests: `Anatomy/` (Katalog aus muscles.json/bones.json), `Input/` (Diagnose, `GameButton`, `InputAction`, `DefaultBindings`, `ButtonInterpreter`), `Inspect/` (`InspectState`).
 - `docs/` – Plan und Testanleitungen.
 - `tools/` – Daten-Pipeline (Python, eigene `requirements.txt`), Regionsdefinitionen, Inventar aller BodyParts3D-Muskeln/-Knochen, Browser-Vorschau, `check_assets.swift`. Details in `tools/README.md`.
 
