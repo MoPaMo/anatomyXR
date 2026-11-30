@@ -3,52 +3,222 @@
   "title": "Schulter",
   "primName": "Schulter",
   "output": "AnatomyXR/Resources/Anatomy/schulter.usdz",
-  "maxTrianglesPerMesh": { "Muskeln": 8000, "Knochen": 3000 },
+  "maxTrianglesPerMesh": {
+    "Muskeln": 8000,
+    "Knochen": 3000
+  },
   "maxTriangles": 200000,
   "separationGap_mm": 0.3,
   "separationMaxShift_mm": 1.0,
   "side": "rechts",
   "bones": [
-    { "bp3d": "right scapula", "latin": "Scapula", "german": "Schulterblatt", "maxTriangles": 8000 },
-    { "bp3d": "right clavicle", "latin": "Clavicula", "german": "Schlüsselbein" },
-    { "bp3d": "right humerus", "latin": "Humerus", "german": "Oberarmknochen", "maxTriangles": 8000 },
-    { "bp3d": "manubrium", "latin": "Manubrium sterni", "german": "Handgriff des Brustbeins" },
-    { "bp3d": "body of sternum", "latin": "Corpus sterni", "german": "Brustbeinkörper" },
-    { "bp3d": "xiphoid process", "latin": "Processus xiphoideus", "german": "Schwertfortsatz" },
-    { "bp3d": "right first rib", "latin": "Costa I", "german": "1. Rippe" },
-    { "bp3d": "right second rib", "latin": "Costa II", "german": "2. Rippe" },
-    { "bp3d": "right third rib", "latin": "Costa III", "german": "3. Rippe" },
-    { "bp3d": "right fourth rib", "latin": "Costa IV", "german": "4. Rippe" },
-    { "bp3d": "right fifth rib", "latin": "Costa V", "german": "5. Rippe" },
-    { "bp3d": "right sixth rib", "latin": "Costa VI", "german": "6. Rippe" },
-    { "bp3d": "right seventh rib", "latin": "Costa VII", "german": "7. Rippe" },
-    { "bp3d": "right eighth rib", "latin": "Costa VIII", "german": "8. Rippe" },
-    { "bp3d": "right ninth rib", "latin": "Costa IX", "german": "9. Rippe" },
-    { "bp3d": "right first costal cartilage", "latin": "Cartilago costalis I", "german": "1. Rippenknorpel" },
-    { "bp3d": "right second costal cartilage", "latin": "Cartilago costalis II", "german": "2. Rippenknorpel" },
-    { "bp3d": "right third costal cartilage", "latin": "Cartilago costalis III", "german": "3. Rippenknorpel" },
-    { "bp3d": "right fourth costal cartilage", "latin": "Cartilago costalis IV", "german": "4. Rippenknorpel" },
-    { "bp3d": "right fifth costal cartilage", "latin": "Cartilago costalis V", "german": "5. Rippenknorpel" },
-    { "bp3d": "right sixth costal cartilage", "latin": "Cartilago costalis VI", "german": "6. Rippenknorpel" },
-    { "bp3d": "right seventh costal cartilage", "latin": "Cartilago costalis VII", "german": "7. Rippenknorpel" },
-    { "bp3d": "atlas", "latin": "Atlas (Vertebra cervicalis I)", "german": "1. Halswirbel" },
-    { "bp3d": "axis", "latin": "Axis (Vertebra cervicalis II)", "german": "2. Halswirbel" },
-    { "bp3d": "third cervical vertebra", "latin": "Vertebra cervicalis III", "german": "3. Halswirbel" },
-    { "bp3d": "fourth cervical vertebra", "latin": "Vertebra cervicalis IV", "german": "4. Halswirbel" },
-    { "bp3d": "fifth cervical vertebra", "latin": "Vertebra cervicalis V", "german": "5. Halswirbel" },
-    { "bp3d": "sixth cervical vertebra", "latin": "Vertebra cervicalis VI", "german": "6. Halswirbel" },
-    { "bp3d": "seventh cervical vertebra", "latin": "Vertebra prominens (Vertebra cervicalis VII)", "german": "7. Halswirbel" },
-    { "bp3d": "first thoracic vertebra", "latin": "Vertebra thoracica I", "german": "1. Brustwirbel" },
-    { "bp3d": "second thoracic vertebra", "latin": "Vertebra thoracica II", "german": "2. Brustwirbel" },
-    { "bp3d": "third thoracic vertebra", "latin": "Vertebra thoracica III", "german": "3. Brustwirbel" },
-    { "bp3d": "fourth thoracic vertebra", "latin": "Vertebra thoracica IV", "german": "4. Brustwirbel" },
-    { "bp3d": "fifth thoracic vertebra", "latin": "Vertebra thoracica V", "german": "5. Brustwirbel" },
-    { "bp3d": "sixth thoracic vertebra", "latin": "Vertebra thoracica VI", "german": "6. Brustwirbel" },
-    { "bp3d": "seventh thoracic vertebra", "latin": "Vertebra thoracica VII", "german": "7. Brustwirbel" },
-    { "bp3d": "eighth thoracic vertebra", "latin": "Vertebra thoracica VIII", "german": "8. Brustwirbel" },
-    { "bp3d": "ninth thoracic vertebra", "latin": "Vertebra thoracica IX", "german": "9. Brustwirbel" },
-    { "bp3d": "tenth thoracic vertebra", "latin": "Vertebra thoracica X", "german": "10. Brustwirbel" },
-    { "bp3d": "eleventh thoracic vertebra", "latin": "Vertebra thoracica XI", "german": "11. Brustwirbel" },
-    { "bp3d": "twelfth thoracic vertebra", "latin": "Vertebra thoracica XII", "german": "12. Brustwirbel" }
-  ]
+    {
+      "bp3d": "right scapula",
+      "latin": "Scapula",
+      "german": "Schulterblatt",
+      "maxTriangles": 8000
+    },
+    {
+      "bp3d": "right clavicle",
+      "latin": "Clavicula",
+      "german": "Schlüsselbein"
+    },
+    {
+      "bp3d": "right humerus",
+      "latin": "Humerus",
+      "german": "Oberarmknochen",
+      "maxTriangles": 8000
+    },
+    {
+      "bp3d": "manubrium",
+      "latin": "Manubrium sterni",
+      "german": "Handgriff des Brustbeins"
+    },
+    {
+      "bp3d": "body of sternum",
+      "latin": "Corpus sterni",
+      "german": "Brustbeinkörper"
+    },
+    {
+      "bp3d": "xiphoid process",
+      "latin": "Processus xiphoideus",
+      "german": "Schwertfortsatz"
+    },
+    {
+      "bp3d": "right first rib",
+      "latin": "Costa I",
+      "german": "1. Rippe"
+    },
+    {
+      "bp3d": "right second rib",
+      "latin": "Costa II",
+      "german": "2. Rippe"
+    },
+    {
+      "bp3d": "right third rib",
+      "latin": "Costa III",
+      "german": "3. Rippe"
+    },
+    {
+      "bp3d": "right fourth rib",
+      "latin": "Costa IV",
+      "german": "4. Rippe"
+    },
+    {
+      "bp3d": "right fifth rib",
+      "latin": "Costa V",
+      "german": "5. Rippe"
+    },
+    {
+      "bp3d": "right sixth rib",
+      "latin": "Costa VI",
+      "german": "6. Rippe"
+    },
+    {
+      "bp3d": "right seventh rib",
+      "latin": "Costa VII",
+      "german": "7. Rippe"
+    },
+    {
+      "bp3d": "right eighth rib",
+      "latin": "Costa VIII",
+      "german": "8. Rippe"
+    },
+    {
+      "bp3d": "right ninth rib",
+      "latin": "Costa IX",
+      "german": "9. Rippe"
+    },
+    {
+      "bp3d": "right first costal cartilage",
+      "latin": "Cartilago costalis I",
+      "german": "1. Rippenknorpel"
+    },
+    {
+      "bp3d": "right second costal cartilage",
+      "latin": "Cartilago costalis II",
+      "german": "2. Rippenknorpel"
+    },
+    {
+      "bp3d": "right third costal cartilage",
+      "latin": "Cartilago costalis III",
+      "german": "3. Rippenknorpel"
+    },
+    {
+      "bp3d": "right fourth costal cartilage",
+      "latin": "Cartilago costalis IV",
+      "german": "4. Rippenknorpel"
+    },
+    {
+      "bp3d": "right fifth costal cartilage",
+      "latin": "Cartilago costalis V",
+      "german": "5. Rippenknorpel"
+    },
+    {
+      "bp3d": "right sixth costal cartilage",
+      "latin": "Cartilago costalis VI",
+      "german": "6. Rippenknorpel"
+    },
+    {
+      "bp3d": "right seventh costal cartilage",
+      "latin": "Cartilago costalis VII",
+      "german": "7. Rippenknorpel"
+    },
+    {
+      "bp3d": "atlas",
+      "latin": "Atlas (Vertebra cervicalis I)",
+      "german": "1. Halswirbel"
+    },
+    {
+      "bp3d": "axis",
+      "latin": "Axis (Vertebra cervicalis II)",
+      "german": "2. Halswirbel"
+    },
+    {
+      "bp3d": "third cervical vertebra",
+      "latin": "Vertebra cervicalis III",
+      "german": "3. Halswirbel"
+    },
+    {
+      "bp3d": "fourth cervical vertebra",
+      "latin": "Vertebra cervicalis IV",
+      "german": "4. Halswirbel"
+    },
+    {
+      "bp3d": "fifth cervical vertebra",
+      "latin": "Vertebra cervicalis V",
+      "german": "5. Halswirbel"
+    },
+    {
+      "bp3d": "sixth cervical vertebra",
+      "latin": "Vertebra cervicalis VI",
+      "german": "6. Halswirbel"
+    },
+    {
+      "bp3d": "seventh cervical vertebra",
+      "latin": "Vertebra prominens (Vertebra cervicalis VII)",
+      "german": "7. Halswirbel"
+    },
+    {
+      "bp3d": "first thoracic vertebra",
+      "latin": "Vertebra thoracica I",
+      "german": "1. Brustwirbel"
+    },
+    {
+      "bp3d": "second thoracic vertebra",
+      "latin": "Vertebra thoracica II",
+      "german": "2. Brustwirbel"
+    },
+    {
+      "bp3d": "third thoracic vertebra",
+      "latin": "Vertebra thoracica III",
+      "german": "3. Brustwirbel"
+    },
+    {
+      "bp3d": "fourth thoracic vertebra",
+      "latin": "Vertebra thoracica IV",
+      "german": "4. Brustwirbel"
+    },
+    {
+      "bp3d": "fifth thoracic vertebra",
+      "latin": "Vertebra thoracica V",
+      "german": "5. Brustwirbel"
+    },
+    {
+      "bp3d": "sixth thoracic vertebra",
+      "latin": "Vertebra thoracica VI",
+      "german": "6. Brustwirbel"
+    },
+    {
+      "bp3d": "seventh thoracic vertebra",
+      "latin": "Vertebra thoracica VII",
+      "german": "7. Brustwirbel"
+    },
+    {
+      "bp3d": "eighth thoracic vertebra",
+      "latin": "Vertebra thoracica VIII",
+      "german": "8. Brustwirbel"
+    },
+    {
+      "bp3d": "ninth thoracic vertebra",
+      "latin": "Vertebra thoracica IX",
+      "german": "9. Brustwirbel"
+    },
+    {
+      "bp3d": "tenth thoracic vertebra",
+      "latin": "Vertebra thoracica X",
+      "german": "10. Brustwirbel"
+    },
+    {
+      "bp3d": "eleventh thoracic vertebra",
+      "latin": "Vertebra thoracica XI",
+      "german": "11. Brustwirbel"
+    },
+    {
+      "bp3d": "twelfth thoracic vertebra",
+      "latin": "Vertebra thoracica XII",
+      "german": "12. Brustwirbel"
+    }
+  ],
+  "order": 1
 }

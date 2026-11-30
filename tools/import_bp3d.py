@@ -37,6 +37,7 @@ REPO = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE = REPO / "tools" / ".cache" / "bp3d"
 MUSCLES_JSON = REPO / "AnatomyXR" / "Resources" / "Anatomy" / "muscles.json"
 BONES_JSON = REPO / "AnatomyXR" / "Resources" / "Anatomy" / "bones.json"
+REGIONS_JSON = REPO / "AnatomyXR" / "Resources" / "Anatomy" / "regions.json"
 REGIONS_DIR = REPO / "tools" / "regions"
 INVENTORY = REPO / "tools" / "bp3d_inventory.tsv"
 
@@ -427,12 +428,14 @@ def cmd_build(args) -> None:
     total = sum(len(p.mesh.faces) for p in parts)
     lo = np.min([p.mesh.bounds[0] for p in parts], axis=0)
     hi = np.max([p.mesh.bounds[1] for p in parts], axis=0)
+    size = hi - lo
     # Region auf den Boden stellen und horizontal zentrieren.
     offset = np.array([-(lo[0] + hi[0]) / 2, -lo[1], -(lo[2] + hi[2]) / 2])
 
     output = REPO / config["output"]
     write_usdz(output, config, parts, offset)
     write_bones(config, bp)
+    write_regions(config, size)
 
     print(f"\n{'Gruppe':8} {'Knoten':9} {'Dreiecke':>15}  BodyParts3D-Name")
     open_edges = 0
@@ -442,7 +445,6 @@ def cmd_build(args) -> None:
         open_edges += holes
         note = f"  ({holes} offene Kanten)" if holes else ""
         print(f"{p.group:8} {p.fma:9} {faces:>15}  {p.bp3d_name}{note}")
-    size = hi - lo
     print(f"\nTeile: {len(parts)} ({sum(p.group == 'Muskeln' for p in parts)} Muskelteile, "
           f"{sum(p.group == 'Knochen' for p in parts)} Knochen/Knorpel)")
     print(f"Dreiecke gesamt: {total} (Budget {config['maxTriangles']}), offene Kanten: {open_edges}")
@@ -566,6 +568,25 @@ def write_bones(config: dict, bp: BP3D) -> None:
         "bones": sorted(existing, key=lambda b: b["region"]) + entries,
     }
     BONES_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def write_regions(config: dict, size: np.ndarray) -> None:
+    """Region in regions.json eintragen (Reihenfolge, Titel, Asset, Höhe), damit
+    die App weiß, welche Regionen es gibt."""
+    regions = []
+    if REGIONS_JSON.exists():
+        regions = [r for r in json.loads(REGIONS_JSON.read_text(encoding="utf-8"))["regions"]
+                   if r["id"] != config["region"]]
+    regions.append({
+        "id": config["region"],
+        "title": config["title"],
+        "asset": Path(config["output"]).stem,
+        "order": int(config.get("order", 99)),
+        "heightMeters": round(float(size[1]), 3),
+    })
+    regions.sort(key=lambda r: (r["order"], r["id"]))
+    data = {"schemaVersion": 1, "regions": regions}
+    REGIONS_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def check_usdz(path: Path) -> list[str]:
