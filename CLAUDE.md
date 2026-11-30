@@ -33,9 +33,10 @@ Diese Tabelle nach jeder Abnahme aktualisieren.
 - `AnatomyXR/` – App-Quellen (SwiftUI, iOS 18+, nur iPhone).
   - `App/` – Einstieg, `AppModel` (verbindet Eingaben, Modi, Inhalte), Wurzel-View.
   - `Input/` – `ControllerHub` (einzige Stelle, die GameController ausliest, verteilt an Zuhörer), `InputRouter` (Tasten → `InputAction` über `ButtonInterpreter`), `InputFeedback` (Vibration/Klick). `Diagnostics/` ist der Diagnose-Screen aus Meilenstein 1.
-  - `Inspect/` – Inspizieren-Modus: `InspectController` (ARSCNView, Platzieren, Fadenkreuz-Hit-Test, Transform), `AnatomyModel` (USDZ laden, Knoten je Muskel, Hervorhebung), `HUD` (Panels als SCNPlane mit SwiftUI-Textur).
+  - `Inspect/` – Inspizieren-Modus: `InspectScene` (Szene, Modell, HUD am Kopf-Knoten, AR-Sitzung, Logik pro Frame; Zielen/Platzieren per Strahl aus der Kopfmitte – unabhängig von der Darstellung), `InspectController` (Mono-Darstellung mit ARSCNView), `AnatomyModel` (USDZ laden, Farbe je Muskel, Hervorhebung), `HUD` (Panels als SCNPlane mit SwiftUI-Textur, auch Brillen-Einstellungen und Testgitter).
+  - `Stereo/` – Brille: `StereoController` (MTKView; je Auge Kamerafenster + eigener `SCNRenderer` mit ±IPD/2, dann Linsen-Gegenverzerrung), `StereoShaders.metal.txt` (zur Laufzeit übersetzt, damit der Build keinen Metal-Compiler braucht), `StereoSettingsStore` (UserDefaults).
   - `Resources/Anatomy/` – `muscles.json` (Inhalte, von Hand gepflegt) und je Region ein `.usdz` (von `tools/import_bp3d.py` erzeugt, eingecheckt). Knoten heißen nach FMA-ID, z. B. `/Schulter/Muskeln/FMA34680`.
-- `Packages/AnatomyCore/` – lokales Swift-Package mit der plattformunabhängigen Logik (nur `Foundation`, Swift 6) und deren Tests: `Anatomy/` (Katalog aus muscles.json/bones.json), `Input/` (Diagnose, `GameButton`, `InputAction`, `DefaultBindings`, `ButtonInterpreter`), `Inspect/` (`InspectState`).
+- `Packages/AnatomyCore/` – lokales Swift-Package mit der plattformunabhängigen Logik (nur `Foundation`, Swift 6) und deren Tests: `Anatomy/` (Katalog aus muscles.json/bones.json, `MusclePalette`), `Input/` (Diagnose, `GameButton`, `InputAction`, `DefaultBindings` für Inspizieren und Einstellungen, `ButtonInterpreter`), `Inspect/` (`InspectState`), `Stereo/` (`StereoSettings`, `StereoLayout` – Referenz der Shader-Mathematik, `StereoSettingsEditor`).
 - `docs/` – Plan und Testanleitungen.
 - `tools/` – Daten-Pipeline (Python, eigene `requirements.txt`), Regionsdefinitionen, Inventar aller BodyParts3D-Muskeln/-Knochen, Browser-Vorschau, `check_assets.swift`. Details in `tools/README.md`.
 
@@ -57,7 +58,7 @@ Die App läuft im Swift-5-Modus mit `SWIFT_STRICT_CONCURRENCY=complete`, damit C
 `.github/workflows/build.yml` läuft bei Änderungen an Code, Package, `Config/` oder `project.yml`:
 
 1. `core-tests` – `swift test` im Container `swift:6.2-noble`.
-2. `ios-build` – `macos-latest`: zuerst `swift tools/check_assets.swift` (lädt jede Region mit SceneKit, gleicht `meshNodes` mit den Knoten ab, prüft Y oben), dann xcodegen, `xcodebuild` Release für `generic/platform=iOS` ohne Signierung, Artefakt `AnatomyXR-<run>` mit `AnatomyXR.ipa` (14 Tage). Compiler-Warnungen stehen in der Zusammenfassung des Laufs, bei Fehlschlag zusätzlich das Build-Log als Artefakt.
+2. `ios-build` – `macos-latest`: zuerst `swift tools/check_shaders.swift` (übersetzt die Stereo-Shader mit Metal) und `swift tools/check_assets.swift` (lädt jede Region mit SceneKit, gleicht `meshNodes` mit den Knoten ab, prüft Y oben), dann xcodegen, `xcodebuild` Release für `generic/platform=iOS` ohne Signierung, Artefakt `AnatomyXR-<run>` mit `AnatomyXR.ipa` (14 Tage). Compiler-Warnungen stehen in der Zusammenfassung des Laufs, bei Fehlschlag zusätzlich das Build-Log als Artefakt.
 
 Der Nutzer installiert die IPA mit Sideloadly/AltStore (sein Mac ist zu alt für aktuelles Xcode), siehe Testanleitung.
 
@@ -76,3 +77,5 @@ Xcode, iOS-SDK und Simulator fehlen dort. Vorgehen:
 - Die Home-/Xbox-Taste nicht belegen (iOS-Systemgesten).
 - Anatomie-Inhalte nur in `muscles.json` pflegen; das Import-Skript liest sie, schreibt sie aber nie. Assets nach jeder Änderung an Regionen oder `meshNodes` neu bauen (`build` ist reproduzierbar, unveränderte Inhalte ergeben byte-gleiche Dateien).
 - Koordinaten: Meter, Y oben, Vorderseite +Z, rechte Körperseite −X; alle Regionen teilen ein Körper-Koordinatensystem, nur die Wurzel jeder Region ist in den Ursprung verschoben.
+- Menü-Taste schaltet Modell › Brillen-Einstellungen › Diagnose durch. Neue Bildschirmelemente immer als HUD-Panel in `InspectScene` bauen, nie als 2D-Overlay (in der Brille unsichtbar).
+- Shader-Änderungen in `StereoShaders.metal.txt` und `StereoLayout` (AnatomyCore) gemeinsam halten; die Tests prüfen die Mathematik, CI die Übersetzung.
