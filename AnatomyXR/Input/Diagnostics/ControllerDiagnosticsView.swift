@@ -61,14 +61,6 @@ struct ControllerDiagnosticsView: View {
         .sheet(item: $report) { report in
             ReportView(text: report.text)
         }
-        .onAppear {
-            monitor.start()
-            // In der Brille zählen Gamepad-Eingaben nicht als Berührung.
-            UIApplication.shared.isIdleTimerDisabled = true
-        }
-        .onDisappear {
-            UIApplication.shared.isIdleTimerDisabled = false
-        }
     }
 
     private func element(for event: InputEvent, in diagnostics: InputDiagnostics) -> ElementInfo? {
