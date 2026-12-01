@@ -52,9 +52,13 @@ public struct InspectState: Sendable {
     public private(set) var detailOpen = false
     public var transform = ModelTransform()
 
-    public init(muscles: [Muscle]) {
+    /// - Parameter placed: `true`, wenn das Modell schon steht (z. B. nach einem Regionswechsel).
+    public init(muscles: [Muscle], placed: Bool = false) {
         self.muscles = muscles
         self.deepestLayer = muscles.map(\.layer).max() ?? 1
+        if placed {
+            phase = .placed
+        }
     }
 
     // MARK: Abfragen
