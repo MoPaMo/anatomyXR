@@ -33,7 +33,11 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 6. USD schreiben: `/<Region>/Muskeln/<FMA-ID>` und `/<Region>/Knochen/<FMA-ID>`, zwei Materialien. Die Meshes bleiben im gemeinsamen Körper-Koordinatensystem, nur die Wurzel verschiebt die Region in den Ursprung (unten mittig), damit Regionen später zusammenpassen.
 7. Als `.usdz` packen und mit allen USD-Validatoren prüfen; jeder `meshNodes`-Eintrag muss als Knoten existieren.
 
+## Regionen
+
+`tools/regions/` enthält Schulter, Arm, Hüfte, Bein und Rumpf (alle rechte Seite, Zwerchfell ganz). Neue Region: Muskeln mit `region` in `muscles.json` eintragen (Mesh-Knoten als FMA-IDs, siehe `bp3d_inventory.tsv`), Regionsdatei mit Knochen, Dreiecksgrenzen und `order` anlegen, `build <region>` ausführen. `build` schreibt dabei auch `bones.json` und `regions.json`.
+
 ## Bekannte Lücken in BodyParts3D 4.0
 
-- **M. latissimus dorsi fehlt** vollständig (weder im IS-A- noch im Part-of-Baum).
+- **Fehlende Muskeln:** M. latissimus dorsi, M. rectus abdominis, M. obliquus internus abdominis, M. transversus abdominis, M. quadratus lumborum (weder im IS-A- noch im Part-of-Baum). Interkostalmuskeln gibt es nur beidseitig als ein Konzept; sie sind deshalb nicht im Rumpf.
 - Die IS-A-Einordnung ist uneinheitlich: Teile von M. trapezius, Corpus sterni und Processus xiphoideus hängen nur unter „organ zone“. `check` und `build` melden das als Warnung mit dem englischen Namen; die Zuordnung ist trotzdem richtig.
