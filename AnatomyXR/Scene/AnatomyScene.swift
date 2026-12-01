@@ -382,7 +382,7 @@ private struct CardContent {
     var key: String
     var view: AnyView?
 
-    static let none = CardContent(key: "", view: nil)
+    static var none: CardContent { CardContent(key: "", view: nil) }
 }
 
 private struct HUDContent {
