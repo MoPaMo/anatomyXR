@@ -1,39 +1,22 @@
 import SwiftUI
 import UIKit
 
-/// Wurzel der App: Modell (Hand oder Brille) oder Controller-Diagnose.
-/// Die Menü-Taste schaltet Modell › Brillen-Einstellungen › Diagnose durch.
+/// Wurzel der App: 3D-Szene (Hand oder Brille) oder Verwaltung am iPhone.
+/// Die Menü-Taste öffnet das Modus-Menü in der Szene.
 struct RootView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         Group {
-            switch app.mode {
-            case .inspect, .headsetSettings:
+            switch app.screen {
+            case .scene:
                 if app.usesHeadset, let stereo = app.stereo {
                     stereoView(stereo)
                 } else {
                     monoView
                 }
-            case .diagnostics:
-                NavigationStack {
-                    ControllerDiagnosticsView()
-                        .toolbar {
-                            ToolbarItem(placement: .topBarLeading) {
-                                Button("Modell", systemImage: "figure.arms.open") {
-                                    app.show(.inspect)
-                                }
-                            }
-                        }
-                        .safeAreaInset(edge: .bottom) {
-                            Text("Menü-Taste am Controller: zurück zum Modell")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .padding(8)
-                                .frame(maxWidth: .infinity)
-                                .background(.bar)
-                        }
-                }
+            case .manage:
+                ManageView()
             }
         }
         .onAppear {
@@ -57,7 +40,7 @@ struct RootView: View {
     @ViewBuilder
     private var monoView: some View {
         if let mono = app.mono {
-            InspectScreen(controller: mono)
+            MonoScreen(controller: mono)
                 .ignoresSafeArea()
                 .onAppear { mono.start() }
                 .onDisappear { mono.stop() }
@@ -69,8 +52,11 @@ struct RootView: View {
                             app.setDisplayMode(.headset)
                         }
                         .disabled(app.stereo == nil)
-                        Button("Diagnose", systemImage: "gamecontroller") {
-                            app.show(.diagnostics)
+                        Button("Menü", systemImage: "list.bullet") {
+                            app.handle(.modeMenu)
+                        }
+                        Button("Verwaltung", systemImage: "gearshape") {
+                            app.show(.manage)
                         }
                     }
                     .labelStyle(.iconOnly)
