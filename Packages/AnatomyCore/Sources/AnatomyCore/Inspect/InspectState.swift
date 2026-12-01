@@ -161,7 +161,8 @@ public struct InspectState: Sendable {
             transform.offset = .zero
         case .modeMenu:
             return .ok
-        case .rotate, .zoomIn, .zoomOut, .move, .navigate, .resetToDefaults:
+        case .rotate, .zoomIn, .zoomOut, .move, .navigate, .resetToDefaults,
+             .next, .previous, .nextRegion, .previousRegion, .rate:
             return .rejected
         }
         return .ok

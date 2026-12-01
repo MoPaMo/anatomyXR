@@ -1,7 +1,7 @@
 import Foundation
 
 /// Logische Taste eines Gamepads, unabhängig vom GameController-Framework.
-public enum GameButton: String, CaseIterable, Hashable, Sendable {
+public enum GameButton: String, CaseIterable, Codable, Hashable, Sendable {
     case a, b, x, y
     case menu, options, home
     case dpadUp, dpadDown, dpadLeft, dpadRight
@@ -58,13 +58,13 @@ public enum GameButton: String, CaseIterable, Hashable, Sendable {
     }
 }
 
-public enum Direction: String, Hashable, Sendable {
+public enum Direction: String, Codable, Hashable, Sendable {
     case up, down, left, right
 }
 
 /// Aktion der App. Welche Taste sie auslöst, legt `InputBinding` fest.
-public enum InputAction: Hashable, Sendable {
-    /// Modell abstellen bzw. Detailkarte zum Ziel öffnen/schließen.
+public enum InputAction: Codable, Hashable, Sendable {
+    /// Modell abstellen; Detailkarte öffnen/schließen; im Abfragen-Modus aufdecken bzw. „Gut“.
     case confirm
     /// Karte schließen, Isolieren beenden, zuletzt Ausgeblendetes zurückholen.
     case back
@@ -76,9 +76,16 @@ public enum InputAction: Hashable, Sendable {
     case selectNext
     case modeMenu
     case replaceModel
-    /// Einzelschritt in einer Liste (Einstellungen): hoch/runter wählen, links/rechts ändern.
+    /// Einzelschritt in einer Liste (Menü, Einstellungen): hoch/runter wählen, links/rechts ändern.
     case navigate(Direction)
     case resetToDefaults
+    /// Lernen: nächster bzw. vorheriger Muskel.
+    case next
+    case previous
+    case nextRegion
+    case previousRegion
+    /// Abfragen: Karte bewerten.
+    case rate(ReviewRating)
     // Fortlaufend, solange gehalten:
     case rotate(Direction)
     case zoomIn
@@ -91,10 +98,48 @@ public enum InputAction: Hashable, Sendable {
         default: false
         }
     }
+
+    /// Bezeichnung im Belegungs-Editor.
+    public var displayName: String {
+        switch self {
+        case .confirm: "Bestätigen / Karte / Aufdecken"
+        case .back: "Zurück"
+        case .hideTarget: "Muskel ausblenden"
+        case .isolateTarget: "Muskel isolieren"
+        case .cycleLayers: "Schicht wechseln"
+        case .toggleBones: "Knochen ein/aus"
+        case .selectPrevious: "Vorheriger Muskel"
+        case .selectNext: "Nächster Muskel"
+        case .modeMenu: "Modus-Menü"
+        case .replaceModel: "Modell neu platzieren"
+        case let .navigate(direction): "Auswahl \(direction.displayName)"
+        case .resetToDefaults: "Standardwerte"
+        case .next: "Weiter"
+        case .previous: "Zurück"
+        case .nextRegion: "Nächste Region"
+        case .previousRegion: "Vorherige Region"
+        case let .rate(rating): "Bewerten: \(rating.displayName)"
+        case let .rotate(direction): "Drehen \(direction.displayName)"
+        case .zoomIn: "Vergrößern"
+        case .zoomOut: "Verkleinern"
+        case let .move(direction): "Verschieben \(direction.displayName)"
+        }
+    }
 }
 
-public struct InputBinding: Hashable, Sendable {
-    public enum Trigger: Hashable, Sendable {
+extension Direction {
+    public var displayName: String {
+        switch self {
+        case .up: "hoch"
+        case .down: "runter"
+        case .left: "links"
+        case .right: "rechts"
+        }
+    }
+}
+
+public struct InputBinding: Codable, Hashable, Sendable {
+    public enum Trigger: String, Codable, Hashable, Sendable {
         /// Kurz drücken. Hat dieselbe Taste auch eine `longPress`-Belegung,
         /// löst `press` erst beim Loslassen aus, sonst sofort beim Drücken.
         case press
@@ -102,6 +147,14 @@ public struct InputBinding: Hashable, Sendable {
         case longPress
         /// Fortlaufend, solange gehalten.
         case hold
+
+        public var displayName: String {
+            switch self {
+            case .press: "kurz"
+            case .longPress: "lang"
+            case .hold: "halten"
+            }
+        }
     }
 
     public var button: GameButton
@@ -121,34 +174,18 @@ public struct InputBinding: Hashable, Sendable {
     public init(_ button: GameButton, _ action: InputAction) {
         self.init(button, .press, action)
     }
+
+    /// z. B. „LB + Steuerkreuz hoch (halten)“.
+    public var buttonDescription: String {
+        let base = modifier.map { "\($0.displayName) + \(button.displayName)" } ?? button.displayName
+        return "\(base) (\(trigger.displayName))"
+    }
 }
 
 public enum DefaultBindings {
-    /// Belegung im Einstellungs-Modus der Brille: Steuerkreuz in Einzelschritten.
-    public static let settings: [InputBinding] = [
-        InputBinding(.dpadUp, .navigate(.up)),
-        InputBinding(.dpadDown, .navigate(.down)),
-        InputBinding(.dpadLeft, .navigate(.left)),
-        InputBinding(.dpadRight, .navigate(.right)),
-        InputBinding(.a, .confirm),
-        InputBinding(.b, .back),
-        InputBinding(.y, .longPress, .resetToDefaults),
-        InputBinding(.menu, .modeMenu),
-    ]
-
-    /// Standardbelegung für den Inspizieren-Modus. Der Controller hat keine
-    /// Sticks; „Ansicht“ löst einen iOS-Screenshot aus und bleibt frei.
-    public static let inspect: [InputBinding] = [
-        InputBinding(.a, .confirm),
-        InputBinding(.b, .back),
-        InputBinding(.x, .hideTarget),
-        InputBinding(.x, .longPress, .isolateTarget),
-        InputBinding(.y, .cycleLayers),
-        InputBinding(.y, .longPress, .toggleBones),
-        InputBinding(.leftTrigger, .selectPrevious),
-        InputBinding(.rightTrigger, .selectNext),
-        InputBinding(.menu, .modeMenu),
-        InputBinding(.menu, .longPress, .replaceModel),
+    /// Drehen, Zoomen, Verschieben – gleich in Lernen, Inspizieren und Abfragen.
+    /// Der Controller hat keine Sticks.
+    public static let manipulation: [InputBinding] = [
         InputBinding(.dpadLeft, .hold, .rotate(.left)),
         InputBinding(.dpadRight, .hold, .rotate(.right)),
         InputBinding(.dpadUp, .hold, .rotate(.up)),
@@ -159,6 +196,69 @@ public enum DefaultBindings {
         InputBinding(.dpadRight, .hold, modifier: .rightShoulder, .move(.right)),
         InputBinding(.dpadUp, .hold, modifier: .rightShoulder, .move(.up)),
         InputBinding(.dpadDown, .hold, modifier: .rightShoulder, .move(.down)),
+    ]
+
+    /// Menü kurz = Modus-Menü, Menü lang = Modell neu platzieren. „Ansicht“
+    /// löst einen iOS-Screenshot aus und bleibt frei.
+    private static let common: [InputBinding] = [
+        InputBinding(.menu, .modeMenu),
+        InputBinding(.menu, .longPress, .replaceModel),
+    ]
+
+    public static let inspect: [InputBinding] = [
+        InputBinding(.a, .confirm),
+        InputBinding(.b, .back),
+        InputBinding(.x, .hideTarget),
+        InputBinding(.x, .longPress, .isolateTarget),
+        InputBinding(.y, .cycleLayers),
+        InputBinding(.y, .longPress, .toggleBones),
+        InputBinding(.leftTrigger, .selectPrevious),
+        InputBinding(.rightTrigger, .selectNext),
+    ] + common + manipulation
+
+    /// Lernen laut Plan: A weiter, B zurück, X isolieren, Y Schicht.
+    /// Region wechseln liegt auf LT/RT, weil das Steuerkreuz das Modell dreht.
+    public static let learn: [InputBinding] = [
+        InputBinding(.a, .next),
+        InputBinding(.b, .previous),
+        InputBinding(.x, .isolateTarget),
+        InputBinding(.y, .cycleLayers),
+        InputBinding(.y, .longPress, .toggleBones),
+        InputBinding(.leftTrigger, .previousRegion),
+        InputBinding(.rightTrigger, .nextRegion),
+    ] + common + manipulation
+
+    /// Abfragen laut Plan: A aufdecken bzw. Gut, B Nochmal, X Schwer, Y Leicht.
+    /// Vor dem Aufdecken wirken B/X/Y wie beim Inspizieren (zurückholen,
+    /// ausblenden, Schicht) – das übersetzt die App.
+    public static let quiz: [InputBinding] = [
+        InputBinding(.a, .confirm),
+        InputBinding(.b, .rate(.again)),
+        InputBinding(.x, .rate(.hard)),
+        InputBinding(.y, .rate(.easy)),
+    ] + common + manipulation
+
+    /// Modus-Menü in der Brille.
+    public static let menu: [InputBinding] = [
+        InputBinding(.dpadUp, .navigate(.up)),
+        InputBinding(.dpadDown, .navigate(.down)),
+        InputBinding(.dpadLeft, .navigate(.left)),
+        InputBinding(.dpadRight, .navigate(.right)),
+        InputBinding(.a, .confirm),
+        InputBinding(.b, .back),
+        InputBinding(.menu, .modeMenu),
+    ]
+
+    /// Brillen-Einstellungen: Steuerkreuz in Einzelschritten.
+    public static let settings: [InputBinding] = [
+        InputBinding(.dpadUp, .navigate(.up)),
+        InputBinding(.dpadDown, .navigate(.down)),
+        InputBinding(.dpadLeft, .navigate(.left)),
+        InputBinding(.dpadRight, .navigate(.right)),
+        InputBinding(.a, .confirm),
+        InputBinding(.b, .back),
+        InputBinding(.y, .longPress, .resetToDefaults),
+        InputBinding(.menu, .modeMenu),
     ]
 }
 
