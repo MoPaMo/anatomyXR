@@ -3,16 +3,16 @@ import SceneKit
 import UIKit
 
 /// Mono-Darstellung (iPhone in der Hand): ARSCNView zeigt Kamerabild und die
-/// gemeinsame `InspectScene`. Die Logik steckt in der Szene.
+/// gemeinsame `AnatomyScene`. Die Logik steckt in der Szene.
 @MainActor
-final class InspectController: NSObject {
+final class MonoController: NSObject {
     let sceneView = ARSCNView(frame: .zero)
-    private let inspectScene: InspectScene
+    private let anatomyScene: AnatomyScene
     private var displayLink: CADisplayLink?
     private var lastTimestamp: CFTimeInterval?
 
-    init(scene: InspectScene) {
-        inspectScene = scene
+    init(scene: AnatomyScene) {
+        anatomyScene = scene
         super.init()
         sceneView.session = scene.session
         sceneView.scene = scene.scene
@@ -21,8 +21,8 @@ final class InspectController: NSObject {
     }
 
     func start() {
-        inspectScene.hudScale = 1
-        inspectScene.resume()
+        anatomyScene.hudScale = 1
+        anatomyScene.resume()
         if displayLink == nil {
             let link = CADisplayLink(target: self, selector: #selector(step(_:)))
             link.add(to: .main, forMode: .common)
@@ -34,13 +34,13 @@ final class InspectController: NSObject {
         displayLink?.invalidate()
         displayLink = nil
         lastTimestamp = nil
-        inspectScene.pause()
+        anatomyScene.pause()
     }
 
     @objc private func step(_ link: CADisplayLink) {
         let dt = lastTimestamp.map { link.timestamp - $0 } ?? 0
         lastTimestamp = link.timestamp
         guard let camera = sceneView.pointOfView else { return }
-        inspectScene.step(dt: dt, cameraTransform: camera.simdWorldTransform)
+        anatomyScene.step(dt: dt, cameraTransform: camera.simdWorldTransform)
     }
 }

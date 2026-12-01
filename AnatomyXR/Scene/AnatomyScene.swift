@@ -1,32 +1,46 @@
 import ARKit
 import AnatomyCore
 import SceneKit
+import SwiftUI
 import UIKit
 
-/// Szene des Inspizieren-Modus, unabhängig von der Darstellung: Mono
-/// (`InspectController`, ARSCNView) und Stereo (`StereoController`) zeichnen
+/// Gemeinsame Szene aller Modi, unabhängig von der Darstellung: Mono
+/// (`MonoController`, ARSCNView) und Stereo (`StereoController`) zeichnen
 /// dieselbe Szene. Pro Frame liefert der Darsteller die Kamerapose; Zielen und
 /// Platzieren laufen über einen Strahl aus der Kopfmitte.
 @MainActor
-final class InspectScene {
+final class AnatomyScene {
+    /// Was die Szene gerade zeigt; die Sitzungen gehören dem `AppModel`.
+    enum Presentation {
+        case inspect
+        case learn(LearnSession)
+        case quiz(QuizSession)
+    }
+
     let session = ARSession()
     let scene = SCNScene()
     /// Folgt der Kamera (Kopf); trägt das HUD und im Stereo-Modus die Augen.
     let headNode = SCNNode()
     private(set) var state: InspectState
+    private(set) var model: AnatomyModel
+    /// Muskel unter dem Fadenkreuz im letzten Frame.
+    private(set) var gazedMuscleID: String?
 
+    var presentation: Presentation = .inspect
     /// HUD-Maßstab: 1 = Panels in 0,5 m Abstand (Hand), 2 = 1 m (Brille).
     var hudScale: Float = 1 {
         didSet { hudRoot.scale = SCNVector3(hudScale, hudScale, hudScale) }
     }
-
     /// Gesetzt, solange die Brillen-Einstellungen offen sind.
     var settingsEditor: StereoSettingsEditor? {
-        didSet { refreshSettingsPanel() }
+        didSet { refreshOverlay() }
+    }
+    /// Gesetzt, solange das Modus-Menü offen ist.
+    var menu: ModeMenu? {
+        didSet { refreshOverlay() }
     }
 
-    private let model: AnatomyModel
-    private let title: String
+    private let catalog: AnatomyCatalog
     private let heldActions: () -> Set<InputAction>
 
     // Anker (Abstellpunkt) → Skalierung → Neigung um die Modellmitte → Drehung → Modell
@@ -41,7 +55,7 @@ final class InspectScene {
     private let statusPanel = HUDPanel(alignment: .top)
     private let labelPanel = HUDPanel(alignment: .top)
     private let cardPanel = HUDPanel(alignment: .center)
-    private let settingsPanel = HUDPanel(alignment: .center)
+    private let overlayPanel = HUDPanel(alignment: .center)
     private let gridPanel = HUDPanel(alignment: .center, renderScale: 1)
 
     private var isRunning = false
@@ -49,20 +63,23 @@ final class InspectScene {
     private var gazeEntry: AnatomyEntry?
     private var placedAt: Date?
 
-    private var appliedVisual: VisualKey?
+    private var appliedAppearance: ModelAppearance?
     private var shownStatus: String?
     private var shownLabel: String?
     private var shownCard: String?
 
     private static let hintDuration: TimeInterval = 12
 
-    init(catalog: AnatomyCatalog, region: String, title: String, heldActions: @escaping () -> Set<InputAction>) throws {
-        model = try AnatomyModel(region: region, catalog: catalog)
-        state = InspectState(muscles: catalog.muscles(inRegion: region))
-        self.title = title
+    init(catalog: AnatomyCatalog, region: RegionInfo, heldActions: @escaping () -> Set<InputAction>) throws {
+        self.catalog = catalog
         self.heldActions = heldActions
+        model = try AnatomyModel(region: region, catalog: catalog)
+        state = InspectState(muscles: catalog.muscles(inRegion: region.id))
+        state.transform.scale = region.initialScale
         buildScene()
     }
+
+    var region: RegionInfo { model.region }
 
     private func buildScene() {
         let root = scene.rootNode
@@ -70,9 +87,7 @@ final class InspectScene {
         anchorNode.addChildNode(scaleNode)
         scaleNode.addChildNode(tiltNode)
         tiltNode.addChildNode(yawNode)
-        yawNode.addChildNode(model.node)
-        tiltNode.position = SCNVector3(0, model.height / 2, 0)
-        model.node.position = SCNVector3(0, -model.height / 2, 0)
+        attachModel()
         anchorNode.isHidden = true
 
         root.addChildNode(headNode)
@@ -81,11 +96,34 @@ final class InspectScene {
         statusPanel.node.position = SCNVector3(0, 0.12, -0.5)
         labelPanel.node.position = SCNVector3(0, -0.015, -0.5)
         cardPanel.node.position = SCNVector3(0, 0, -0.45)
-        settingsPanel.node.position = SCNVector3(0, 0, -0.45)
+        overlayPanel.node.position = SCNVector3(0, 0, -0.44)
         gridPanel.node.position = SCNVector3(0, 0, -0.5)
-        for child in [gridPanel.node, crosshair.node, statusPanel.node, labelPanel.node, cardPanel.node, settingsPanel.node] {
+        for child in [gridPanel.node, crosshair.node, statusPanel.node, labelPanel.node, cardPanel.node, overlayPanel.node] {
             hudRoot.addChildNode(child)
         }
+    }
+
+    private func attachModel() {
+        yawNode.addChildNode(model.node)
+        tiltNode.position = SCNVector3(0, model.height / 2, 0)
+        model.node.position = SCNVector3(0, -model.height / 2, 0)
+    }
+
+    /// Andere Region laden; Abstellpunkt und Drehung bleiben, die Größe startet neu.
+    func load(region: RegionInfo) throws {
+        guard region.id != model.region.id else { return }
+        let next = try AnatomyModel(region: region, catalog: catalog)
+        model.node.removeFromParentNode()
+        model = next
+        attachModel()
+        var transform = state.transform
+        transform.scale = region.initialScale
+        state = InspectState(muscles: catalog.muscles(inRegion: region.id), placed: state.phase == .placed)
+        state.transform = transform
+        appliedAppearance = nil
+        shownLabel = nil
+        shownCard = nil
+        shownStatus = nil
     }
 
     // MARK: Ablauf
@@ -105,7 +143,7 @@ final class InspectScene {
         isRunning = false
     }
 
-    /// Einzelaktion vom Controller oder per Touch.
+    /// Aktion auf Modell und Sichtbarkeit (Platzieren, Schichten, Ausblenden …).
     func perform(_ action: InputAction) -> InspectState.Feedback {
         let wasPlacing = state.phase == .placing
         let result = state.handle(action, canPlace: canPlace)
@@ -131,14 +169,26 @@ final class InspectScene {
             anchorNode.opacity = 1
         }
 
-        if settingsEditor == nil {
+        let overlayOpen = settingsEditor != nil || menu != nil
+        if !overlayOpen {
             state.update(held: heldActions(), dt: dt, cameraForward: forward)
         }
         applyTransform(cameraForward: forward)
 
-        gazeEntry = state.phase == .placed && settingsEditor == nil ? gazeTarget(origin: position, direction: forward3) : nil
+        gazeEntry = state.phase == .placed && !overlayOpen ? gazeTarget(origin: position, direction: forward3) : nil
         if case let .muscle(muscle)? = gazeEntry {
-            state.gaze(at: muscle.id)
+            gazedMuscleID = muscle.id
+        } else {
+            gazedMuscleID = nil
+        }
+        // Auswahl per Blick nur dort, wo sie nichts verrät.
+        switch presentation {
+        case .inspect:
+            state.gaze(at: gazedMuscleID)
+        case let .quiz(quiz) where quiz.current?.type == .find && quiz.phase == .question:
+            state.gaze(at: gazedMuscleID)
+        default:
+            break
         }
         refreshVisuals()
     }
@@ -195,99 +245,149 @@ final class InspectScene {
         tiltNode.simdOrientation = simd_quatf(angle: transform.pitch, axis: right)
     }
 
+    private var appearance: ModelAppearance {
+        switch presentation {
+        case .inspect: .inspect(state)
+        case let .learn(session): .learn(state, session: session)
+        case let .quiz(session): .quiz(state, session: session)
+        }
+    }
+
     private func refreshVisuals() {
-        let visual = VisualKey(state)
-        if visual != appliedVisual {
-            model.apply(state)
-            appliedVisual = visual
+        let look = appearance
+        if look != appliedAppearance {
+            model.apply(look)
+            appliedAppearance = look
         }
 
-        let inSettings = settingsEditor != nil
+        let overlayOpen = settingsEditor != nil || menu != nil
         var onMuscle = false
         if case .muscle? = gazeEntry {
             onMuscle = true
         }
         crosshair.setTargeted(onMuscle)
-        crosshair.node.isHidden = state.detailOpen || inSettings
 
-        let (statusDetail, hint) = statusText()
-        let statusKey = "\(inSettings)|\(statusDetail)|\(hint ?? "")"
+        let content = hudContent(overlayOpen: overlayOpen)
+        crosshair.node.isHidden = overlayOpen || content.hideCrosshair
+
+        let statusKey = "\(overlayOpen)|\(content.status.title)|\(content.status.detail)|\(content.status.hint ?? "")"
         if statusKey != shownStatus {
-            if inSettings {
+            if overlayOpen {
                 statusPanel.hide()
             } else {
-                statusPanel.show(HUDStatusView(title: "Inspizieren – \(title)", detail: statusDetail, hint: hint))
+                statusPanel.show(HUDStatusView(title: content.status.title, detail: content.status.detail, hint: content.status.hint))
             }
             shownStatus = statusKey
         }
 
-        // Label: was das Fadenkreuz trifft, sonst der zuletzt ausgewählte Muskel.
-        let labelEntry: AnatomyEntry? = state.detailOpen || inSettings
-            ? nil : (gazeEntry ?? state.selectedMuscle.map { .muscle($0) })
-        let labelKey = labelEntry.map { "\($0.latin)|\($0.german)" } ?? ""
+        let labelKey = content.label.map { "\($0.latin)|\($0.german)" } ?? ""
         if labelKey != shownLabel {
-            if let labelEntry {
-                labelPanel.show(HUDLabelView(entry: labelEntry))
+            if let label = content.label {
+                labelPanel.show(HUDLabelView(entry: label))
             } else {
                 labelPanel.hide()
             }
             shownLabel = labelKey
         }
 
-        let cardKey = state.detailOpen && !inSettings ? (state.selected ?? "") : ""
-        if cardKey != shownCard {
-            if !cardKey.isEmpty, let muscle = state.selectedMuscle {
-                cardPanel.show(HUDDetailCard(muscle: muscle))
+        if content.card.key != shownCard {
+            if let view = content.card.view {
+                cardPanel.show(view)
             } else {
                 cardPanel.hide()
             }
-            shownCard = cardKey
+            shownCard = content.card.key
         }
     }
 
-    private func refreshSettingsPanel() {
-        guard let editor = settingsEditor else {
-            settingsPanel.hide()
-            gridPanel.hide()
-            return
+    /// HUD-Inhalt je Modus.
+    private func hudContent(overlayOpen: Bool) -> HUDContent {
+        if state.phase == .placing {
+            return HUDContent(status: placingStatus(), label: nil, card: .none, hideCrosshair: false)
         }
-        settingsPanel.show(HUDSettingsCard(rows: editor.rows))
-        if editor.showGrid {
-            if gridPanel.node.isHidden {
-                gridPanel.show(HUDGridView())
+        if overlayOpen {
+            return HUDContent(status: Status(title: "", detail: ""), label: nil, card: .none, hideCrosshair: true)
+        }
+        switch presentation {
+        case .inspect:
+            let showHint = placedAt.map { Date.now.timeIntervalSince($0) < Self.hintDuration } ?? false
+            let status = Status(title: "Inspizieren – \(region.title)", detail: state.visibilitySummary,
+                                hint: showHint ? "Steuerkreuz drehen · LB + Kreuz zoomen · RB + Kreuz verschieben" : nil)
+            let label: AnatomyEntry? = state.detailOpen ? nil : (gazeEntry ?? state.selectedMuscle.map { .muscle($0) })
+            var card = CardContent.none
+            if state.detailOpen, let muscle = state.selectedMuscle {
+                card = CardContent(key: "detail|\(muscle.id)", view: AnyView(HUDDetailCard(muscle: muscle)))
             }
+            return HUDContent(status: status, label: label, card: card, hideCrosshair: state.detailOpen)
+
+        case let .learn(session):
+            let status = Status(title: "Lernen – \(region.title)", detail: session.progressText,
+                                hint: session.isolated ? "isoliert" : nil)
+            let card = CardContent(key: "learn|\(session.current?.id ?? "fertig")|\(session.progressText)",
+                                   view: AnyView(HUDLearnCard(muscle: session.current, progress: session.progressText,
+                                                              count: session.muscles.count)))
+            return HUDContent(status: status, label: nil, card: card, hideCrosshair: true)
+
+        case let .quiz(session):
+            let status = Status(title: "Abfragen – \(region.title)",
+                                detail: session.phase == .finished ? "fertig" : "noch \(session.remaining)")
+            let muscle = session.current.flatMap { catalog.muscle(withID: $0.muscleID) }
+            var chosen: Muscle?
+            if case let .answer(chosenID?, _) = session.phase {
+                chosen = catalog.muscle(withID: chosenID)
+            }
+            let key = "quiz|\(session.current?.id ?? "-")|\(session.phase)|\(session.reviewed)"
+            let card = CardContent(key: key, view: AnyView(HUDQuizCard(
+                card: session.current, phase: session.phase, muscle: muscle, chosen: chosen,
+                reviewed: session.reviewed, now: .now)))
+            let aiming = session.current?.type == .find && session.phase == .question
+            return HUDContent(status: status, label: nil, card: card, hideCrosshair: !aiming)
+        }
+    }
+
+    private func placingStatus() -> Status {
+        canPlace
+            ? Status(title: region.title, detail: "Fläche gefunden – A drücken zum Abstellen")
+            : Status(title: region.title, detail: "Tischfläche anvisieren …",
+                     hint: "Kopf bzw. iPhone langsam über die Fläche bewegen")
+    }
+
+    private func refreshOverlay() {
+        if let editor = settingsEditor {
+            overlayPanel.show(HUDSettingsCard(rows: editor.rows))
+            if editor.showGrid {
+                if gridPanel.node.isHidden {
+                    gridPanel.show(HUDGridView())
+                }
+            } else {
+                gridPanel.hide()
+            }
+        } else if let menu {
+            gridPanel.hide()
+            overlayPanel.show(HUDMenuCard(rows: menu.rows))
         } else {
             gridPanel.hide()
-        }
-    }
-
-    private func statusText() -> (String, String?) {
-        switch state.phase {
-        case .placing:
-            return canPlace
-                ? ("Fläche gefunden – A drücken zum Abstellen", nil)
-                : ("Tischfläche anvisieren …", "Kopf bzw. iPhone langsam über die Fläche bewegen")
-        case .placed:
-            let showHint = placedAt.map { Date.now.timeIntervalSince($0) < Self.hintDuration } ?? false
-            return (state.visibilitySummary,
-                    showHint ? "Steuerkreuz drehen · LB + Kreuz zoomen · RB + Kreuz verschieben" : nil)
+            overlayPanel.hide()
         }
     }
 }
 
-/// Was sich auf Sichtbarkeit und Hervorhebung auswirkt.
-private struct VisualKey: Equatable {
-    var selected: String?
-    var hidden: [String]
-    var isolated: String?
-    var minLayer: Int
-    var showBones: Bool
+private struct Status {
+    var title: String
+    var detail: String
+    var hint: String?
+}
 
-    init(_ state: InspectState) {
-        selected = state.selected
-        hidden = state.hidden
-        isolated = state.isolated
-        minLayer = state.minLayer
-        showBones = state.showBones
-    }
+private struct CardContent {
+    var key: String
+    var view: AnyView?
+
+    static let none = CardContent(key: "", view: nil)
+}
+
+private struct HUDContent {
+    var status: Status
+    var label: AnatomyEntry?
+    var card: CardContent
+    var hideCrosshair: Bool
 }

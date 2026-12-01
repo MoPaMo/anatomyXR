@@ -257,3 +257,202 @@ struct HUDGridView: View {
         .frame(width: 1000, height: 1000)
     }
 }
+
+private let highlightSwiftUI = Color(red: 1.0, green: 0.76, blue: 0.1)
+
+private func hudRow(_ title: String, _ text: String) -> some View {
+    VStack(alignment: .leading, spacing: 2) {
+        Text(title)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(.white.opacity(0.65))
+        Text(text)
+            .font(.system(size: 15))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Lernen: Steckbrief des aktuellen Muskels mit Fortschritt.
+struct HUDLearnCard: View {
+    let muscle: Muscle?
+    let progress: String
+    let count: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let muscle {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(muscle.latin).font(.system(size: 28, weight: .semibold, design: .serif))
+                    Spacer(minLength: 12)
+                    Text(progress).font(.system(size: 15).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
+                }
+                Text(muscle.german).font(.system(size: 17)).foregroundStyle(.white.opacity(0.8))
+                if !muscle.verified {
+                    Text("Unbestätigt – Inhalte noch nicht mit dem Lehrbuch geprüft")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(unverifiedColor)
+                }
+                hudRow("Ursprung", muscle.origin)
+                hudRow("Ansatz", muscle.insertion)
+                hudRow("Innervation", muscle.innervation)
+                hudRow("Funktion", muscle.action)
+                Text("A weiter · B zurück · X isolieren · Y Schicht · LT/RT Region")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.white.opacity(0.6))
+            } else {
+                Text("Region geschafft").font(.system(size: 26, weight: .semibold, design: .serif))
+                Text("Alle \(count) Muskeln durchgegangen; sie liegen jetzt als Karten im Abfrage-Deck.")
+                    .font(.system(size: 16))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Menü › Abfragen startet die Wiederholung · B zurück zum letzten Muskel")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+        }
+        .frame(width: 440, alignment: .leading)
+        .modifier(HUDBackground())
+    }
+}
+
+/// Abfragen: Frage, Antwort und Bewertungen mit den nächsten Abständen.
+struct HUDQuizCard: View {
+    let card: Card?
+    let phase: QuizSession.Phase
+    let muscle: Muscle?
+    let chosen: Muscle?
+    let reviewed: Int
+    let now: Date
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let card, let muscle {
+                Text(card.type.title)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+                question(card, muscle)
+                if case let .answer(_, suggested) = phase {
+                    Divider().overlay(Color.white.opacity(0.3))
+                    answer(card, muscle)
+                    ratings(card, suggested: suggested)
+                } else {
+                    Text(card.type == .find ? "Fadenkreuz auf den Muskel, dann A" : "A deckt auf")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.white.opacity(0.6))
+                }
+            } else {
+                Text(reviewed == 0 ? "Keine Karten fällig" : "Fertig für heute")
+                    .font(.system(size: 26, weight: .semibold, design: .serif))
+                Text(reviewed == 0
+                     ? "Im Lernen-Modus Muskeln durchgehen – sie kommen dann als Karten hierher."
+                     : "\(reviewed) Karten wiederholt. A startet eine neue Runde, falls wieder etwas fällig ist.")
+                    .font(.system(size: 16))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(width: 440, alignment: .leading)
+        .modifier(HUDBackground())
+    }
+
+    @ViewBuilder
+    private func question(_ card: Card, _ muscle: Muscle) -> some View {
+        switch card.type {
+        case .name:
+            Text("Der goldene Muskel").font(.system(size: 22, weight: .semibold))
+        case .find:
+            VStack(alignment: .leading, spacing: 2) {
+                Text(muscle.latin).font(.system(size: 26, weight: .semibold, design: .serif))
+                Text(muscle.german).font(.system(size: 16)).foregroundStyle(.white.opacity(0.8))
+            }
+        case .details:
+            VStack(alignment: .leading, spacing: 2) {
+                Text(muscle.latin).font(.system(size: 26, weight: .semibold, design: .serif))
+                Text("Innervation und Funktion?").font(.system(size: 16)).foregroundStyle(.white.opacity(0.8))
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func answer(_ card: Card, _ muscle: Muscle) -> some View {
+        switch card.type {
+        case .name:
+            VStack(alignment: .leading, spacing: 2) {
+                Text(muscle.latin).font(.system(size: 26, weight: .semibold, design: .serif))
+                Text(muscle.german).font(.system(size: 16)).foregroundStyle(.white.opacity(0.8))
+            }
+        case .find:
+            if chosen?.id == muscle.id {
+                Text("Richtig gefunden").font(.system(size: 18, weight: .semibold)).foregroundStyle(.green)
+            } else {
+                Text(chosen.map { "Anvisiert: \($0.latin) – der richtige leuchtet jetzt" } ?? "Nichts anvisiert – der richtige leuchtet jetzt")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(unverifiedColor)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        case .details:
+            VStack(alignment: .leading, spacing: 6) {
+                detail("Innervation", muscle.innervation)
+                detail("Funktion", muscle.action)
+            }
+        }
+        if !muscle.verified {
+            Text("Inhalte unbestätigt").font(.system(size: 12, weight: .semibold)).foregroundStyle(unverifiedColor)
+        }
+    }
+
+    private func ratings(_ card: Card, suggested: ReviewRating?) -> some View {
+        let buttons: [(String, ReviewRating)] = [("B", .again), ("X", .hard), ("A", .good), ("Y", .easy)]
+        return HStack(spacing: 8) {
+            ForEach(buttons, id: \.1) { key, rating in
+                VStack(spacing: 2) {
+                    Text("\(key) \(rating.displayName)").font(.system(size: 14, weight: .semibold))
+                    Text(SM2.nextIntervalText(card.schedule, rating: rating, at: now))
+                        .font(.system(size: 12).monospacedDigit())
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 8)
+                    .stroke(rating == (suggested ?? .good) ? highlightSwiftUI : Color.white.opacity(0.3), lineWidth: 2))
+            }
+        }
+    }
+
+    private func detail(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.65))
+            Text(text).font(.system(size: 15)).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// Modus-Menü (Menü-Taste).
+struct HUDMenuCard: View {
+    let rows: [ModeMenu.Row]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Menü").font(.system(size: 24, weight: .semibold)).padding(.bottom, 4)
+            ForEach(rows, id: \.item) { row in
+                HStack {
+                    Text(row.label)
+                    Spacer(minLength: 24)
+                    if row.item == .region {
+                        Text(row.isSelected ? "‹ \(row.value) ›" : row.value)
+                    } else {
+                        Text(row.value).foregroundStyle(row.isSelected ? Color.black.opacity(0.7) : Color.white.opacity(0.6))
+                    }
+                }
+                .font(.system(size: 18, weight: row.isSelected ? .semibold : .regular))
+                .foregroundStyle(row.isSelected ? Color.black : Color.white)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(RoundedRectangle(cornerRadius: 8).fill(row.isSelected ? highlightSwiftUI : Color.clear))
+            }
+            Text("Steuerkreuz ↑↓ wählen, ←→ Region · A öffnen · B oder Menü schließen")
+                .font(.system(size: 12))
+                .foregroundStyle(.white.opacity(0.65))
+                .padding(.top, 4)
+        }
+        .frame(width: 400, alignment: .leading)
+        .modifier(HUDBackground())
+    }
+}

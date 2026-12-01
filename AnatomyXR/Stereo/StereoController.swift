@@ -21,14 +21,14 @@ enum StereoError: LocalizedError {
 }
 
 /// Stereo-Darstellung für die Brille. Pro Frame:
-/// 1. Kamerapose von ARKit holen und die gemeinsame `InspectScene` weiterschalten.
+/// 1. Kamerapose von ARKit holen und die gemeinsame `AnatomyScene` weiterschalten.
 /// 2. Je Auge in eine eigene Textur: Kamerafenster (oder dunkler Raum), darüber
 ///    die Szene aus einer um ±IPD/2 versetzten Kamera (eigener `SCNRenderer`).
 /// 3. Beide Augenbilder mit Linsen-Gegenverzerrung unter die Linsenmitten.
 @MainActor
 final class StereoController: NSObject {
     let view: MTKView
-    private let inspectScene: InspectScene
+    private let anatomyScene: AnatomyScene
     private let settings: () -> StereoSettings
 
     private let device: MTLDevice
@@ -49,7 +49,7 @@ final class StereoController: NSObject {
     private static let depthFormat = MTLPixelFormat.depth32Float
     private static let roomColor = MTLClearColor(red: 0.035, green: 0.04, blue: 0.045, alpha: 1)
 
-    init(scene: InspectScene, settings: @escaping () -> StereoSettings) throws {
+    init(scene: AnatomyScene, settings: @escaping () -> StereoSettings) throws {
         guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
             throw StereoError.noMetal
         }
@@ -100,7 +100,7 @@ final class StereoController: NSObject {
         self.textureCache = cache
         self.renderers = renderers
         self.eyeNodes = eyeNodes
-        self.inspectScene = scene
+        self.anatomyScene = scene
         self.settings = settings
 
         view = MTKView(frame: .zero, device: device)
@@ -115,14 +115,14 @@ final class StereoController: NSObject {
     }
 
     func start() {
-        inspectScene.resume()
+        anatomyScene.resume()
         lastTime = nil
         view.isPaused = false
     }
 
     func stop() {
         view.isPaused = true
-        inspectScene.pause()
+        anatomyScene.pause()
     }
 
     // MARK: Frame
@@ -132,14 +132,14 @@ final class StereoController: NSObject {
         let now = CACurrentMediaTime()
         let dt = lastTime.map { now - $0 } ?? 0
         lastTime = now
-        guard let frame = inspectScene.session.currentFrame else { return }
+        guard let frame = anatomyScene.session.currentFrame else { return }
 
         let interface = view.window?.windowScene?.interfaceOrientation ?? .landscapeRight
         let orientation: UIInterfaceOrientation = interface.isLandscape ? interface : .landscapeRight
         // ARSCNView setzt im Mono-Modus das Kamerabild als Szenenhintergrund; hier zeichnen wir es selbst.
-        inspectScene.scene.background.contents = nil
-        inspectScene.hudScale = Float(settings.hudDistanceM / 0.5)
-        inspectScene.step(dt: dt, cameraTransform: frame.camera.viewMatrix(for: orientation).inverse)
+        anatomyScene.scene.background.contents = nil
+        anatomyScene.hudScale = Float(settings.hudDistanceM / 0.5)
+        anatomyScene.step(dt: dt, cameraTransform: frame.camera.viewMatrix(for: orientation).inverse)
 
         guard let drawable = view.currentDrawable,
               let finalPass = view.currentRenderPassDescriptor,

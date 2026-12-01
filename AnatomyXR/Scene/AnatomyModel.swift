@@ -26,10 +26,13 @@ final class AnatomyModel {
 
     static let highlightColor = UIColor(red: 1.0, green: 0.76, blue: 0.1, alpha: 1)
 
-    init(region: String, catalog: AnatomyCatalog, bundle: Bundle = .main) throws {
-        guard let url = bundle.url(forResource: region, withExtension: "usdz") else {
-            throw AnatomyModelError.missingAsset(region)
+    let region: RegionInfo
+
+    init(region: RegionInfo, catalog: AnatomyCatalog, bundle: Bundle = .main) throws {
+        guard let url = bundle.url(forResource: region.asset, withExtension: "usdz") else {
+            throw AnatomyModelError.missingAsset(region.asset)
         }
+        self.region = region
         let scene = try SCNScene(url: url, options: nil)
         // Lokale Referenz: Closures dürfen `self` vor Ende der Initialisierung nicht fangen.
         let root = node
@@ -38,7 +41,7 @@ final class AnatomyModel {
         }
         self.catalog = catalog
 
-        for (index, muscle) in catalog.muscles(inRegion: region).enumerated() {
+        for (index, muscle) in catalog.muscles(inRegion: region.id).enumerated() {
             let nodes = muscle.meshNodes.compactMap { root.childNode(withName: $0, recursively: true) }
             // Eigene Materialkopien je Muskel: eigene Farbe (Grenzen zu Nachbarn
             // sichtbar) und einzeln hervorhebbar.
@@ -54,7 +57,7 @@ final class AnatomyModel {
             }
             muscleNodes[muscle.id] = nodes
         }
-        boneNodes = catalog.bones(inRegion: region).compactMap { root.childNode(withName: $0.id, recursively: true) }
+        boneNodes = catalog.bones(inRegion: region.id).compactMap { root.childNode(withName: $0.id, recursively: true) }
         height = Self.verticalExtent(of: root)
     }
 
@@ -70,21 +73,25 @@ final class AnatomyModel {
         return nil
     }
 
-    /// Sichtbarkeit und Hervorhebung aus dem Zustand übernehmen.
-    func apply(_ state: InspectState) {
+    /// Sichtbarkeit, Hervorhebung und Abblenden übernehmen.
+    func apply(_ appearance: ModelAppearance) {
         for (id, nodes) in muscleNodes {
-            let visible = state.isVisible(id)
-            let highlighted = state.selected == id
+            let visible = appearance.visible.contains(id)
+            let highlighted = appearance.highlighted == id
+            let dimmed = appearance.dimOthers && !highlighted
             for meshNode in nodes {
                 meshNode.isHidden = !visible
                 for material in meshNode.geometry?.materials ?? [] {
                     material.emission.contents = highlighted ? Self.highlightColor : UIColor.black
                     material.emission.intensity = highlighted ? 0.55 : 0
+                    material.transparency = dimmed ? 0.22 : 1
+                    // Halbtransparente Muskeln sollen dahinterliegende nicht verdecken.
+                    material.writesToDepthBuffer = !dimmed
                 }
             }
         }
         for boneNode in boneNodes {
-            boneNode.isHidden = !state.showBones
+            boneNode.isHidden = !appearance.showBones
         }
     }
 
